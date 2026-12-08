@@ -1,0 +1,678 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-state",
+ "title": "Le state de Terraform",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "code"
+  },
+  {
+   "tone": "b",
+   "label": "state"
+  },
+  {
+   "tone": "g",
+   "label": "réel"
+  },
+  {
+   "tone": "r",
+   "label": "écart"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-code",
+   "kind": "layer",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "code",
+   "sub": "main.tf"
+  },
+  {
+   "id": "a-state",
+   "kind": "layer",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "state",
+   "sub": "terraform.tfstate"
+  },
+  {
+   "id": "a-real",
+   "kind": "layer",
+   "at": [
+    11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "réel",
+   "sub": "chez le fournisseur"
+  },
+  {
+   "id": "a-code-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "a-code",
+   "title": "serveur web",
+   "sub": "2 Go",
+   "detail": "Le code décrit l'**état voulu** : un serveur web de 2 Go de mémoire."
+  },
+  {
+   "id": "a-real-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "a-real",
+   "title": "serveur web",
+   "sub": "2 Go, id srv-42"
+  },
+  {
+   "id": "a-state-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "a-state",
+   "title": "serveur web",
+   "sub": "id srv-42, 2 Go",
+   "detail": "Le **state** note, pour chaque ressource du code, l'objet réel qui lui correspond : son identifiant et ses attributs."
+  },
+  {
+   "id": "b-code",
+   "kind": "layer",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "code",
+   "sub": "main.tf"
+  },
+  {
+   "id": "b-state",
+   "kind": "layer",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "state",
+   "sub": "terraform.tfstate"
+  },
+  {
+   "id": "b-real",
+   "kind": "layer",
+   "at": [
+    11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "réel",
+   "sub": "chez le fournisseur"
+  },
+  {
+   "id": "b-code-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "b-code",
+   "title": "serveur web",
+   "sub": "2 Go"
+  },
+  {
+   "id": "b-state-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "b-state",
+   "title": "serveur web",
+   "sub": "id srv-42, 2 Go"
+  },
+  {
+   "id": "b-real-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "b-real",
+   "title": "serveur web",
+   "sub": "2 Go, id srv-42"
+  },
+  {
+   "id": "b-plan",
+   "kind": "node",
+   "at": [
+    0,
+    7.5
+   ],
+   "tone": "y",
+   "size": [
+    14,
+    2.6,
+    1
+   ],
+   "title": "~ mémoire : 2 Go → 4 Go",
+   "sub": "update in-place"
+  },
+  {
+   "id": "c-code",
+   "kind": "layer",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "code",
+   "sub": "main.tf"
+  },
+  {
+   "id": "c-state",
+   "kind": "layer",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "state",
+   "sub": "terraform.tfstate"
+  },
+  {
+   "id": "c-real",
+   "kind": "layer",
+   "at": [
+    11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "réel",
+   "sub": "chez le fournisseur"
+  },
+  {
+   "id": "c-code-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "c-code",
+   "title": "serveur web",
+   "sub": "4 Go"
+  },
+  {
+   "id": "c-state-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "c-state",
+   "title": "serveur web",
+   "sub": "id srv-42, 4 Go"
+  },
+  {
+   "id": "c-real-web",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "in": "c-real",
+   "title": "serveur web",
+   "sub": "4 Go, id srv-42"
+  },
+  {
+   "id": "c-hand",
+   "kind": "node",
+   "at": [
+    11,
+    -7.5
+   ],
+   "tone": "r",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "console web",
+   "sub": "un geste à la main"
+  },
+  {
+   "id": "c-plan",
+   "kind": "node",
+   "at": [
+    0,
+    7.5
+   ],
+   "tone": "y",
+   "size": [
+    14,
+    2.6,
+    1
+   ],
+   "title": "+ serveur web",
+   "sub": "will be created"
+  }
+ ],
+ "steps": [
+  {
+   "id": "three",
+   "label": "Trois mondes",
+   "title": "Le code, le state, le réel",
+   "body": [
+    "Terraform tient trois choses ensemble."
+   ],
+   "show": [
+    "a-code",
+    "a-state",
+    "a-real",
+    "a-code-web"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-code-web",
+       "tone": "y"
+      }
+     ],
+     "say": "Le **code** décrit l'état voulu : un serveur web."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-real-web"
+     ],
+     "link": [
+      {
+       "from": "a-code-web",
+       "to": "a-real-web",
+       "label": "apply"
+      }
+     ],
+     "set": [
+      {
+       "id": "a-code-web",
+       "tone": "v"
+      }
+     ],
+     "say": "Le premier **apply** crée le serveur chez le fournisseur, qui lui donne un **identifiant**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-state-web"
+     ],
+     "link": [
+      {
+       "from": "a-real-web",
+       "to": "a-state-web",
+       "dashed": true
+      }
+     ],
+     "say": "Terraform note le lien dans le **state** : cette ressource du code, c'est l'objet `srv-42`."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-state",
+       "tone": "y"
+      }
+     ],
+     "say": "Sans le state, Terraform ne saurait pas que ce serveur est **le sien**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "label": "Le plan",
+   "title": "Le plan compare le code au state",
+   "body": [
+    "Un changement dans le code, et ce que le plan en déduit."
+   ],
+   "show": [
+    "b-code",
+    "b-state",
+    "b-real",
+    "b-code-web",
+    "b-state-web",
+    "b-real-web"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-code-web",
+       "tone": "y",
+       "sub": "4 Go"
+      }
+     ],
+     "say": "On passe le serveur à **4 Go** dans le code."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "b-real-web",
+       "to": "b-state-web",
+       "label": "refresh"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-code-web",
+       "tone": "v"
+      }
+     ],
+     "say": "**plan** relit d'abord le réel par l'API, et met à jour sa copie du state : c'est le **refresh**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "b-code-web",
+       "to": "b-state-web",
+       "label": "compare"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-state-web",
+       "tone": "y"
+      }
+     ],
+     "say": "Puis il compare le **code** au **state** : la mémoire diffère."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-plan"
+     ],
+     "say": "Le plan annonce une **modification** : seulement ce qui diffère."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-real-web",
+       "sub": "4 Go, id srv-42",
+       "tone": "y"
+      },
+      {
+       "id": "b-state-web",
+       "sub": "id srv-42, 4 Go",
+       "tone": "b"
+      }
+     ],
+     "say": "**apply** change le réel, puis écrit le nouvel état dans le state."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "label": "La dérive",
+   "title": "Quand le réel change sans Terraform",
+   "body": [
+    "Un serveur supprimé à la main, et ce que voit le plan suivant."
+   ],
+   "show": [
+    "c-code",
+    "c-state",
+    "c-real",
+    "c-code-web",
+    "c-state-web",
+    "c-real-web"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-hand"
+     ],
+     "link": [
+      {
+       "from": "c-hand",
+       "to": "c-real-web"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-real-web",
+       "tone": "r",
+       "sub": "supprimé"
+      }
+     ],
+     "say": "Quelqu'un **supprime** le serveur à la main, dans la console du fournisseur."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-state-web",
+       "tone": "y"
+      }
+     ],
+     "say": "Le code et le state n'en savent rien : le réel a **dérivé**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "c-real-web",
+      "c-hand"
+     ],
+     "unlink": [
+      {
+       "from": "c-hand",
+       "to": "c-real-web"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-state-web",
+       "tone": "r",
+       "sub": "absent du réel"
+      }
+     ],
+     "say": "Au plan suivant, le **refresh** constate l'absence : pour ce plan, le serveur n'existe plus."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-plan"
+     ],
+     "set": [
+      {
+       "id": "c-code-web",
+       "tone": "y"
+      }
+     ],
+     "say": "Le code veut toujours un serveur : le plan propose de le **recréer**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

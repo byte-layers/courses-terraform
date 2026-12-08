@@ -1,0 +1,526 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-plan-and-graph",
+ "title": "Lire un plan, comprendre le graphe",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "g",
+   "label": "créer"
+  },
+  {
+   "tone": "b",
+   "label": "modifier"
+  },
+  {
+   "tone": "i",
+   "label": "remplacer"
+  },
+  {
+   "tone": "r",
+   "label": "détruire"
+  }
+ ],
+ "entities": [
+  {
+   "id": "s-plan",
+   "kind": "layer",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    30,
+    15.5,
+    1
+   ],
+   "title": "terraform plan"
+  },
+  {
+   "id": "s-add",
+   "kind": "node",
+   "at": [
+    -7,
+    -5.1
+   ],
+   "tone": "g",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "+  create",
+   "detail": "la ressource n'existe pas : elle sera **créée**"
+  },
+  {
+   "id": "s-add-r",
+   "kind": "node",
+   "at": [
+    7.5,
+    -5.1
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "image de l'app"
+  },
+  {
+   "id": "s-upd",
+   "kind": "node",
+   "at": [
+    -7,
+    -1.6999999999999997
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "~  update in-place",
+   "detail": "un réglage change, et le fournisseur sait le changer **sur place**"
+  },
+  {
+   "id": "s-upd-r",
+   "kind": "node",
+   "at": [
+    7.5,
+    -1.6999999999999997
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "conteneur proxy"
+  },
+  {
+   "id": "s-rep",
+   "kind": "node",
+   "at": [
+    -7,
+    1.7000000000000002
+   ],
+   "tone": "i",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "-/+  replace",
+   "detail": "un réglage change, que le fournisseur ne sait pas changer : **détruire puis recréer**"
+  },
+  {
+   "id": "s-rep-r",
+   "kind": "node",
+   "at": [
+    7.5,
+    1.7000000000000002
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "conteneur app"
+  },
+  {
+   "id": "s-del",
+   "kind": "node",
+   "at": [
+    -7,
+    5.1
+   ],
+   "tone": "r",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "-  destroy",
+   "detail": "la ressource n'est plus dans le code : elle sera **détruite**"
+  },
+  {
+   "id": "s-del-r",
+   "kind": "node",
+   "at": [
+    7.5,
+    5.1
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "s-plan",
+   "title": "ancien volume"
+  },
+  {
+   "id": "s-sum",
+   "kind": "node",
+   "at": [
+    0,
+    9.6
+   ],
+   "tone": "y",
+   "size": [
+    22,
+    2.4,
+    1
+   ],
+   "title": "2 to add, 1 to change, 2 to destroy"
+  },
+  {
+   "id": "g-img",
+   "kind": "node",
+   "at": [
+    -12,
+    -5
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "image"
+  },
+  {
+   "id": "g-net",
+   "kind": "node",
+   "at": [
+    -12,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "réseau"
+  },
+  {
+   "id": "g-vol",
+   "kind": "node",
+   "at": [
+    -12,
+    5
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "volume"
+  },
+  {
+   "id": "g-app",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "conteneur app",
+   "detail": "`image = docker_image.app.image_id`, `network = docker_network.net.name`… : chaque **référence** est une flèche du graphe."
+  },
+  {
+   "id": "g-proxy",
+   "kind": "node",
+   "at": [
+    12,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "conteneur proxy"
+  },
+  {
+   "id": "g-note",
+   "kind": "node",
+   "at": [
+    0,
+    8
+   ],
+   "tone": "n",
+   "size": [
+    24,
+    2.4,
+    1
+   ],
+   "title": "vague 1 : image, réseau, volume"
+  }
+ ],
+ "steps": [
+  {
+   "id": "symbols",
+   "label": "Symboles",
+   "title": "Quatre symboles dans un plan",
+   "body": [
+    "Chaque ressource du plan porte un symbole : ce qui va lui arriver."
+   ],
+   "show": [
+    "s-plan"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "s-add",
+      "s-add-r"
+     ],
+     "link": [
+      {
+       "from": "s-add",
+       "to": "s-add-r"
+      }
+     ],
+     "say": "`+` : la ressource n'existe pas : elle sera **créée**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "s-upd",
+      "s-upd-r"
+     ],
+     "link": [
+      {
+       "from": "s-upd",
+       "to": "s-upd-r"
+      }
+     ],
+     "say": "`~` : un réglage change, et le fournisseur sait le changer **sur place**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "s-rep",
+      "s-rep-r"
+     ],
+     "link": [
+      {
+       "from": "s-rep",
+       "to": "s-rep-r"
+      }
+     ],
+     "say": "`-/+` : un réglage change, que le fournisseur ne sait pas changer : **détruire puis recréer**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "s-del",
+      "s-del-r"
+     ],
+     "link": [
+      {
+       "from": "s-del",
+       "to": "s-del-r"
+      }
+     ],
+     "say": "`-` : la ressource n'est plus dans le code : elle sera **détruite**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "s-sum"
+     ],
+     "set": [
+      {
+       "id": "s-rep",
+       "tone": "y"
+      }
+     ],
+     "say": "Le résumé compte un remplacement **deux fois** : un ajout et une destruction."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "label": "Le graphe",
+   "title": "Des références au graphe",
+   "body": [
+    "Terraform déduit l'ordre des références entre ressources."
+   ],
+   "show": [
+    "g-img",
+    "g-net",
+    "g-vol",
+    "g-app",
+    "g-proxy"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "g-img",
+       "to": "g-app"
+      },
+      {
+       "from": "g-net",
+       "to": "g-app"
+      },
+      {
+       "from": "g-vol",
+       "to": "g-app"
+      }
+     ],
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "y"
+      }
+     ],
+     "say": "Le conteneur app **fait référence** à l'image, au réseau et au volume."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "g-app",
+       "to": "g-proxy"
+      }
+     ],
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "n"
+      },
+      {
+       "id": "g-proxy",
+       "tone": "y"
+      }
+     ],
+     "say": "Le proxy fait référence au **nom** du conteneur app."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "g-note"
+     ],
+     "set": [
+      {
+       "id": "g-proxy",
+       "tone": "n"
+      },
+      {
+       "id": "g-img",
+       "tone": "g"
+      },
+      {
+       "id": "g-net",
+       "tone": "g"
+      },
+      {
+       "id": "g-vol",
+       "tone": "g"
+      }
+     ],
+     "say": "Sans flèche entre elles, l'image, le réseau et le volume se créent **en même temps**."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "g"
+      },
+      {
+       "id": "g-note",
+       "title": "vague 2 : conteneur app"
+      }
+     ],
+     "say": "Puis le conteneur app, dont tout ce qu'il attend existe."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-proxy",
+       "tone": "g"
+      },
+      {
+       "id": "g-note",
+       "title": "vague 3 : conteneur proxy"
+      }
+     ],
+     "say": "Enfin le proxy. Un **destroy** suit le même graphe, à l'envers."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

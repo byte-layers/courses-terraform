@@ -1,0 +1,7 @@
+# Terraform : le cache des providers et le state
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Les secrets : jamais dans Git
+secrets.auto.tfvars

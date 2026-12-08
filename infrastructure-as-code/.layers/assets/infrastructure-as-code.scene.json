@@ -1,0 +1,803 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "infrastructure-as-code",
+ "title": "L'infrastructure as code",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "code"
+  },
+  {
+   "tone": "b",
+   "label": "Terraform"
+  },
+  {
+   "tone": "g",
+   "label": "infrastructure"
+  },
+  {
+   "tone": "r",
+   "label": "erreur, suppression"
+  }
+ ],
+ "entities": [
+  {
+   "id": "d-script",
+   "kind": "node",
+   "at": [
+    -11,
+    -4
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    3,
+    1
+   ],
+   "title": "script.sh",
+   "sub": "les étapes",
+   "detail": "Un script **impératif** : « crée un serveur, puis un deuxième, puis un réseau ». Il dit **comment** faire."
+  },
+  {
+   "id": "d-file",
+   "kind": "node",
+   "at": [
+    -11,
+    4
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    3,
+    1
+   ],
+   "title": "main.tf",
+   "sub": "l'état voulu",
+   "detail": "Un fichier **déclaratif** : « il doit exister deux serveurs et un réseau ». Il dit **quoi** obtenir."
+  },
+  {
+   "id": "d-tool",
+   "kind": "node",
+   "at": [
+    0,
+    4
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    3,
+    1
+   ],
+   "title": "Terraform",
+   "sub": "calcule l'écart"
+  },
+  {
+   "id": "d-cloud",
+   "kind": "layer",
+   "at": [
+    11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    13,
+    1
+   ],
+   "title": "fournisseur",
+   "sub": "ce qui existe"
+  },
+  {
+   "id": "d-s1",
+   "kind": "node",
+   "at": [
+    0,
+    -3.5
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "d-cloud",
+   "title": "serveur 1"
+  },
+  {
+   "id": "d-s2",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "d-cloud",
+   "title": "serveur 2"
+  },
+  {
+   "id": "d-net",
+   "kind": "node",
+   "at": [
+    0,
+    2.5
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "d-cloud",
+   "title": "réseau"
+  },
+  {
+   "id": "d-s3",
+   "kind": "node",
+   "at": [
+    0,
+    5.2
+   ],
+   "tone": "r",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "d-cloud",
+   "title": "serveur 3 ?",
+   "sub": "doublon"
+  },
+  {
+   "id": "p-file",
+   "kind": "node",
+   "at": [
+    -12,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    3,
+    1
+   ],
+   "title": "main.tf",
+   "sub": "en HCL",
+   "detail": "Le code Terraform s'écrit en **HCL**, un langage de configuration lisible, le même pour tous les fournisseurs."
+  },
+  {
+   "id": "p-core",
+   "kind": "node",
+   "at": [
+    -3,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    6.5,
+    3,
+    1
+   ],
+   "title": "Terraform",
+   "sub": "le moteur"
+  },
+  {
+   "id": "p-docker",
+   "kind": "node",
+   "at": [
+    6,
+    -5.4
+   ],
+   "tone": "b",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "docker",
+   "sub": "provider",
+   "detail": "Docker sur un poste : images, conteneurs, réseaux, volumes."
+  },
+  {
+   "id": "p-docker-api",
+   "kind": "node",
+   "at": [
+    13.5,
+    -5.4
+   ],
+   "tone": "g",
+   "size": [
+    5.5,
+    2.6,
+    1
+   ],
+   "title": "API docker"
+  },
+  {
+   "id": "p-aws",
+   "kind": "node",
+   "at": [
+    6,
+    -1.8000000000000003
+   ],
+   "tone": "b",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "aws",
+   "sub": "provider",
+   "detail": "Amazon Web Services : machines, réseaux, bases, stockage."
+  },
+  {
+   "id": "p-aws-api",
+   "kind": "node",
+   "at": [
+    13.5,
+    -1.8000000000000003
+   ],
+   "tone": "g",
+   "size": [
+    5.5,
+    2.6,
+    1
+   ],
+   "title": "API aws"
+  },
+  {
+   "id": "p-gitlab",
+   "kind": "node",
+   "at": [
+    6,
+    1.7999999999999998
+   ],
+   "tone": "b",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "gitlab",
+   "sub": "provider",
+   "detail": "GitLab : groupes, projets, variables de CI, membres."
+  },
+  {
+   "id": "p-gitlab-api",
+   "kind": "node",
+   "at": [
+    13.5,
+    1.7999999999999998
+   ],
+   "tone": "g",
+   "size": [
+    5.5,
+    2.6,
+    1
+   ],
+   "title": "API gitlab"
+  },
+  {
+   "id": "p-local",
+   "kind": "node",
+   "at": [
+    6,
+    5.4
+   ],
+   "tone": "b",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "local",
+   "sub": "provider",
+   "detail": "Des fichiers sur le poste : utile pour apprendre."
+  },
+  {
+   "id": "p-local-api",
+   "kind": "node",
+   "at": [
+    13.5,
+    5.4
+   ],
+   "tone": "g",
+   "size": [
+    5.5,
+    2.6,
+    1
+   ],
+   "title": "API local"
+  },
+  {
+   "id": "c-write",
+   "kind": "node",
+   "at": [
+    -12,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    6.5,
+    2.8,
+    1
+   ],
+   "title": "écrire",
+   "detail": "Écrire ou modifier les fichiers `.tf`."
+  },
+  {
+   "id": "c-init",
+   "kind": "node",
+   "at": [
+    -4,
+    -4.5
+   ],
+   "tone": "b",
+   "size": [
+    6.5,
+    2.8,
+    1
+   ],
+   "title": "init",
+   "detail": "`terraform init` télécharge les providers déclarés. Une fois, puis à chaque nouveau provider ou module."
+  },
+  {
+   "id": "c-plan",
+   "kind": "node",
+   "at": [
+    4,
+    -4.5
+   ],
+   "tone": "b",
+   "size": [
+    6.5,
+    2.8,
+    1
+   ],
+   "title": "plan",
+   "detail": "`terraform plan` calcule ce qui va changer, sans rien toucher."
+  },
+  {
+   "id": "c-apply",
+   "kind": "node",
+   "at": [
+    12,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    6.5,
+    2.8,
+    1
+   ],
+   "title": "apply",
+   "detail": "`terraform apply` refait le plan, demande `yes`, puis applique."
+  },
+  {
+   "id": "c-real",
+   "kind": "node",
+   "at": [
+    4,
+    4.5
+   ],
+   "tone": "g",
+   "size": [
+    6.5,
+    2.8,
+    1
+   ],
+   "title": "infrastructure",
+   "detail": "Ce qui existe chez le fournisseur, conforme aux fichiers."
+  },
+  {
+   "id": "c-destroy",
+   "kind": "node",
+   "at": [
+    -4,
+    4.5
+   ],
+   "tone": "r",
+   "size": [
+    6.5,
+    2.8,
+    1
+   ],
+   "title": "destroy",
+   "detail": "`terraform destroy` supprime tout ce que la configuration a créé."
+  }
+ ],
+ "steps": [
+  {
+   "id": "declare",
+   "label": "Déclarer",
+   "title": "Dire comment, ou dire quoi",
+   "body": [
+    "Le même besoin, écrit de deux façons."
+   ],
+   "show": [
+    "d-script",
+    "d-cloud"
+   ],
+   "links": [
+    {
+     "from": "d-script",
+     "to": "d-cloud"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-s1",
+      "d-s2",
+      "d-net"
+     ],
+     "set": [
+      {
+       "id": "d-script",
+       "tone": "y"
+      }
+     ],
+     "say": "Un script **impératif** enchaîne des étapes : créer, créer, créer."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-s3"
+     ],
+     "set": [
+      {
+       "id": "d-script",
+       "tone": "v"
+      }
+     ],
+     "say": "Relancé, il **refait** les étapes : un serveur de trop, ou une erreur."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "d-s3"
+     ],
+     "unlink": [
+      {
+       "from": "d-script",
+       "to": "d-cloud"
+      }
+     ],
+     "show": [
+      "d-file",
+      "d-tool"
+     ],
+     "link": [
+      {
+       "from": "d-file",
+       "to": "d-tool"
+      },
+      {
+       "from": "d-tool",
+       "to": "d-cloud"
+      }
+     ],
+     "say": "Un fichier **déclaratif** décrit l'**état voulu** : deux serveurs et un réseau.",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-file",
+      "d-tool",
+      "d-cloud"
+     ],
+     "label": "appliquer",
+     "explain": [
+      "Terraform lit l'état voulu…",
+      "…le compare à ce qui existe, et ne fait que la **différence** : ici, rien."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-cloud",
+       "tone": "y"
+      }
+     ],
+     "say": "Relancé dix fois, il donne le même résultat : il est **idempotent**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "providers",
+   "label": "Providers",
+   "title": "Un moteur, des providers",
+   "body": [
+    "Terraform ne connaît aucun fournisseur : ses providers, si."
+   ],
+   "show": [
+    "p-file",
+    "p-core"
+   ],
+   "links": [
+    {
+     "from": "p-file",
+     "to": "p-core"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "p-file",
+       "tone": "y"
+      }
+     ],
+     "say": "Le fichier est écrit en **HCL**, lu par le moteur de Terraform."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "p-docker",
+      "p-aws",
+      "p-gitlab",
+      "p-local"
+     ],
+     "link": [
+      {
+       "from": "p-core",
+       "to": "p-docker"
+      },
+      {
+       "from": "p-core",
+       "to": "p-aws"
+      },
+      {
+       "from": "p-core",
+       "to": "p-gitlab"
+      },
+      {
+       "from": "p-core",
+       "to": "p-local"
+      }
+     ],
+     "set": [
+      {
+       "id": "p-file",
+       "tone": "v"
+      }
+     ],
+     "say": "Le moteur délègue à des **providers** : un par fournisseur ou par outil.",
+     "ms": 900
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "p-docker-api",
+      "p-aws-api",
+      "p-gitlab-api",
+      "p-local-api"
+     ],
+     "link": [
+      {
+       "from": "p-docker",
+       "to": "p-docker-api"
+      },
+      {
+       "from": "p-aws",
+       "to": "p-aws-api"
+      },
+      {
+       "from": "p-gitlab",
+       "to": "p-gitlab-api"
+      },
+      {
+       "from": "p-local",
+       "to": "p-local-api"
+      }
+     ],
+     "say": "Chaque provider parle à l'**API** de son fournisseur."
+    },
+    {
+     "do": "send",
+     "path": [
+      "p-file",
+      "p-core",
+      "p-docker",
+      "p-docker-api"
+     ],
+     "label": "créer",
+     "explain": [
+      "Le moteur lit les blocs du fichier…",
+      "…confie les ressources docker au provider docker…",
+      "…qui appelle l'API de Docker."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "p-core",
+       "tone": "y"
+      }
+     ],
+     "say": "Changer de fournisseur, c'est changer de provider et de ressources ; le langage et le cycle restent."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "cycle",
+   "label": "Cycle",
+   "title": "Écrire, init, plan, apply",
+   "body": [
+    "Le même cycle, pour tout changement."
+   ],
+   "show": [
+    "c-write"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-write",
+       "tone": "y"
+      }
+     ],
+     "say": "On **écrit** l'état voulu dans des fichiers."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-init"
+     ],
+     "link": [
+      {
+       "from": "c-write",
+       "to": "c-init"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-write",
+       "tone": "v"
+      }
+     ],
+     "say": "**init** prépare le dossier : il télécharge les providers."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-plan"
+     ],
+     "link": [
+      {
+       "from": "c-init",
+       "to": "c-plan"
+      }
+     ],
+     "say": "**plan** dit ce qui va changer, sans rien toucher."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-apply",
+      "c-real"
+     ],
+     "link": [
+      {
+       "from": "c-plan",
+       "to": "c-apply"
+      },
+      {
+       "from": "c-apply",
+       "to": "c-real"
+      }
+     ],
+     "say": "**apply** applique ce plan, après un `yes`."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "c-real",
+       "to": "c-write",
+       "dashed": true
+      }
+     ],
+     "set": [
+      {
+       "id": "c-write",
+       "tone": "y"
+      }
+     ],
+     "say": "Un besoin change : on **réécrit**, puis plan et apply. init ne revient qu'avec un nouveau provider."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-destroy"
+     ],
+     "link": [
+      {
+       "from": "c-real",
+       "to": "c-destroy"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-write",
+       "tone": "v"
+      },
+      {
+       "id": "c-real",
+       "tone": "n"
+      }
+     ],
+     "say": "Et quand l'infrastructure ne sert plus, **destroy** la supprime en entier."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

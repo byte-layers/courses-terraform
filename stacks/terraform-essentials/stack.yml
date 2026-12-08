@@ -1,0 +1,31 @@
+title: "Les essentiels de Terraform : de la première ressource au state partagé"
+description: "Décrire une infrastructure dans des fichiers, du premier fichier local à une pile WordPress + MySQL sous Docker : plan, graphe, variables, secrets, boucles, modules, puis un state partagé et verrouillé dans GitLab. Avec Terraform ou OpenTofu."
+level: intermediate
+tags: [terraform, iac, docker, gitlab]
+prerequisites: "Savoir utiliser la ligne de commande et Git, connaître les bases de Docker (images, conteneurs, volumes, Docker Compose), et avoir un compte sur gitlab.com ou une instance GitLab pour le dernier lab."
+layers:
+  - title: "Comprendre"
+    summary: "Ce qu'apporte l'infrastructure as code, et comment Terraform travaille"
+    contents:
+      - { slug: beyond-ci-cd }
+      - { slug: infrastructure-as-code, role: read-first }
+  - title: "Première configuration"
+    summary: "Installer Terraform, créer une ressource, lire son state"
+    contents:
+      - { slug: terraform-state }
+      - { slug: terraform-first-config, role: proof }
+  - title: "Piloter Docker"
+    summary: "Lire un plan, comprendre le graphe, traduire une pile Compose en HCL"
+    contents:
+      - { slug: terraform-plan-and-graph }
+      - { slug: terraform-docker-provider, role: proof }
+  - title: "Paramétrer"
+    summary: "Variables, secrets, locals, boucles, conditions et modules"
+    contents:
+      - { slug: terraform-hcl-variables }
+      - { slug: terraform-hcl-loops-modules, role: proof }
+  - title: "Partager le state"
+    summary: "Un backend distant, un verrou partagé, le state dans GitLab"
+    contents:
+      - { slug: terraform-remote-backend, role: read-first }
+      - { slug: terraform-gitlab-state, role: proof }

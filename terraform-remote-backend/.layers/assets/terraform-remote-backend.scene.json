@@ -1,0 +1,418 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-remote-backend",
+ "title": "Le state partagé",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "qui applique"
+  },
+  {
+   "tone": "b",
+   "label": "state"
+  },
+  {
+   "tone": "i",
+   "label": "verrou"
+  },
+  {
+   "tone": "g",
+   "label": "infrastructure"
+  },
+  {
+   "tone": "r",
+   "label": "conflit"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-alice",
+   "kind": "layer",
+   "at": [
+    -11,
+    -3.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    7,
+    1
+   ],
+   "title": "poste d'Alice"
+  },
+  {
+   "id": "a-alice-st",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "in": "a-alice",
+   "title": "terraform.tfstate",
+   "sub": "3 ressources"
+  },
+  {
+   "id": "a-karim",
+   "kind": "layer",
+   "at": [
+    -11,
+    5.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    7,
+    1
+   ],
+   "title": "poste de Karim"
+  },
+  {
+   "id": "a-karim-st",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "in": "a-karim",
+   "title": "terraform.tfstate",
+   "sub": "vide"
+  },
+  {
+   "id": "a-infra",
+   "kind": "node",
+   "at": [
+    10,
+    1
+   ],
+   "tone": "g",
+   "size": [
+    9,
+    3.4,
+    1
+   ],
+   "title": "infrastructure",
+   "sub": "3 ressources"
+  },
+  {
+   "id": "a-dup",
+   "kind": "node",
+   "at": [
+    10,
+    6.5
+   ],
+   "tone": "r",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "title": "doublon",
+   "sub": "3 ressources de plus"
+  },
+  {
+   "id": "b-alice",
+   "kind": "node",
+   "at": [
+    -12,
+    -5
+   ],
+   "tone": "v",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "Alice"
+  },
+  {
+   "id": "b-karim",
+   "kind": "node",
+   "at": [
+    -12,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "Karim"
+  },
+  {
+   "id": "b-ci",
+   "kind": "node",
+   "at": [
+    -12,
+    5
+   ],
+   "tone": "v",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "pipeline de CI"
+  },
+  {
+   "id": "b-state",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    3.4,
+    1
+   ],
+   "title": "backend distant",
+   "sub": "un seul state",
+   "detail": "Le state vit sur un service partagé : GitLab, un bucket S3… Tout le monde lit et écrit **le même**."
+  },
+  {
+   "id": "b-infra",
+   "kind": "node",
+   "at": [
+    12,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    3.4,
+    1
+   ],
+   "title": "infrastructure"
+  }
+ ],
+ "steps": [
+  {
+   "id": "local",
+   "label": "State local",
+   "title": "Chacun son state, chacun sa vérité",
+   "body": [
+    "Un state sur un poste ne se partage pas."
+   ],
+   "show": [
+    "a-alice",
+    "a-alice-st",
+    "a-infra"
+   ],
+   "links": [
+    {
+     "from": "a-alice-st",
+     "to": "a-infra"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-alice-st",
+       "tone": "y"
+      }
+     ],
+     "say": "Alice a créé l'infrastructure : son **state** la connaît."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-karim",
+      "a-karim-st"
+     ],
+     "set": [
+      {
+       "id": "a-alice-st",
+       "tone": "b"
+      }
+     ],
+     "say": "Karim clone le code. Le state, lui, est resté sur le poste d'Alice."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-karim-st",
+       "tone": "y"
+      }
+     ],
+     "say": "Pour Karim, rien n'existe : son plan veut **tout créer**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-dup"
+     ],
+     "link": [
+      {
+       "from": "a-karim-st",
+       "to": "a-dup"
+      }
+     ],
+     "set": [
+      {
+       "id": "a-karim-st",
+       "tone": "r"
+      }
+     ],
+     "say": "S'il applique, il crée un **doublon**, ou se heurte à des noms déjà pris."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "remote",
+   "label": "Backend distant",
+   "title": "Un state partagé, et un verrou",
+   "body": [
+    "Le state quitte les postes pour un service partagé."
+   ],
+   "show": [
+    "b-alice",
+    "b-karim",
+    "b-ci",
+    "b-state",
+    "b-infra"
+   ],
+   "links": [
+    {
+     "from": "b-alice",
+     "to": "b-state"
+    },
+    {
+     "from": "b-karim",
+     "to": "b-state"
+    },
+    {
+     "from": "b-ci",
+     "to": "b-state"
+    },
+    {
+     "from": "b-state",
+     "to": "b-infra"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-state",
+       "tone": "y"
+      }
+     ],
+     "say": "Alice, Karim et le pipeline lisent **le même state** : chacun voit l'infrastructure."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-state",
+       "tone": "i",
+       "sub": "verrouillé par Alice"
+      },
+      {
+       "id": "b-alice",
+       "tone": "y"
+      }
+     ],
+     "say": "Alice lance un apply : le backend pose un **verrou**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-alice",
+      "b-state",
+      "b-infra"
+     ],
+     "label": "apply",
+     "explain": [
+      "Alice tient le verrou…",
+      "…et applique ses changements."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-karim",
+       "tone": "r"
+      }
+     ],
+     "say": "Karim lance un apply au même moment : **refusé**, le state est verrouillé."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-state",
+       "tone": "b",
+       "sub": "un seul state"
+      },
+      {
+       "id": "b-alice",
+       "tone": "v"
+      },
+      {
+       "id": "b-karim",
+       "tone": "y"
+      }
+     ],
+     "say": "L'apply d'Alice fini, le verrou est levé : Karim relance, sur un state à jour."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}
