@@ -9,10 +9,16 @@ La machine tourne, le port 22 est ouvert à votre IP, et AWS a installé votre c
 
 <!-- goal: connect, observe -->
 
-La commande assemble trois morceaux : `-i` désigne la clé privée, `ec2-user` est l'utilisateur des images Amazon Linux, et `$(terraform output -raw public_ip)` est remplacé par l'IP publique, lue dans le state (`-raw` l'écrit sans guillemets) :
+L'output `ssh_command` de l'étape 04 contient la commande toute prête. Affichez-la, sans guillemets grâce à `-raw` :
 
 ```exec
-cd ~/byte-layers/terraform/aws-ec2 && ssh -i ~/.ssh/byte-layers-lab.pem ec2-user@$(terraform output -raw public_ip)
+cd ~/byte-layers/terraform/aws-ec2 && terraform output -raw ssh_command
+```
+
+🚧 **À taper** : la commande affichée, dans le terminal. Elle assemble trois morceaux : `-i` désigne la clé privée, `ec2-user` est l'utilisateur des images Amazon Linux, puis vient l'IP publique.
+
+```hint
+Copiez la ligne affichée, par exemple `ssh -i ~/.ssh/byte-layers-lab.pem ec2-user@15.188.48.175`, et lancez-la. Si elle affiche autre chose, relisez l'output ssh_command de 04.3.
 ```
 
 À la première connexion, `ssh` ne connaît pas encore cette machine et demande confirmation :
@@ -72,7 +78,7 @@ echo "Connexion SSH à $IP réussie, en ec2-user."
 🧪 **Expérience.** Que se passe-t-il si votre IP n'est plus celle autorisée ? Simulez-le : appliquez la configuration avec une autre adresse, `203.0.113.7`, réservée à la documentation et utilisée par personne. Une valeur passée par `-var` l'emporte sur `terraform.tfvars` :
 
 ```exec
-terraform apply -var my_ip=203.0.113.7
+cd ~/byte-layers/terraform/aws-ec2 && terraform apply -var my_ip=203.0.113.7
 ```
 
 Avant de lire le plan, demandez-vous : la machine va-t-elle être recréée ? Le plan répond :
@@ -84,13 +90,15 @@ Avant de lire le plan, demandez-vous : la machine va-t-elle être recréée ? Le
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-Seul le security group change, **sur place** (`~`) : la machine n'est pas touchée. Répondez `yes`, puis tentez de vous connecter :
+Seul le security group change, **sur place** (`~`) : la machine n'est pas touchée. Répondez `yes`, puis tentez de vous connecter, avec une attente courte :
 
 ```exec
-ssh -o ConnectTimeout=10 -i ~/.ssh/byte-layers-lab.pem ec2-user@$(terraform output -raw public_ip)
+cd ~/byte-layers/terraform/aws-ec2 && ssh -o ConnectTimeout=10 -i ~/.ssh/byte-layers-lab.pem ec2-user@$(terraform output -raw public_ip)
 ```
 
-`ConnectTimeout=10` abrège l'attente. Aucun refus, aucun message : le security group ignore vos paquets, et `ssh` abandonne :
+> 🔍 **Comprendre la commande.** C'est la commande de 05.1, avec deux différences. `-o ConnectTimeout=10` abandonne au bout de 10 secondes, sans attendre le délai du système. `$(terraform output -raw public_ip)` est remplacé par l'IP publique, lue dans le state.
+
+Aucun refus, aucun message : le security group ignore vos paquets, et `ssh` abandonne :
 
 ```text
 Connection to 15.188.48.175 port 22 timed out
@@ -99,12 +107,12 @@ Connection to 15.188.48.175 port 22 timed out
 C'est ce que verra tout autre poste sur Internet. Rétablissez votre accès : sans `-var`, Terraform reprend `terraform.tfvars`, et le plan remet votre IP.
 
 ```exec
-terraform apply
+cd ~/byte-layers/terraform/aws-ec2 && terraform apply
 ```
 
-Répondez `yes`, puis reconnectez-vous avec la commande de 05.1 : l'accès est revenu.
+Répondez `yes`, puis reconnectez-vous avec la commande `ssh_command` de 05.1 : l'accès est revenu.
 
-> ⚖️ **Remarque.** Si votre fournisseur d'accès change votre IP, vous vivrez cette coupure pour de vrai. Le remède est le même : réécrire `terraform.tfvars` avec la commande de 04.1, puis `terraform apply`.
+> ⚖️ **Remarque.** Si votre fournisseur d'accès change votre IP, vous vivrez cette coupure pour de vrai. Le remède est le même : relire votre IP avec `curl` comme en 04.1, la reporter dans `terraform.tfvars`, puis `terraform apply`.
 
 ```verify
 D=~/byte-layers/terraform/aws-ec2

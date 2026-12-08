@@ -12,7 +12,7 @@ Vous avez le type et l'image. Il reste à créer la machine, et le **pare-feu** 
 Une machine joignable depuis Internet reçoit des tentatives de connexion SSH en quelques minutes. Le pare-feu n'ouvrira donc le port 22 qu'à **une seule adresse** : la vôtre. Le service `checkip.amazonaws.com` vous la renvoie, telle qu'Internet la voit :
 
 ```exec
-curl -s https://checkip.amazonaws.com
+cd ~/byte-layers/terraform/aws-ec2 && curl -s https://checkip.amazonaws.com
 ```
 
 Cette adresse change d'un réseau à l'autre, et d'un jour à l'autre chez certains fournisseurs d'accès : elle ne s'écrit pas en dur dans le code, elle devient une **variable**, `my_ip`. Le nom de la paire de clés en devient une autre, `key_name`, avec une valeur par défaut.
@@ -55,19 +55,15 @@ variable "key_name" {
 ```
 ````
 
-`my_ip` n'a pas de valeur par défaut : donnez-la dans `terraform.tfvars`, que Terraform lit seul. Cette commande l'écrit avec votre adresse :
+`my_ip` n'a pas de valeur par défaut : elle se donne dans un fichier **`terraform.tfvars`**, que Terraform lit seul à chaque `plan` et `apply`. Une ligne par variable, `nom = valeur`.
 
-```exec
-echo "my_ip = \"$(curl -s https://checkip.amazonaws.com)\"" > terraform.tfvars
+🚧 **À écrire** : créez `~/byte-layers/terraform/aws-ec2/terraform.tfvars` avec une seule ligne qui donne à `my_ip` l'adresse affichée par `curl`, entre guillemets.
+
+📖 [Terraform : les fichiers de définition de variables](https://developer.hashicorp.com/terraform/language/values/variables#variable-definitions-tfvars-files)
+
+```hint
+Une ligne, avec votre adresse à vous : `my_ip = "146.70.40.173"`. Pas de `/32` ici : le security group l'ajoutera.
 ```
-
-| Morceau | Rôle |
-|---|---|
-| `$(curl -s https://checkip.amazonaws.com)` | remplacé par la réponse de `curl` : votre adresse |
-| `\"` | un guillemet écrit dans le fichier, et non la fin de la chaîne de `echo` |
-| `> terraform.tfvars` | écrit la ligne dans le fichier, en remplaçant son contenu |
-
-`cat terraform.tfvars` affiche par exemple `my_ip = "146.70.40.173"`.
 
 ```verify
 D=~/byte-layers/terraform/aws-ec2
@@ -96,7 +92,15 @@ La machine est une ressource **`aws_instance`**. Ses arguments :
 
 `sort` range une liste par ordre alphabétique, et `[0]` prend le premier élément : `t3.micro` avant `t8i.micro`. Sans `sort`, le choix suivrait l'ordre de la réponse d'AWS, qui n'est pas garanti.
 
-Vous ne déclarez ni réseau ni sous-réseau : chaque région d'un compte a un **VPC par défaut**, un réseau privé déjà prêt, avec un sous-réseau par zone. AWS y place la machine et lui donne une **IP publique**.
+Vous ne déclarez ni réseau ni sous-réseau : chaque région d'un compte a un **VPC par défaut**, un réseau privé déjà prêt, avec un sous-réseau par zone. AWS y place la machine et lui donne une **IP publique**. Le chemin d'une connexion SSH :
+
+```text
+ votre poste            Internet          région eu-west-3, VPC par défaut
+ 146.70.40.173  ──ssh, port 22──▶  [ security group ]  ──▶  instance t3.micro
+                                    port 22 ouvert à          IP publique 15.188.48.175
+                                    146.70.40.173/32
+ un autre poste ──────────────────▶  ✗ ignoré
+```
 
 🚧 **À écrire** : ajoutez ces deux blocs à la fin de `~/byte-layers/terraform/aws-ec2/main.tf`, sous les deux sources de données.
 
@@ -187,7 +191,7 @@ Ce security group n'a aucune règle `egress` : Terraform retire celle qu'AWS met
 D=~/byte-layers/terraform/aws-ec2
 grep -Eq 'resource *"aws_security_group" *"ssh"' "$D/main.tf" || { echo "main.tf : il manque resource \"aws_security_group\" \"ssh\"."; exit 1; }
 grep -Eq 'from_port *= *22' "$D/main.tf" || { echo "main.tf : la règle ingress doit commencer au port 22."; exit 1; }
-grep -Eq 'cidr_blocks *= *\[ *"\$\{ *var\.my_ip *\}/32" *\]' "$D/main.tf" || { echo "main.tf : cidr_blocks doit valoir [\"\${var.my_ip}/32\"]."; exit 1; }
+grep -E 'cidr_blocks' "$D/main.tf" | grep 'var\.my_ip' | grep -q '/32' || { echo "main.tf : cidr_blocks doit autoriser var.my_ip suivie de /32."; exit 1; }
 grep -Eq 'resource *"aws_instance" *"web"' "$D/main.tf" || { echo "main.tf : il manque resource \"aws_instance\" \"web\"."; exit 1; }
 grep -Eq 'ami *= *data\.aws_ami\.al2023\.id' "$D/main.tf" || { echo "main.tf : ami doit valoir data.aws_ami.al2023.id."; exit 1; }
 grep -Eq 'instance_type *= *sort\( *data\.aws_ec2_instance_types\.free\.instance_types *\)\[0\]' "$D/main.tf" || { echo "main.tf : instance_type doit prendre sort(…)[0] sur la liste des types gratuits."; exit 1; }
@@ -199,7 +203,7 @@ echo "Le security group et l'instance sont écrits."
 
 <!-- goal: configure, run, observe -->
 
-Pour vous connecter, il vous faudra l'IP publique de la machine, connue seulement après sa création.
+Pour vous connecter, il vous faudra l'IP publique de la machine, connue seulement après sa création. Cette partie est **moins guidée** : les outputs, vous en avez écrit à l'étape 03, et l'interpolation `${…}` au lab 1.
 
 🚧 **À écrire** : ajoutez ces trois outputs à la fin de `~/byte-layers/terraform/aws-ec2/outputs.tf`.
 
@@ -209,12 +213,12 @@ output "instance_type" {
 }
 
 output "public_ip" {
-  # TODO : value, l'attribut public_ip de la ressource aws_instance.web
+  # TODO : value, l'IP publique de l'instance
 }
 
 output "ssh_command" {
-  # TODO : value, une chaîne : ssh -i ~/.ssh/byte-layers-lab.pem ec2-user@
-  #        suivi de l'IP publique, insérée avec ${…}
+  # TODO : value, la commande ssh complète vers la machine, prête
+  #        à copier : la clé de 01.3, l'utilisateur ec2-user, l'IP
 }
 ```
 
@@ -253,7 +257,7 @@ output "ssh_command" {
 Lisez le plan avant d'appliquer : c'est lui qui dit ce qui sera créé, et donc payé.
 
 ```exec
-terraform plan
+cd ~/byte-layers/terraform/aws-ec2 && terraform plan
 ```
 
 Deux créations, et le type déjà connu, puisqu'il vient d'une source de données lue au plan :
@@ -273,7 +277,7 @@ Plan: 2 to add, 0 to change, 0 to destroy.
 Appliquez, et répondez `yes` quand Terraform le demande :
 
 ```exec
-terraform apply
+cd ~/byte-layers/terraform/aws-ec2 && terraform apply
 ```
 
 Le security group est créé d'abord : l'instance cite son `id`, Terraform en déduit l'ordre. La machine démarre en une quinzaine de secondes :

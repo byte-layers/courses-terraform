@@ -118,7 +118,7 @@ output "ami" {
 Avant de lancer, une prédiction : combien de types gratuits, en `micro` et en x86_64, la région de Paris va-t-elle vous proposer ? Notez votre réponse. Puis lancez un `apply` :
 
 ```exec
-terraform apply
+cd ~/byte-layers/terraform/aws-ec2 && terraform apply
 ```
 
 C'est le premier contact avec AWS : vos clés d'accès servent ici. Le plan ne crée rien, il annonce seulement des outputs :
@@ -146,9 +146,13 @@ TF=$(command -v terraform || command -v tofu)
 cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
 grep -Eq 'data *"aws_ec2_instance_types" *"free"' main.tf || { echo "main.tf : il manque data \"aws_ec2_instance_types\" \"free\"."; exit 1; }
 grep -q 'free-tier-eligible' main.tf || { echo "main.tf : il manque le filtre free-tier-eligible."; exit 1; }
-grep -q 'x86_64' main.tf || { echo "main.tf : il manque le filtre sur l'architecture x86_64."; exit 1; }
+grep -q 'processor-info.supported-architecture' main.tf || { echo "main.tf : il manque le filtre processor-info.supported-architecture."; exit 1; }
+grep -Eq 'name *= *"instance-type"' main.tf || { echo "main.tf : il manque le filtre instance-type, sur les tailles micro."; exit 1; }
 grep -Eq 'data *"aws_ami" *"al2023"' main.tf || { echo "main.tf : il manque data \"aws_ami\" \"al2023\"."; exit 1; }
-"$TF" output -raw ami 2>/dev/null | grep -q '^al2023-ami-' || { echo "L'output ami ne donne pas une image al2023 : lancez terraform apply et répondez yes."; exit 1; }
-"$TF" output -json free_types 2>/dev/null | grep -q 'micro' || { echo "L'output free_types est vide : vérifiez les trois filtres, puis relancez terraform apply."; exit 1; }
+A=$("$TF" output -raw ami 2>/dev/null)
+case "$A" in al2023-ami-*-x86_64) ;; *) echo "L'output ami ne donne pas une image al2023 x86_64 (« $A ») : vérifiez le filtre de l'image, puis relancez terraform apply."; exit 1 ;; esac
+T=$("$TF" output -json free_types 2>/dev/null | tr -d '[]" ' | tr ',' '\n' | grep .)
+[ -n "$T" ] || { echo "L'output free_types est vide : vérifiez les trois filtres, puis relancez terraform apply."; exit 1; }
+echo "$T" | grep -vq '\.micro$' && { echo "free_types contient d'autres tailles que micro : $(echo $T) ; vérifiez le filtre instance-type."; exit 1; }
 echo "Terraform a trouvé une image et des types gratuits."
 ```

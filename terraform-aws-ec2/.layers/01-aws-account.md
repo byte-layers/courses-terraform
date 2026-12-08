@@ -15,7 +15,7 @@ Avant de créer quoi que ce soit, posez un filet. Dans la barre de recherche, ou
 
 ## 01.2 - Un utilisateur pour Terraform
 
-Le compte root peut tout, y compris fermer le compte : on ne lui crée **jamais** de clé d'accès. Terraform aura son propre utilisateur, limité aux machines EC2. Dans la console, ouvrez **IAM** (Identity and Access Management), puis **Users**, **Create user** :
+Le compte root peut tout, y compris fermer le compte : on ne lui crée **jamais** de clé d'accès. Terraform aura son propre utilisateur, limité à EC2 et à ses services. Dans la console, ouvrez **IAM** (Identity and Access Management), puis **Users**, **Create user** :
 
 | Écran | Ce que vous saisissez |
 |---|---|
@@ -39,7 +39,9 @@ aws_access_key_id     = AKIA…
 aws_secret_access_key = …
 ```
 
-Ce fichier contient un secret : il ne va dans aucun dépôt Git, et il reste dans votre dossier personnel, hors du dossier du lab.
+Ce fichier contient un secret : il ne va dans aucun dépôt Git, et il reste dans votre dossier personnel, hors du dossier du lab. C'est aussi pourquoi vous l'écrivez dans l'éditeur, et non par une commande : un secret tapé dans le terminal reste dans l'historique du shell.
+
+> ⚖️ **Remarque.** Une clé d'accès sans date de fin et la politique **AmazonEC2FullAccess** sont des raccourcis de lab. En équipe, on se connecte par **IAM Identity Center** (`aws sso login`), avec des clés temporaires, et chaque rôle n'a que les droits dont il a besoin.
 
 📖 [AWS : le fichier credentials](https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html#file-format-creds) · [Provider AWS : Shared Configuration and Credentials Files](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#shared-configuration-and-credentials-files)
 
