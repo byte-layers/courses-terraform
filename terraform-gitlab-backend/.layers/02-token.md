@@ -1,0 +1,71 @@
+---
+title: "02 - Donner à Terraform un accès au projet"
+description: "Relever le numéro de votre projet GitLab, créer un jeton d'accès personnel de portée api, puis le passer à Terraform par TF_HTTP_USERNAME et TF_HTTP_PASSWORD, sans l'écrire dans aucun fichier."
+---
+
+Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a pas de vérification automatique, sauf pour vos fichiers.
+
+## 02.1 - Relever le numéro du projet
+
+Chaque projet GitLab a un numéro, son **Project ID**. Sur la page de votre projet GitLab, le menu **⋮** en haut à droite propose **Copy project ID**. Notez ce numéro : l'adresse du backend le contient.
+
+<!-- capture: la page du projet GitLab, menu ⋮ ouvert sur Copy project ID -->
+
+GitLab demande le rôle **Maintainer** pour écrire ou verrouiller un state : vous êtes **Owner** de votre projet. Un collègue qui doit appliquer doit être Maintainer.
+
+📖 [GitLab : les rôles et les states Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/)
+
+## 02.2 - Créer un jeton d'accès personnel
+
+Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec des droits limités et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis **Personal access tokens** dans le menu de gauche, et **Add new token**.
+
+| Champ | Valeur |
+|---|---|
+| **Token name** | `terraform-aws-gitops` |
+| **Expiration date** | la fin de votre formation : un jeton de lab n'a pas à vivre plus longtemps |
+| **Scopes** | `api` |
+
+<!-- capture: le formulaire Add new token, nom terraform-aws-gitops, scope api coché -->
+
+**Create token** affiche le jeton, qui commence par `glpat-`. Copiez-le : GitLab ne le montrera plus.
+
+<!-- capture: la page qui affiche le jeton créé, valeur masquée, bouton de copie -->
+
+Sur une instance GitLab à vous, le chemin est le même ; seule l'adresse change.
+
+📖 [GitLab : les jetons d'accès personnels](https://docs.gitlab.com/user/profile/personal_access_tokens/)
+
+## 02.3 - Passer le jeton par l'environnement
+
+Le backend `http` de Terraform lit son identifiant dans la variable d'environnement **`TF_HTTP_USERNAME`** et son mot de passe dans **`TF_HTTP_PASSWORD`**. Le jeton ira là, et nulle part ailleurs : ni dans un fichier du projet, ni dans une option `-backend-config=password=…`, que Terraform recopierait dans `.terraform/`.
+
+Votre identifiant GitLab, celui qui apparaît dans l'adresse de votre profil, en remplaçant `alice` :
+
+```exec
+export TF_HTTP_USERNAME=alice
+```
+
+Le jeton, lu au clavier sans être affiché ni écrit dans l'historique du shell :
+
+```exec
+read -rs TF_HTTP_PASSWORD && export TF_HTTP_PASSWORD
+```
+
+🔍 **Comprendre la commande**
+
+| Morceau | Rôle |
+|---|---|
+| `read TF_HTTP_PASSWORD` | lit une ligne au clavier et la range dans la variable `TF_HTTP_PASSWORD` |
+| `-r` | garde les `\` tels quels |
+| `-s` | n'affiche pas ce que vous tapez |
+| `export TF_HTTP_PASSWORD` | rend la variable visible des programmes lancés depuis ce terminal, dont Terraform |
+
+Collez le jeton, puis **Entrée** : rien ne s'affiche, c'est voulu. Ces deux variables vivent dans ce terminal seulement ; un nouveau terminal demande de refaire ces deux commandes.
+
+> ⚖️ **Remarque.** Dans le pipeline du lab suivant, ce sont les mêmes variables, avec d'autres valeurs : l'identifiant `gitlab-ci-token` et le jeton du job, que GitLab crée à chaque job. Les fichiers du projet, eux, ne changent pas.
+
+```verify
+D=~/byte-layers/terraform/aws-gitops
+grep -rqs 'glpat-' "$D" --include='*.tf' --include='*.hcl' --include='*.tfvars' && { echo "Un jeton GitLab (glpat-…) est écrit dans un fichier de $D : retirez-le, et révoquez ce jeton."; exit 1; }
+echo "Contrôle de sécurité : aucun jeton dans les fichiers du projet. Gardez ce terminal ouvert : les deux variables n'existent que dans celui-ci."
+```
