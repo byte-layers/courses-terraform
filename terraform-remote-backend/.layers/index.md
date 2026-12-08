@@ -125,6 +125,27 @@ region = "eu-west-3"
 
 Une autre conséquence : **un state par environnement**. Si Alice et Karim gèrent une recette et une production dans le même state, un `destroy` de la recette emporte la production. On sépare donc les states, par exemple un dossier ou un fichier `-backend-config` par environnement, ou les **workspaces** de Terraform, qui donnent plusieurs states à une même configuration.
 
+Le **backend** et le **state** ne sont donc pas la même chose : le backend est l'endroit et la façon de ranger, le state est ce qui y est rangé. Un même backend range plusieurs states, chacun sous son propre nom :
+
+```mermaid
+flowchart LR
+  rec["Configuration de la recette"] --> s1
+  prod["Configuration de la production"] --> s2
+  subgraph b["Un backend distant"]
+    s1["state recette"]
+    s2["state production"]
+  end
+```
+
+Ce nom se donne dans la configuration partielle. Avec `s3`, c'est la `key` de l'exemple plus haut ; avec `http` vers GitLab, c'est le dernier mot de l'adresse, ici `recette` :
+
+```hcl
+# backend.hcl de la recette
+address        = "https://gitlab.com/api/v4/projects/<ID>/terraform/state/recette"
+lock_address   = "https://gitlab.com/api/v4/projects/<ID>/terraform/state/recette/lock"
+unlock_address = "https://gitlab.com/api/v4/projects/<ID>/terraform/state/recette/lock"
+```
+
 > ⚖️ **Remarque.** Un backend distant protège le state, mais le state reste un secret : quiconque peut le lire lit les mots de passe qu'il contient. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
 
 Pour finir :
@@ -161,7 +182,7 @@ questions:
 - Un backend **distant** donne un **state commun**, un **verrou partagé**, souvent un **historique** et un accès contrôlé, chiffré au repos.
 - Les familles : **`http`** vers GitLab, **`s3`** (et compatibles), **`azurerm`**, **`gcs`**, **HCP Terraform**.
 - Le bloc backend refuse les variables : **configuration partielle** par `-backend-config`, secrets par variables d'environnement.
-- **Un state par environnement**, pour qu'une erreur reste dans son périmètre.
+- **Un state par environnement**, pour qu'une erreur reste dans son périmètre ; un backend en range plusieurs, chacun sous son nom : la `key` pour `s3`, la fin de l'adresse pour `http`.
 
 > 📖 [Terraform : les backends](https://developer.hashicorp.com/terraform/language/backend) · [Le verrouillage du state](https://developer.hashicorp.com/terraform/language/state/locking) · [GitLab : state Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/#access-the-state-from-your-local-machine) · [Le backend s3](https://developer.hashicorp.com/terraform/language/backend/s3)
 

@@ -1,0 +1,128 @@
+---
+title: "Organiser un projet Terraform : modules et environnements"
+description: "Ranger un projet Terraform en deux dossiers : modules/ pour le code réutilisable, environments/ pour chaque environnement, un module racine avec ses valeurs, son backend et son propre state."
+tags:
+  - bit
+  - terraform
+  - iac
+difficulty: beginner
+duration: 10
+requires: "0.8.0"
+contract:
+  goal: "Expliquer comment organiser un projet Terraform en modules réutilisables et en environnements séparés, chacun avec ses valeurs et son state."
+  level: beginner
+  profile: [learner, professional]
+  knows: ["les modules de Terraform (terraform-modules)", "le state de Terraform (terraform-state)"]
+  subject: [organisation d'un projet, "modules/", "environments/", environnement, dev, prod, module racine, "<env>.tfvars", "-var-file", un state par environnement]
+  delivery: platform
+  validated_by: boris
+  validated_on: 2026-12-09
+---
+
+Un projet Terraform vit rarement dans un seul environnement : on essaie en **dev**, on livre en **prod**, parfois avec une recette entre les deux. Les mêmes ressources, avec d'autres tailles, d'autres noms, et surtout sans qu'une erreur en dev touche la prod. Ce bit présente une organisation répandue : les modules d'un côté, un dossier par environnement de l'autre.
+
+**Pour qui** : toute personne qui connaît les modules, présentés dans [Les modules de Terraform](https://byte-layers.com/fr/bits/terraform-modules), et le rôle du state, présenté dans [Le state de Terraform](https://byte-layers.com/fr/bits/terraform-state).
+
+> 📅 **Sources vérifiées le 9 décembre 2026** : developer.hashicorp.com.
+
+# Organiser un projet Terraform : modules et environnements
+
+## 1 - Les modules d'un côté, les environnements de l'autre
+
+Prenons une équipe qui livre un site : un réseau et un serveur, en dev et en prod.
+
+```scene
+lesson: assets/terraform-project-layout.scene.json
+step: split
+```
+
+Le projet a deux dossiers. **`modules/`** porte le **comment** : chaque module, un réseau, un serveur, est écrit une seule fois, avec ses variables et ses outputs. **`environments/`** porte le **combien** et le **où** : un dossier par environnement, qui appelle ces modules avec ses propres valeurs.
+
+```text
+projet/
+├── modules/
+│   ├── network/     main.tf  variables.tf  outputs.tf
+│   └── server/      main.tf  variables.tf  outputs.tf
+└── environments/
+    ├── dev/         main.tf  variables.tf  providers.tf  outputs.tf  dev.tfvars
+    └── prod/        main.tf  variables.tf  providers.tf  outputs.tf  prod.tfvars
+```
+
+Corriger le serveur se fait à un seul endroit, `modules/server`, et vaut pour tous les environnements.
+
+## 2 - Un environnement, c'est un module racine
+
+```scene
+lesson: assets/terraform-project-layout.scene.json
+step: env
+```
+
+Chaque dossier d'`environments/` est un **module racine** : on y lance `terraform init`, `plan` et `apply`. Il déclare le provider et le backend, appelle les modules par leur chemin relatif, `source = "../../modules/server"`, et garde ses **valeurs** dans son propre fichier :
+
+```hcl
+# environments/dev/dev.tfvars
+instance_type = "t3.micro"
+
+# environments/prod/prod.tfvars
+instance_type = "t3.small"
+```
+
+Terraform ne lit seul que `terraform.tfvars` et les fichiers en `.auto.tfvars`. Un fichier nommé d'après son environnement se passe par **`-var-file`** : `terraform plan -var-file=dev.tfvars`. Le nom dit, dans chaque commande et chaque log, quelles valeurs ont servi.
+
+## 3 - Un state par environnement
+
+```scene
+lesson: assets/terraform-project-layout.scene.json
+step: state
+```
+
+Chaque dossier d'environnement a **son propre state**. Un `terraform destroy` lancé dans `environments/dev` lit le state de dev et ne détruit que ce qu'il contient : la prod n'y figure pas. Avec un backend distant, les deux states vivent au même endroit, chacun sous son nom, et chaque dossier dit le sien dans sa configuration de backend.
+
+> ⚖️ **Remarque.** Ce n'est pas la seule organisation. Une seule configuration avec un fichier de valeurs par environnement, choisi à l'`init` et au `plan`, évite de répéter les `main.tf` ; les **workspaces** de Terraform donnent plusieurs states à une même configuration ; des outils comme Terragrunt factorisent le reste. Les dossiers séparés ont un avantage simple : ce qui diffère entre dev et prod se voit en comparant deux dossiers.
+
+Pour finir :
+
+```quiz
+title: "Organiser un projet"
+tracksProgress: false
+showNotice: false
+place: stage
+questions:
+  - prompt: "Le serveur doit ouvrir un port de plus, en dev comme en prod. Où le changez-vous ?"
+    answers:
+      - "Dans modules/server, une seule fois"
+      - "Dans environments/dev puis dans environments/prod"
+    correct: 1
+    explanation: "Le comment est dans le module : une correction vaut pour tous les environnements qui l'appellent."
+  - prompt: "La prod a besoin d'une machine plus grosse que la dev. Où l'écrivez-vous ?"
+    answers:
+      - "Dans prod.tfvars"
+      - "Dans modules/server, avec une condition sur le nom de l'environnement"
+    correct: 1
+    explanation: "Ce qui diffère d'un environnement à l'autre est une valeur, rangée dans le fichier de l'environnement ; le module reste le même."
+  - prompt: "Dans environments/dev, vous lancez terraform plan sans option. Quelles valeurs de dev.tfvars sont lues ?"
+    answers:
+      - "Toutes : Terraform lit les .tfvars du dossier"
+      - "Aucune : il faut -var-file=dev.tfvars"
+    correct: 2
+    explanation: "Terraform ne lit seul que terraform.tfvars et les .auto.tfvars ; un autre fichier se passe par -var-file."
+  - prompt: "Un terraform destroy est lancé par erreur dans environments/dev. Que devient la prod ?"
+    answers:
+      - "Rien : elle n'est pas dans le state de dev"
+      - "Détruite aussi : les deux appellent les mêmes modules"
+    correct: 1
+    explanation: "Un state par environnement : Terraform ne détruit que les ressources du state du dossier où il est lancé."
+```
+
+## Récap
+
+- **`modules/`** porte le code réutilisable, écrit une fois ; **`environments/`** un dossier par environnement, qui appelle ces modules.
+- Chaque environnement est un **module racine** : on y lance Terraform ; il déclare provider et backend, et garde ses valeurs dans **`<env>.tfvars`**, passé par **`-var-file`**.
+- Chaque environnement a **son state** : une erreur en dev reste en dev.
+- D'autres organisations existent, une configuration unique avec un fichier de valeurs par environnement, les workspaces, Terragrunt : celle-ci rend les différences visibles.
+
+> 📖 [Terraform : la structure d'un module](https://developer.hashicorp.com/terraform/language/modules/develop/structure) · [Les fichiers de définition de variables](https://developer.hashicorp.com/terraform/language/values/variables#variable-definitions-tfvars-files) · [Le state](https://developer.hashicorp.com/terraform/language/state)
+
+```ack
+J'ai compris
+```

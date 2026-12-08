@@ -1,0 +1,565 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-modules",
+ "title": "Les modules de Terraform",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "module racine"
+  },
+  {
+   "tone": "n",
+   "label": "module, appel"
+  },
+  {
+   "tone": "i",
+   "label": "variable"
+  },
+  {
+   "tone": "b",
+   "label": "ressource"
+  },
+  {
+   "tone": "g",
+   "label": "output"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-root",
+   "kind": "layer",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    9,
+    1
+   ],
+   "title": "dossier où l'on lance terraform",
+   "sub": "module racine"
+  },
+  {
+   "id": "a-root-f",
+   "kind": "node",
+   "at": [
+    0,
+    -1.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-root",
+   "title": "main.tf, providers.tf"
+  },
+  {
+   "id": "a-root-call",
+   "kind": "node",
+   "at": [
+    0,
+    2
+   ],
+   "tone": "y",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-root",
+   "title": "module \"photos\""
+  },
+  {
+   "id": "a-mod",
+   "kind": "layer",
+   "at": [
+    10,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    9,
+    1
+   ],
+   "title": "modules/stockage",
+   "sub": "un module"
+  },
+  {
+   "id": "a-mod-f",
+   "kind": "node",
+   "at": [
+    0,
+    -1.5
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-mod",
+   "title": "main.tf",
+   "sub": "les ressources"
+  },
+  {
+   "id": "a-mod-io",
+   "kind": "node",
+   "at": [
+    0,
+    2
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-mod",
+   "title": "variables.tf, outputs.tf"
+  },
+  {
+   "id": "b-in1",
+   "kind": "node",
+   "at": [
+    -13,
+    -3
+   ],
+   "tone": "i",
+   "size": [
+    7.5,
+    2.4,
+    1
+   ],
+   "title": "name",
+   "sub": "variable"
+  },
+  {
+   "id": "b-in2",
+   "kind": "node",
+   "at": [
+    -13,
+    1.5
+   ],
+   "tone": "i",
+   "size": [
+    7.5,
+    2.4,
+    1
+   ],
+   "title": "versioning",
+   "sub": "variable"
+  },
+  {
+   "id": "b-mod",
+   "kind": "layer",
+   "at": [
+    0,
+    -0.75
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    8,
+    1
+   ],
+   "title": "modules/stockage"
+  },
+  {
+   "id": "b-res1",
+   "kind": "node",
+   "at": [
+    0,
+    -1.5
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "b-mod",
+   "title": "aws_s3_bucket"
+  },
+  {
+   "id": "b-res2",
+   "kind": "node",
+   "at": [
+    0,
+    2
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "b-mod",
+   "title": "aws_s3_bucket_versioning"
+  },
+  {
+   "id": "b-out",
+   "kind": "node",
+   "at": [
+    13,
+    -0.75
+   ],
+   "tone": "g",
+   "size": [
+    7.5,
+    2.4,
+    1
+   ],
+   "title": "arn",
+   "sub": "output"
+  },
+  {
+   "id": "c-root",
+   "kind": "layer",
+   "at": [
+    -10,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    10,
+    1
+   ],
+   "title": "module racine"
+  },
+  {
+   "id": "c-call1",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "c-root",
+   "title": "module \"photos\"",
+   "sub": "name = \"photos\""
+  },
+  {
+   "id": "c-call2",
+   "kind": "node",
+   "at": [
+    0,
+    2.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "c-root",
+   "title": "module \"factures\"",
+   "sub": "name = \"factures\""
+  },
+  {
+   "id": "c-mod",
+   "kind": "node",
+   "at": [
+    5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "title": "modules/stockage",
+   "sub": "écrit une fois"
+  },
+  {
+   "id": "c-b1",
+   "kind": "node",
+   "at": [
+    15,
+    -2.5
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "bucket photos"
+  },
+  {
+   "id": "c-b2",
+   "kind": "node",
+   "at": [
+    15,
+    2.5
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "bucket factures"
+  }
+ ],
+ "steps": [
+  {
+   "id": "folder",
+   "label": "Un dossier",
+   "title": "Un module, c'est un dossier",
+   "body": [
+    "Tout dossier de fichiers .tf est un module."
+   ],
+   "show": [
+    "a-root",
+    "a-root-f"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "say": "Le dossier où vous lancez `terraform` est déjà un module : le **module racine**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-mod",
+      "a-mod-f",
+      "a-mod-io"
+     ],
+     "say": "Un autre dossier de fichiers `.tf`, ici `modules/stockage`, est un **module enfant**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-root-call"
+     ],
+     "link": [
+      {
+       "from": "a-root-call",
+       "to": "a-mod"
+      }
+     ],
+     "say": "Le module racine l'**appelle** par un bloc `module` : ses ressources entrent dans le plan."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "io",
+   "label": "Entrées, sorties",
+   "title": "Des variables en entrée, des outputs en sortie",
+   "body": [
+    "Un module ne voit que ce qu'on lui passe."
+   ],
+   "show": [
+    "b-mod",
+    "b-res1",
+    "b-res2"
+   ],
+   "links": [
+    {
+     "from": "b-res1",
+     "to": "b-res2"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "say": "Le module crée ses ressources, sans rien savoir de qui l'appelle."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-in1",
+      "b-in2"
+     ],
+     "link": [
+      {
+       "from": "b-in1",
+       "to": "b-res1"
+      },
+      {
+       "from": "b-in2",
+       "to": "b-res2"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-in1",
+       "tone": "y"
+      },
+      {
+       "id": "b-in2",
+       "tone": "y"
+      }
+     ],
+     "say": "Ce qui change d'un appel à l'autre entre par ses **variables**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-out"
+     ],
+     "link": [
+      {
+       "from": "b-res1",
+       "to": "b-out"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-in1",
+       "tone": "i"
+      },
+      {
+       "id": "b-in2",
+       "tone": "i"
+      },
+      {
+       "id": "b-out",
+       "tone": "y"
+      }
+     ],
+     "say": "Ce que l'appelant doit connaître sort par ses **outputs** ; le reste reste caché."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "label": "Appeler",
+   "title": "Un module écrit une fois, appelé deux fois",
+   "body": [
+    "Chaque appel est une copie indépendante."
+   ],
+   "show": [
+    "c-root",
+    "c-call1",
+    "c-mod"
+   ],
+   "links": [
+    {
+     "from": "c-call1",
+     "to": "c-mod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "say": "Un bloc `module` donne une `source`, le chemin du dossier, et une valeur par variable."
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-call1",
+      "c-mod",
+      "c-b1"
+     ],
+     "label": "apply",
+     "explain": [
+      "L'appel photos passe ses valeurs…",
+      "…le module crée un bucket photos."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-call2",
+      "c-b2"
+     ],
+     "link": [
+      {
+       "from": "c-call2",
+       "to": "c-mod"
+      },
+      {
+       "from": "c-mod",
+       "to": "c-b2"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-call2",
+       "tone": "y"
+      }
+     ],
+     "say": "Un **second appel** du même module, avec d'autres valeurs : un second bucket, sans recopier de code."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-call2",
+       "tone": "n"
+      },
+      {
+       "id": "c-b1",
+       "tone": "y"
+      },
+      {
+       "id": "c-b2",
+       "tone": "y"
+      }
+     ],
+     "say": "Dans le state, chaque copie a son adresse : `module.photos…` et `module.factures…`."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

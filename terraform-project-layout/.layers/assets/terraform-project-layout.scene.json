@@ -1,0 +1,578 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-project-layout",
+ "title": "Organiser un projet Terraform",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "n",
+   "label": "module"
+  },
+  {
+   "tone": "v",
+   "label": "environnement"
+  },
+  {
+   "tone": "i",
+   "label": "valeurs"
+  },
+  {
+   "tone": "b",
+   "label": "state"
+  },
+  {
+   "tone": "g",
+   "label": "infrastructure"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-mods",
+   "kind": "layer",
+   "at": [
+    -10,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    10,
+    1
+   ],
+   "title": "modules/",
+   "sub": "le comment, écrit une fois"
+  },
+  {
+   "id": "a-net",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-mods",
+   "title": "network"
+  },
+  {
+   "id": "a-srv",
+   "kind": "node",
+   "at": [
+    0,
+    2.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-mods",
+   "title": "server"
+  },
+  {
+   "id": "a-envs",
+   "kind": "layer",
+   "at": [
+    10,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    10,
+    1
+   ],
+   "title": "environments/",
+   "sub": "le combien et le où"
+  },
+  {
+   "id": "a-dev",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-envs",
+   "title": "dev"
+  },
+  {
+   "id": "a-prod",
+   "kind": "node",
+   "at": [
+    0,
+    2.5
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-envs",
+   "title": "prod"
+  },
+  {
+   "id": "b-dev",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    11,
+    1
+   ],
+   "title": "environments/dev",
+   "sub": "un module racine"
+  },
+  {
+   "id": "b-main",
+   "kind": "node",
+   "at": [
+    0,
+    -3
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.2,
+    1
+   ],
+   "in": "b-dev",
+   "title": "main.tf",
+   "sub": "appelle les modules"
+  },
+  {
+   "id": "b-prov",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.2,
+    1
+   ],
+   "in": "b-dev",
+   "title": "providers.tf, backend"
+  },
+  {
+   "id": "b-vals",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    10,
+    2.2,
+    1
+   ],
+   "in": "b-dev",
+   "title": "dev.tfvars",
+   "sub": "type = t3.micro"
+  },
+  {
+   "id": "b-prodv",
+   "kind": "node",
+   "at": [
+    10,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    9,
+    2.2,
+    1
+   ],
+   "title": "prod.tfvars",
+   "sub": "type = t3.small"
+  },
+  {
+   "id": "b-mod",
+   "kind": "node",
+   "at": [
+    10,
+    -3
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.2,
+    1
+   ],
+   "title": "modules/server"
+  },
+  {
+   "id": "c-dev",
+   "kind": "node",
+   "at": [
+    -12,
+    -3
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "environments/dev"
+  },
+  {
+   "id": "c-prod",
+   "kind": "node",
+   "at": [
+    -12,
+    3
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "environments/prod"
+  },
+  {
+   "id": "c-sdev",
+   "kind": "node",
+   "at": [
+    0,
+    -3
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "state dev"
+  },
+  {
+   "id": "c-sprod",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "state prod"
+  },
+  {
+   "id": "c-idev",
+   "kind": "node",
+   "at": [
+    12,
+    -3
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "infra dev"
+  },
+  {
+   "id": "c-iprod",
+   "kind": "node",
+   "at": [
+    12,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "infra prod"
+  }
+ ],
+ "steps": [
+  {
+   "id": "split",
+   "label": "Deux dossiers",
+   "title": "Les modules d'un côté, les environnements de l'autre",
+   "body": [
+    "Le code réutilisable et ses usages ne se mélangent pas."
+   ],
+   "show": [
+    "a-mods",
+    "a-net",
+    "a-srv"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "say": "Dans `modules/`, le **comment** : un réseau, un serveur, écrits une seule fois."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-envs",
+      "a-dev",
+      "a-prod"
+     ],
+     "say": "Dans `environments/`, un dossier par environnement : **dev**, **prod**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "a-dev",
+       "to": "a-mods"
+      },
+      {
+       "from": "a-prod",
+       "to": "a-mods"
+      }
+     ],
+     "set": [
+      {
+       "id": "a-dev",
+       "tone": "y"
+      },
+      {
+       "id": "a-prod",
+       "tone": "y"
+      }
+     ],
+     "say": "Chaque environnement **appelle** les mêmes modules."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "env",
+   "label": "Un environnement",
+   "title": "Un environnement, c'est un module racine",
+   "body": [
+    "On lance Terraform dans le dossier de l'environnement."
+   ],
+   "show": [
+    "b-dev",
+    "b-main",
+    "b-prov",
+    "b-mod"
+   ],
+   "links": [
+    {
+     "from": "b-main",
+     "to": "b-mod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "say": "`environments/dev` est un **module racine** : on y lance `terraform plan`."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-prov",
+       "tone": "y"
+      }
+     ],
+     "say": "Il déclare le provider et le **backend**, et appelle les modules."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-vals"
+     ],
+     "set": [
+      {
+       "id": "b-prov",
+       "tone": "n"
+      },
+      {
+       "id": "b-vals",
+       "tone": "y"
+      }
+     ],
+     "say": "Ses **valeurs** propres sont dans un fichier : petite machine en dev…"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-prodv"
+     ],
+     "set": [
+      {
+       "id": "b-prodv",
+       "tone": "y"
+      }
+     ],
+     "say": "…plus grosse en prod : même code, autres valeurs."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "state",
+   "label": "Un state chacun",
+   "title": "Un state par environnement",
+   "body": [
+    "Une erreur en dev reste en dev."
+   ],
+   "show": [
+    "c-dev",
+    "c-prod",
+    "c-sdev",
+    "c-sprod",
+    "c-idev",
+    "c-iprod"
+   ],
+   "links": [
+    {
+     "from": "c-dev",
+     "to": "c-sdev"
+    },
+    {
+     "from": "c-prod",
+     "to": "c-sprod"
+    },
+    {
+     "from": "c-sdev",
+     "to": "c-idev"
+    },
+    {
+     "from": "c-sprod",
+     "to": "c-iprod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-sdev",
+       "tone": "y"
+      },
+      {
+       "id": "c-sprod",
+       "tone": "y"
+      }
+     ],
+     "say": "Chaque dossier a **son** state : le backend les range sous deux noms."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-sdev",
+       "tone": "b"
+      },
+      {
+       "id": "c-sprod",
+       "tone": "b"
+      },
+      {
+       "id": "c-dev",
+       "tone": "y"
+      }
+     ],
+     "say": "Un `terraform destroy` lancé dans `dev`…"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-dev",
+      "c-sdev",
+      "c-idev"
+     ],
+     "label": "destroy",
+     "explain": [
+      "Terraform lit le state de dev…",
+      "…et ne détruit que ce qu'il contient."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-idev",
+       "tone": "r"
+      },
+      {
+       "id": "c-iprod",
+       "tone": "y"
+      }
+     ],
+     "say": "…ne détruit que l'infra de dev : la prod n'est pas dans son state."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}
