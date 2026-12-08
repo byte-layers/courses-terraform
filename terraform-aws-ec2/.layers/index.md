@@ -26,3 +26,28 @@ contract:
   validated_by: boris
   validated_on: 2026-12-08
 ---
+
+Jusqu'ici, Terraform a créé des fichiers et des conteneurs sur votre poste. Son vrai terrain, c'est le **cloud** : des machines louées à la minute chez un fournisseur, créées et détruites par son API. Ce lab crée la plus simple d'entre elles, une machine virtuelle **EC2** chez Amazon Web Services (AWS), dans la région de Paris, puis vous vous y connectez en SSH. Tout ce qu'il crée entre dans l'**offre gratuite** d'AWS, et la dernière étape le détruit.
+
+| Étape | Ce que vous faites | Rôle |
+|---|---|---|
+| 01 | Préparer le compte AWS : alerte de budget, utilisateur, clés d'accès, paire de clés SSH | support |
+| 02 | Déclarer le provider AWS et la région de Paris | objectif |
+| 03 | Faire choisir à Terraform un type de machine gratuit et une image | objectif |
+| 04 | Écrire le pare-feu et la machine, puis l'appliquer | objectif |
+| 05 | Se connecter en SSH, puis couper l'accès pour voir le pare-feu agir | objectif et expérience |
+| 06 | Tout détruire | objectif |
+
+**Niveau** : vous avez fait le lab [Créer sa première ressource Terraform](https://byte-layers.com/fr/labs/terraform-first-config) : `init`, `plan`, `apply` et `destroy` vous sont connus. Vous savez ce qu'est une connexion SSH. AWS est nouveau : chaque fichier à écrire part d'un squelette.
+
+**Ce qu'il faut** :
+
+- Terraform (ou OpenTofu : tapez `tofu` au lieu de `terraform`, le reste est identique) ;
+- un client `ssh` et `curl`, présents sur macOS, Linux et dans Git Bash ;
+- un **compte AWS** à vous, avec une carte bancaire enregistrée : AWS la demande à l'inscription, même pour l'offre gratuite.
+
+**Ce que ça coûte** : rien, tant que vous restez dans l'offre gratuite et que vous allez jusqu'à l'étape 06. Une machine oubliée, elle, continue de tourner : l'étape 01 pose une alerte de budget qui vous prévient au premier centime.
+
+**Vos fichiers** vivent dans `~/byte-layers/terraform/aws-ec2`. Vos clés d'accès AWS et votre clé SSH restent **hors** de ce dossier, dans `~/.aws` et `~/.ssh`.
+
+**Sous Windows**, tapez les commandes dans le terminal **Git Bash**, livré avec Git.
