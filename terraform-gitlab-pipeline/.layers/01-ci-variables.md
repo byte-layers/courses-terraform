@@ -1,0 +1,35 @@
+---
+title: "01 - Préparer les variables et les runners du pipeline"
+description: "Ranger la clé d'accès AWS, votre nom et votre IP dans les variables CI/CD de votre projet GitLab, puis vérifier qu'un runner prendra les jobs."
+---
+
+Le pipeline tourne sur une machine de GitLab, pas sur votre poste : il n'a ni votre `~/.aws/credentials`, ni votre `terraform.tfvars`, que Git ignore. Tout cela passe par des **variables CI/CD**. Cette étape est un **support** : elle se passe dans l'interface de GitLab, et se constate par des captures.
+
+## 01.1 - Ranger les secrets dans les variables CI/CD
+
+Dans votre projet GitLab : **Settings**, puis **CI/CD**, section **Variables**, **Add variable**. Créez ces quatre variables :
+
+| Key | Value | Visibility | Pourquoi ce nom |
+|---|---|---|---|
+| `AWS_ACCESS_KEY_ID` | l'identifiant de votre clé d'accès, `AKIA…` | **Masked** | le provider AWS le lit seul dans l'environnement |
+| `AWS_SECRET_ACCESS_KEY` | la clé secrète | **Masked and hidden** | idem |
+| `TF_VAR_learner` | votre nom | Visible | Terraform donne la valeur de `TF_VAR_<nom>` à la variable `<nom>` |
+| `TF_VAR_my_ip` | votre IP, `curl -s https://checkip.amazonaws.com` | Visible | idem : le pare-feu s'ouvrira à votre poste |
+
+Pour chacune, **décochez Protect variable** : une variable protégée n'est donnée qu'aux branches protégées, et la branche `dev` ne l'est pas.
+
+<!-- capture: Settings > CI/CD > Variables, les quatre variables, les deux clés AWS masquées -->
+
+> ⚖️ **Remarque.** En équipe, on protège `dev` et `main`, et on garde les variables protégées : seules ces branches reçoivent les clés. Mieux encore, le pipeline s'authentifie auprès d'AWS par **OIDC**, avec un rôle et des clés temporaires, sans clé permanente à ranger.
+
+📖 [GitLab : les variables CI/CD](https://docs.gitlab.com/ci/variables/) · [Terraform : les variables d'environnement TF_VAR_](https://developer.hashicorp.com/terraform/cli/config/environment-variables#tf_var_name) · [Provider AWS : les variables d'environnement](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#environment-variables)
+
+## 01.2 - Vérifier qu'un runner prendra les jobs
+
+Un job est exécuté par un **runner**. Sur gitlab.com, les **runners partagés** de GitLab sont actifs par défaut : **Settings**, **CI/CD**, section **Runners**, l'interrupteur **Turn on instance runners for this project** est allumé. Un compte neuf doit parfois valider son identité avant de pouvoir s'en servir ; GitLab le demande au premier pipeline.
+
+<!-- capture: Settings > CI/CD > Runners, instance runners activés pour le projet -->
+
+> ℹ️ **Rappel : qui exécute vos jobs.** Un runner partagé est une machine de GitLab, partagée avec d'autres projets : rien à installer, mais des minutes comptées et vos clés AWS qui transitent par une machine qui n'est pas à vous. Pour vos propres projets et vos déploiements, un **runner à vous**, sur une machine que vous gérez, est conseillé. Le bit [Les runners : qui exécute vos pipelines](https://byte-layers.com/fr/bits/gitlab-runner) compare les deux, [Où installer un runner, quel executor choisir](https://byte-layers.com/fr/bits/runner-executors) aide à choisir, [Régler un runner](https://byte-layers.com/fr/bits/runner-configuration) le règle, et le lab [Un runner GitLab sur son poste](https://byte-layers.com/fr/labs/gitlab-runner-local) en installe un.
+
+📖 [GitLab : les runners de gitlab.com](https://docs.gitlab.com/ci/runners/)

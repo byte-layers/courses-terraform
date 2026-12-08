@@ -1,0 +1,252 @@
+---
+title: "02 - Écrire le pipeline"
+description: "Compléter .gitlab-ci.yml : un environnement par branche avec workflow:rules, l'image de Terraform et l'accès au state par le jeton du job, les jobs de vérification et de plan enregistré, puis les jobs manuels apply et destroy."
+---
+
+Le pipeline vit dans un fichier, `.gitlab-ci.yml`, à la racine du dépôt. Vous l'écrivez en trois parties, dans l'ordre où il s'exécute. Cette étape est un **objectif**.
+
+## 02.1 - Choisir l'environnement selon la branche
+
+<!-- goal: configure -->
+
+Une seule règle relie Git et les environnements : la branche `dev` pilote **dev**, la branche `main` pilote **prod**. **`workflow:rules`** s'évalue une fois, au début du pipeline : la première règle vraie fixe la variable `TF_ENV` pour tous les jobs. Une branche qui ne correspond à aucune règle ne lance aucun pipeline.
+
+Les jobs tournent dans l'image officielle de Terraform. Son point d'entrée est la commande `terraform` elle-même ; `entrypoint: [""]` le vide, pour que GitLab y lance un shell.
+
+Le state est dans GitLab : le job y accède avec les mêmes variables que vous en 02.3 du lab précédent, mais avec l'identifiant `gitlab-ci-token` et le **jeton du job**, `CI_JOB_TOKEN`, que GitLab crée pour chaque job et révoque à sa fin.
+
+🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml` avec ce contenu, et remplacez chaque `____`.
+
+```yaml
+stages: [validate, plan, deploy, cleanup]
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "____" # la branche qui pilote prod
+      variables:
+        TF_ENV: prod
+    - if: $CI_COMMIT_BRANCH == "dev"
+      variables:
+        TF_ENV: ____ # l'environnement que pilote la branche dev
+
+default:
+  image:
+    name: hashicorp/terraform:____ # la version de Terraform de votre poste : terraform version, sans le dernier chiffre
+    entrypoint: [""]
+
+variables:
+  TF_HTTP_USERNAME: gitlab-ci-token
+  TF_HTTP_PASSWORD: $____ # le jeton du job, une variable prédéfinie de GitLab
+  TF_IN_AUTOMATION: "true"
+```
+
+`TF_IN_AUTOMATION` raccourcit les messages de Terraform qui supposent un humain au clavier.
+
+📖 [GitLab : workflow:rules](https://docs.gitlab.com/ci/yaml/workflow/) · [GitLab : le jeton du job](https://docs.gitlab.com/ci/jobs/ci_job_token/) · [L'image hashicorp/terraform](https://hub.docker.com/r/hashicorp/terraform)
+
+```hint
+`"main"`, `dev`, la version sans son dernier chiffre (`1.17` pour une 1.17.3 ; l'image `1.17` suit les correctifs), et `$CI_JOB_TOKEN`.
+```
+
+````solution
+`.gitlab-ci.yml`, la première partie :
+
+```yaml
+stages: [validate, plan, deploy, cleanup]
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      variables:
+        TF_ENV: prod
+    - if: $CI_COMMIT_BRANCH == "dev"
+      variables:
+        TF_ENV: dev
+
+default:
+  image:
+    name: hashicorp/terraform:1.17
+    entrypoint: [""]
+
+variables:
+  TF_HTTP_USERNAME: gitlab-ci-token
+  TF_HTTP_PASSWORD: $CI_JOB_TOKEN
+  TF_IN_AUTOMATION: "true"
+```
+````
+
+```verify
+F=~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml
+[ -f "$F" ] || { echo "Pas de $F."; exit 1; }
+grep -q '____' "$F" && { echo ".gitlab-ci.yml : il reste une valeur ____ à remplir."; exit 1; }
+grep -q '$CI_COMMIT_BRANCH == "main"' "$F" || { echo ".gitlab-ci.yml : la première règle doit tester la branche \"main\"."; exit 1; }
+grep -Eq 'TF_ENV: *dev' "$F" || { echo ".gitlab-ci.yml : la branche dev doit donner TF_ENV: dev."; exit 1; }
+grep -Eq 'name: *hashicorp/terraform:[0-9]+\.[0-9]+' "$F" || { echo ".gitlab-ci.yml : l'image doit être hashicorp/terraform:<version>, 1.17 par exemple."; exit 1; }
+grep -Eq 'TF_HTTP_PASSWORD: *\$CI_JOB_TOKEN' "$F" || { echo ".gitlab-ci.yml : TF_HTTP_PASSWORD doit valoir \$CI_JOB_TOKEN."; exit 1; }
+echo "Le pipeline sait quel environnement piloter."
+```
+
+## 02.2 - Vérifier, puis enregistrer le plan
+
+<!-- goal: configure -->
+
+Chaque job commence au même endroit : le dossier de son environnement, puis un `terraform init` avec la configuration partielle du backend. Ce début commun s'écrit une fois, dans un job caché, `.terraform` (le point le cache), que les autres reprennent par **`extends`**.
+
+Deux jobs suivent, automatiques. `fmt-validate` refuse un code mal mis en forme ou incohérent. `plan` calcule le plan et l'**enregistre** dans un fichier, `tfplan`, que GitLab garde comme **artefact** : c'est ce plan-là, relu, que le job `apply` appliquera, et pas un plan recalculé plus tard.
+
+🚧 **À compléter** : ajoutez ces jobs à la fin de `.gitlab-ci.yml`, et remplacez chaque `____`.
+
+```yaml
+.terraform:
+  before_script:
+    - cd environments/____ # la variable de l'environnement, fixée par workflow:rules
+    - terraform init -backend-config=backend.hcl
+
+fmt-validate:
+  extends: .terraform
+  stage: validate
+  script:
+    - terraform fmt -check -recursive ../..
+    - terraform validate
+
+plan:
+  extends: .terraform
+  stage: plan
+  script:
+    - terraform plan -var-file=$TF_ENV.tfvars -out=____ # le nom du fichier de plan
+  artifacts:
+    paths:
+      - environments/$TF_ENV/tfplan
+    expire_in: 1 day
+```
+
+`fmt -check -recursive ../..` relit tout le dépôt depuis le dossier de l'environnement : `../..` en remonte à la racine.
+
+📖 [Terraform : plan -out](https://developer.hashicorp.com/terraform/cli/commands/plan#out-filename) · [GitLab : extends](https://docs.gitlab.com/ci/yaml/#extends) · [GitLab : artifacts](https://docs.gitlab.com/ci/yaml/#artifacts)
+
+```hint
+`cd environments/$TF_ENV`, et `-out=tfplan`, le nom que reprend l'artefact.
+```
+
+````solution
+`.gitlab-ci.yml`, la deuxième partie :
+
+```yaml
+.terraform:
+  before_script:
+    - cd environments/$TF_ENV
+    - terraform init -backend-config=backend.hcl
+
+fmt-validate:
+  extends: .terraform
+  stage: validate
+  script:
+    - terraform fmt -check -recursive ../..
+    - terraform validate
+
+plan:
+  extends: .terraform
+  stage: plan
+  script:
+    - terraform plan -var-file=$TF_ENV.tfvars -out=tfplan
+  artifacts:
+    paths:
+      - environments/$TF_ENV/tfplan
+    expire_in: 1 day
+```
+````
+
+```verify
+F=~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml
+grep -q '____' "$F" && { echo ".gitlab-ci.yml : il reste une valeur ____ à remplir."; exit 1; }
+grep -Eq 'cd environments/\$\{?TF_ENV\}?' "$F" || { echo ".gitlab-ci.yml : before_script doit entrer dans environments/\$TF_ENV."; exit 1; }
+grep -q 'init -backend-config=backend.hcl' "$F" || { echo ".gitlab-ci.yml : il manque terraform init -backend-config=backend.hcl."; exit 1; }
+grep -Eq 'plan .*-out=tfplan' "$F" || { echo ".gitlab-ci.yml : le job plan doit enregistrer son plan avec -out=tfplan."; exit 1; }
+echo "Le pipeline vérifie et enregistre le plan."
+```
+
+## 02.3 - Appliquer et détruire par des jobs manuels
+
+<!-- goal: configure -->
+
+Un plan peut créer, changer ou **détruire** : on le relit avant de l'appliquer. **`when: manual`** fait d'un job un bouton, que quelqu'un clique après avoir lu le plan. **`needs: [plan]`** donne au job `apply` l'artefact du job `plan`, le fichier `tfplan`. **`environment`** inscrit le déploiement dans **Operate > Environments** de GitLab ; `action: stop` y relie le job qui détruit.
+
+🚧 **À compléter** : ajoutez ces deux jobs à la fin de `.gitlab-ci.yml`, et remplacez chaque `____`.
+
+```yaml
+apply:
+  extends: .terraform
+  stage: deploy
+  needs: [plan]
+  when: ____ # un bouton, pas un lancement automatique
+  environment:
+    name: $TF_ENV
+  script:
+    - terraform apply ____ # le fichier de plan, rien d'autre : pas de -var-file
+    - terraform output
+
+destroy:
+  extends: .terraform
+  stage: cleanup
+  when: manual
+  environment:
+    name: $TF_ENV
+    action: stop
+  script:
+    - terraform destroy -auto-approve -var-file=$TF_ENV.tfvars
+```
+
+`terraform apply tfplan` n'a pas de question à poser : le plan est déjà décidé. `destroy`, lui, n'a pas de plan enregistré : `-auto-approve` répond `yes` à sa place, et c'est le clic sur le bouton qui tient lieu de confirmation.
+
+Avant de pousser, mettez en forme tout le projet comme le demandera `fmt-validate` :
+
+```exec
+cd ~/byte-layers/terraform/aws-gitops && terraform fmt -recursive
+```
+
+`fmt` affiche les fichiers qu'il a réalignés, souvent ceux où vous avez rempli des `____` ; aucune ligne, rien à changer.
+
+📖 [GitLab : when manual](https://docs.gitlab.com/ci/jobs/job_control/#create-a-job-that-must-be-run-manually) · [GitLab : environment](https://docs.gitlab.com/ci/yaml/#environment) · [Terraform : apply d'un plan enregistré](https://developer.hashicorp.com/terraform/cli/commands/apply#apply-saved-plan-mode)
+
+```hint
+`when: manual`, et `terraform apply tfplan`.
+```
+
+````solution
+`.gitlab-ci.yml`, la dernière partie :
+
+```yaml
+apply:
+  extends: .terraform
+  stage: deploy
+  needs: [plan]
+  when: manual
+  environment:
+    name: $TF_ENV
+  script:
+    - terraform apply tfplan
+    - terraform output
+
+destroy:
+  extends: .terraform
+  stage: cleanup
+  when: manual
+  environment:
+    name: $TF_ENV
+    action: stop
+  script:
+    - terraform destroy -auto-approve -var-file=$TF_ENV.tfvars
+```
+````
+
+```verify
+B=~/byte-layers/terraform/aws-gitops
+F=$B/.gitlab-ci.yml
+grep -q '____' "$F" && { echo ".gitlab-ci.yml : il reste une valeur ____ à remplir."; exit 1; }
+[ "$(grep -Ec 'when: *manual' "$F")" -ge 2 ] || { echo ".gitlab-ci.yml : apply et destroy doivent être when: manual."; exit 1; }
+grep -Eq 'terraform apply +tfplan' "$F" || { echo ".gitlab-ci.yml : apply doit appliquer le plan enregistré : terraform apply tfplan."; exit 1; }
+grep -Eq 'needs: *\[ *plan *\]' "$F" || { echo ".gitlab-ci.yml : apply doit avoir needs: [plan], pour recevoir tfplan."; exit 1; }
+TF=$(command -v terraform || command -v tofu)
+(cd "$B" && "$TF" fmt -check -recursive >/dev/null) || { echo "terraform fmt -check refuse des fichiers : lancez terraform fmt -recursive dans $B."; exit 1; }
+echo "Le pipeline est écrit, et le projet est bien mis en forme."
+```
