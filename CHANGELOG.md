@@ -2,6 +2,14 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+
+## terraform-docker-provider v2 — 2026-12-08
+
+Rejeu complet des 5 labs après publication : tous les `verify` passent. Un défaut : en 02.4, le `verify` tombait
+sur « 000 » juste après `terraform apply`, WordPress n'étant pas encore prêt, avec un message trompeur (« port
+pris »). Il réessaie désormais pendant 30 s (`curl --max-time 5`), et le message « 000 » dit ce qu'il faut vérifier.
+**Geste changé** (un contrôle) : section relue seule par un agent neuf (OK), 02.4 rejouée.
+
 ## terraform-first-config, terraform-docker-provider, terraform-hcl-variables, terraform-hcl-loops-modules, terraform-gitlab-state, infrastructure-as-code, terraform-state, terraform-plan-and-graph, terraform-remote-backend v1 ; stacks/terraform-essentials v1 — 2026-12-08
 
 Stack « Les essentiels de Terraform » tirée de J2-TERRAFORM (J2-0 à J2-4) de gitops-lab-2606 ; plan, défauts de la

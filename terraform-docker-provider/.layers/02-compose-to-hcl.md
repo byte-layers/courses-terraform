@@ -329,10 +329,15 @@ Même pile qu'en compose, mais décrite en HCL et suivie par le state : `terrafo
 [ "$(docker inspect -f '{{.State.Running}}' db 2>/dev/null)" = "true" ] || { echo "Le conteneur db ne tourne pas : lancez terraform apply dans ~/byte-layers/terraform/wordpress."; exit 1; }
 [ "$(docker inspect -f '{{.State.Running}}' wp 2>/dev/null)" = "true" ] || { echo "Le conteneur wp ne tourne pas."; exit 1; }
 docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' wp 2>/dev/null | grep -qw wp_net || { echo "Le conteneur wp n'est pas sur le réseau wp_net : il ne trouvera jamais db. Vérifiez son bloc networks_advanced."; exit 1; }
-C=$(curl -s -o /dev/null -w '%{http_code}' -L http://localhost:8888/ 2>/dev/null)
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  C=$(curl -s --max-time 5 -o /dev/null -w '%{http_code}' -L http://localhost:8888/ 2>/dev/null)
+  [ "$C" = 200 ] && break
+  sleep 3
+done
 case "$C" in
   200) echo "WordPress répond sur le port 8888." ;;
   500) echo "WordPress répond 500 : MySQL démarre encore, relancez la vérification dans une minute."; exit 1 ;;
-  *) echo "http://localhost:8888 répond « $C » : le port 8888 est-il pris par un autre programme ?"; exit 1 ;;
+  000) echo "Rien ne répond sur http://localhost:8888 : wp tourne-t-il ? Le port 8888 est-il pris par un autre programme ?"; exit 1 ;;
+  *) echo "http://localhost:8888 répond « $C » : relancez la vérification dans une minute."; exit 1 ;;
 esac
 ```
