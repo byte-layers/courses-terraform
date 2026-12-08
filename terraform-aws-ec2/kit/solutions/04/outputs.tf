@@ -15,5 +15,5 @@ output "public_ip" {
 }
 
 output "ssh_command" {
-  value = "ssh -i ~/.ssh/byte-layers-lab.pem ec2-user@${aws_instance.web.public_ip}"
+  value = "ssh -i ~/.ssh/${var.learner}.pem ec2-user@${aws_instance.web.public_ip}"
 }
