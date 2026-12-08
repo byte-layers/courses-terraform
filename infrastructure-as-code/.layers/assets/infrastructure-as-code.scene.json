@@ -151,8 +151,8 @@
     1
    ],
    "in": "d-cloud",
-   "title": "serveur 3 ?",
-   "sub": "doublon"
+   "title": "serveurs 3 et 4 ?",
+   "sub": "doublons"
   },
   {
    "id": "p-file",
@@ -298,7 +298,7 @@
    ],
    "title": "local",
    "sub": "provider",
-   "detail": "Des fichiers sur le poste : utile pour apprendre."
+   "detail": "Des fichiers sur le poste, sans API : utile pour apprendre."
   },
   {
    "id": "p-local-api",
@@ -313,7 +313,7 @@
     2.6,
     1
    ],
-   "title": "API local"
+   "title": "fichiers"
   },
   {
    "id": "c-write",
@@ -345,7 +345,7 @@
     1
    ],
    "title": "init",
-   "detail": "`terraform init` télécharge les providers déclarés. Une fois, puis à chaque nouveau provider ou module."
+   "detail": "`terraform init` télécharge providers et modules, et branche le backend. À refaire quand l'un d'eux change."
   },
   {
    "id": "c-plan",
@@ -465,7 +465,7 @@
        "tone": "v"
       }
      ],
-     "say": "Relancé, il **refait** les étapes : un serveur de trop, ou une erreur."
+     "say": "Relancé, il **refait** les étapes : deux serveurs de trop, ou une erreur."
     },
     {
      "do": "wait",
@@ -764,7 +764,7 @@
        "tone": "y"
       }
      ],
-     "say": "Un besoin change : on **réécrit**, puis plan et apply. init ne revient qu'avec un nouveau provider."
+     "say": "Un besoin change : on **réécrit**, puis plan et apply. init ne revient qu'avec un nouveau provider, module ou backend."
     },
     {
      "do": "wait",

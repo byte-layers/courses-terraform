@@ -29,7 +29,7 @@ L'apply ne change que le réglage des deux images (`update in-place`). Le `destr
 D=~/byte-layers/terraform/wordpress
 grep -Eq 'keep_locally *= *true' "$D/main.tf" 2>/dev/null || { echo "main.tf : ajoutez keep_locally = true à docker_image.imgs."; exit 1; }
 ! docker inspect wp-lab-default-wp >/dev/null 2>&1 || { echo "wp-lab-default-wp existe encore : terraform destroy, puis yes."; exit 1; }
-docker image inspect mysql:8.4 >/dev/null 2>&1 || { echo "L'image mysql:8.4 a été supprimée : keep_locally était-il appliqué avant le destroy ? Elle sera retéléchargée à l'étape suivante."; exit 1; }
+docker image inspect mysql:8.4 >/dev/null 2>&1 || { echo "L'image mysql:8.4 a été supprimée : keep_locally n'était pas appliqué avant le destroy. Lancez docker pull mysql:8.4 wordpress:7.1-apache, puis relancez la vérification."; exit 1; }
 echo "La pile est détruite, les images sont gardées."
 ```
 
@@ -248,7 +248,7 @@ echo "L'environnement de review tourne, créé par le module."
 
 <!-- goal: configure, run, observe -->
 
-C'est ici que le module rapporte : un second environnement complet, isolé du premier, tient en quelques lignes.
+C'est ici que le module rapporte : un second environnement complet, avec son réseau, ses volumes et sa base, tient en quelques lignes.
 
 🚧 **À écrire**, sans squelette : un environnement `staging`, à côté de `review`.
 
@@ -296,6 +296,8 @@ terraform output
 
 `review_url = "http://localhost:8888"` et `staging_url = "http://localhost:8889"`. Chaque environnement a son réseau, ses volumes et sa base : `docker network ls --filter name=-net` montre `review-net` et `staging-net`. Après la minute de MySQL, [http://localhost:8889](http://localhost:8889) affiche une seconde installation de WordPress, indépendante de la première.
 
+> ⚖️ Le module fixe le port d'Adminer à 8081 : deux environnements avec Adminer se disputeraient ce port. Ce qui varie d'un environnement à l'autre doit devenir une entrée du module, comme `wp_port`.
+
 > ⚖️ Le module évite de recopier la pile ; les deux environnements partagent cependant le même state, et un `destroy` les emporte ensemble. Séparer les states (un dossier, ou un workspace, par environnement) est un autre sujet, traité après le lab sur le state partagé.
 
 ```verify
@@ -319,7 +321,7 @@ Le lab suivant repart d'une seule instance. Détruisez tout :
 cd ~/byte-layers/terraform/wordpress && terraform destroy
 ```
 
-Le plan annonce `Plan: 0 to add, 0 to change, 16 to destroy.` ; répondez `yes`. Grâce à `keep_locally`, les images restent dans Docker pour le lab suivant.
+Le plan annonce `Plan: 0 to add, 0 to change, 16 to destroy.` ; répondez `yes`. Grâce à `keep_locally`, les images de MySQL et de WordPress restent dans Docker pour le lab suivant ; celle d'Adminer, petite, est supprimée.
 
 ```verify
 for n in review-wp staging-wp review-db staging-db; do
@@ -334,6 +336,6 @@ echo "Les deux environnements sont détruits."
 - **`for_each`** crée une instance par élément d'un ensemble (`toset`) ou d'une map, adressée par clé (`["alpha"]`) ; `each.key` et `each.value` lisent l'élément. Passer de l'un à l'autre se fait sans rien recréer, avec `moved`.
 - **`condition ? a : b`** dans `count` rend une ressource optionnelle ; l'expression **`for`** construit une liste ou une map à partir d'une autre.
 - Un **module** est un dossier appelé par un bloc `module` : `source`, des entrées, des outputs lus par `module.<nom>.<output>`. Chaque module déclare ses providers dans `required_providers` ; leur configuration reste à la racine.
-- Un module appelé deux fois avec des entrées différentes donne deux environnements isolés.
+- Un module appelé deux fois avec des entrées différentes donne deux environnements séparés (réseau, volumes, base), qui partagent encore le state.
 
 Le lab [Ranger le state dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-state) reprend le module, et met le state à l'abri pour le partager avec une équipe.

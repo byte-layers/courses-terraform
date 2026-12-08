@@ -21,7 +21,7 @@ contract:
   knows: ["le cycle init, plan, apply, destroy et le state (terraform-first-config)", "docker run, les volumes, les réseaux, et lire un compose.yaml (docker-compose, skill)", "Docker qui tourne sur le poste"]
   subject: [kreuzwerker/docker, "contrainte ~>", docker_image, docker_container, docker_volume, docker_network, image_id, référence, dépendance implicite, bloc imbriqué, volumes, networks_advanced, ports, env, "update in-place", "-/+", terraform graph, DAG]
   scaffold: kit
-  scaffold_reason: "Le provider Docker est nouveau : la démo donne chaque bloc à recopier et à lancer, puis la traduction du compose part d'un squelette où db est presque complet et où wordpress est à écrire sur son modèle ; une solution de référence reste disponible."
+  scaffold_reason: "Le provider Docker est nouveau : la démo donne la structure de chaque bloc, l'apprenant complète le provider et la référence à l'image, puis la traduction du compose part d'un squelette où db est presque complet et où wordpress est à écrire sur son modèle ; une solution de référence reste disponible."
   delivery: platform
   validated_by: boris
   validated_on: 2026-12-08

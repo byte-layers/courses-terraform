@@ -3,7 +3,7 @@ title: "01 - Un conteneur, puis un volume"
 description: "Déclarer le provider kreuzwerker/docker, créer une image et un conteneur reliés par une référence, modifier un réglage sur place, monter un volume et lire le remplacement que cela impose."
 ---
 
-Avant la vraie pile, une démo courte : une image, un conteneur, puis un volume. Chaque bloc est donné ; le but est d'observer comment Terraform les relie et ce que chaque changement lui coûte. 01.1 est un **objectif**, 01.2 et 01.3 sont des **expériences**, 01.4 est un **support**.
+Avant la vraie pile, une démo courte : une image, un conteneur, puis un volume. La structure de chaque bloc est donnée, vous en complétez deux ; le but est d'observer comment Terraform les relie et ce que chaque changement lui coûte. 01.1 est un **objectif**, 01.2 et 01.3 sont des **expériences**, 01.4 est un **support**.
 
 ## 01.1 - Un conteneur qui tourne
 

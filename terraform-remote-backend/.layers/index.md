@@ -53,10 +53,10 @@ step: remote
 |---|---|
 | un **state commun** | chaque personne et chaque pipeline voit la même infrastructure |
 | un **verrou partagé** | un apply en cours bloque tous les autres, sur tous les postes ; `terraform force-unlock` lève un verrou resté orphelin |
-| un **historique** | la plupart des backends gardent les versions précédentes du state, pour revenir en arrière après une erreur |
+| un **historique** | les versions précédentes du state, pour revenir en arrière après une erreur : GitLab les garde d'office ; pour S3, GCS ou Azure, il faut activer le versionnage du stockage |
 | un **accès contrôlé** et un **chiffrement au repos** | le state, et ses secrets, ne sont lisibles que par qui a les droits, et chiffrés sur le disque du service |
 
-Le code ne change pas : seul le bloc `backend` s'ajoute dans le bloc `terraform`, et `terraform init -migrate-state` copie le state existant vers le nouveau backend.
+Les ressources décrites ne changent pas : seul un bloc `backend` s'ajoute dans le bloc `terraform`, et `terraform init -migrate-state` copie le state existant vers le nouveau backend.
 
 ## 3 - Les familles de backends
 
@@ -70,7 +70,7 @@ Chaque grand fournisseur a le sien, et les plateformes de code aussi.
 | `gcs` | un bucket Google Cloud Storage | un fichier de verrou dans le bucket |
 | HCP Terraform | le service de HashiCorp, déclaré par un bloc `cloud` | intégré, avec l'exécution à distance des plans |
 
-On choisit souvent celui de la plateforme déjà utilisée : le backend de GitLab pour une équipe qui y a son code et sa CI, S3 pour une équipe sur AWS.
+On choisit souvent celui de la plateforme déjà utilisée : l'équipe d'Alice et Karim, qui a son code et sa CI dans GitLab, prend le backend de GitLab ; une équipe sur AWS prendrait S3.
 
 Lequel choisir ?
 
@@ -102,9 +102,28 @@ questions:
 
 ## 4 - Les contraintes d'un bloc backend
 
-Le bloc `backend` est lu **avant** tout le reste, à l'init : il n'accepte ni variables (`var.…`), ni locals, ni références. Ce qui change d'une personne ou d'un environnement à l'autre se donne à l'init : le bloc reste vide ou incomplet dans le code, et `terraform init -backend-config=fichier.hcl` le complète. C'est une **configuration partielle**. Les secrets (jeton, clé d'accès) passent, eux, par des variables d'environnement, jamais par un fichier versionné.
+Le bloc `backend` est lu **avant** tout le reste, à l'init : Terraform n'y accepte ni variables (`var.…`), ni locals, ni références (OpenTofu, depuis sa version 1.8, y évalue variables et locals). Ce qui change d'une personne ou d'un environnement à l'autre se donne à l'init : le bloc reste vide ou incomplet dans le code, et `terraform init -backend-config=fichier.hcl` le complète. C'est une **configuration partielle** :
 
-Une autre conséquence : **un state par environnement**. Si la recette et la production partagent un state, un `destroy` de la recette emporte la production. On sépare donc les states, par exemple un dossier ou un fichier `-backend-config` par environnement, ou les **workspaces** de Terraform, qui donnent plusieurs states à une même configuration.
+```hcl
+terraform {
+  backend "s3" {
+    use_lockfile = true # le reste viendra de -backend-config
+  }
+}
+```
+
+Le fichier passé à l'init complète le bloc :
+
+```hcl
+# backend.hcl, un fichier par environnement
+bucket = "equipe-state"
+key    = "boutique/prod.tfstate"
+region = "eu-west-3"
+```
+
+`terraform init -backend-config=backend.hcl` assemble les deux. Les secrets (jeton, clé d'accès) passent, eux, par des variables d'environnement, jamais par un fichier versionné.
+
+Une autre conséquence : **un state par environnement**. Si Alice et Karim gèrent une recette et une production dans le même state, un `destroy` de la recette emporte la production. On sépare donc les states, par exemple un dossier ou un fichier `-backend-config` par environnement, ou les **workspaces** de Terraform, qui donnent plusieurs states à une même configuration.
 
 > ⚖️ **Remarque.** Un backend distant protège le state, mais le state reste un secret : quiconque peut le lire lit les mots de passe qu'il contient. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
 

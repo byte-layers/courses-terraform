@@ -140,7 +140,7 @@ echo "La liste est de nouveau complète."
 
 Les deux images de la pile sont deux blocs presque identiques. Une variable de type **`map(string)`** associe des clés à des textes : ici, le rôle de chaque image et son nom. Avec `for_each` sur une map, `each.key` vaut la clé (`mysql`) et `each.value` la valeur (`mysql:8.4`).
 
-🚧 **À écrire** : dans `main.tf`, remplacez les deux blocs `docker_image` par ce qui suit, puis mettez à jour les deux références des conteneurs : `docker_image.imgs["mysql"].image_id` pour `db`, `docker_image.imgs["wordpress"].image_id` pour `wp`.
+🚧 **À écrire** : dans `main.tf`, remplacez les deux blocs `docker_image` par ce qui suit (la variable reste à côté de la seule ressource qui l'utilise, pour lire l'ensemble d'un coup d'œil), puis mettez à jour les deux références des conteneurs : `docker_image.imgs["mysql"].image_id` pour `db`, `docker_image.imgs["wordpress"].image_id` pour `wp`.
 
 ```hcl
 variable "images" {
@@ -167,14 +167,24 @@ Les images changent d'adresse : dans `moved.tf`, ajoutez deux blocs `moved`, de 
 ```
 
 ````solution
-`main.tf` (la ressource et les deux références) :
+`main.tf` (la ressource) :
 
 ```hcl
 resource "docker_image" "imgs" {
   for_each = var.images
   name     = each.value
 }
+```
+
+`main.tf` (la référence, dans le conteneur `db`) :
+
+```hcl
   image   = docker_image.imgs["mysql"].image_id
+```
+
+`main.tf` (la référence, dans le conteneur `wp`) :
+
+```hcl
   image   = docker_image.imgs["wordpress"].image_id
 ```
 

@@ -36,7 +36,7 @@ lesson: assets/infrastructure-as-code.scene.json
 step: declare
 ```
 
-Un script **impératif** enchaîne des étapes : « crée un serveur, puis un deuxième, puis un réseau ». Il dit **comment** faire. Relancé, il refait les étapes, et crée un troisième serveur ou échoue. Un fichier **déclaratif** décrit l'**état voulu** : « il doit exister deux serveurs et un réseau ». Il dit **quoi** obtenir. L'outil compare cet état à ce qui existe et ne fait que la **différence**. Relancé dix fois, il donne le même résultat : il est **idempotent**.
+Un script **impératif** enchaîne des étapes : « crée un serveur, puis un deuxième, puis un réseau ». Il dit **comment** faire. Relancé, il refait les étapes, et crée deux serveurs de plus ou échoue. Un fichier **déclaratif** décrit l'**état voulu** : « il doit exister deux serveurs et un réseau ». Il dit **quoi** obtenir. L'outil compare cet état à ce qui existe et ne fait que la **différence**. Relancé dix fois, il donne le même résultat : il est **idempotent**.
 
 Terraform est déclaratif. Pour passer de deux serveurs à trois, on change un chiffre dans le fichier ; Terraform en déduit qu'il faut en créer un.
 
@@ -96,7 +96,7 @@ step: cycle
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `terraform init` | prépare le dossier : télécharge les providers déclarés ; à refaire seulement pour un nouveau provider ou un nouveau module |
+| `terraform init` | prépare le dossier : télécharge les providers et les modules, branche le backend du state ; à refaire quand l'un d'eux change |
 | `terraform plan` | calcule ce qui va changer, ressource par ressource, **sans rien toucher** |
 | `terraform apply` | refait le plan, demande une confirmation (`yes`), puis applique |
 | `terraform destroy` | supprime tout ce que la configuration a créé |
@@ -105,7 +105,7 @@ Le **plan** est le moment clé : il montre ce qui sera créé, modifié ou suppr
 
 ## 5 - Terraform ou OpenTofu
 
-Terraform est édité par HashiCorp. En août 2023, sa licence est passée de la MPL, libre, à la **BSL** (*Business Source License*) : on peut toujours l'utiliser librement, y compris en entreprise, mais pas bâtir un service concurrent de HashiCorp. En réaction, la communauté a créé **OpenTofu**, une copie de Terraform restée libre, confiée à la Linux Foundation.
+Terraform est édité par HashiCorp, qui appartient à IBM depuis 2025. En août 2023, sa licence est passée de la MPL, libre, à la **BSL** (*Business Source License*) : on peut toujours l'utiliser librement, y compris en entreprise, mais pas bâtir un service concurrent de HashiCorp. En réaction, la communauté a créé **OpenTofu**, une copie de Terraform restée libre, confiée à la Linux Foundation.
 
 Pour l'essentiel, les deux sont **interchangeables** : même langage, mêmes providers, mêmes commandes. On tape `tofu` au lieu de `terraform` (`tofu init`, `tofu plan`…), et un dossier écrit pour l'un marche avec l'autre. Depuis la séparation, chacun ajoute des fonctions qui lui sont propres : c'est en les utilisant qu'un projet cesse d'être portable de l'un à l'autre.
 
@@ -135,7 +135,7 @@ questions:
   - prompt: "Une équipe passe de Terraform à OpenTofu. Que doit-elle réécrire ?"
     answers:
       - "Tous ses fichiers, dans le langage d'OpenTofu"
-      - "Rien dans ses fichiers : elle tape tofu au lieu de terraform"
+      - "Rien dans ses fichiers, tant qu'ils n'utilisent pas de fonction propre à Terraform : elle tape tofu au lieu de terraform"
     correct: 2
     explanation: "OpenTofu lit le même HCL et utilise les mêmes providers ; seule la commande change."
 ```

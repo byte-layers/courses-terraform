@@ -52,14 +52,15 @@ Le collègue est refusé, par GitLab cette fois :
 ```text
 Error: Error acquiring the state lock
 
-Error message: HTTP remote state already locked: ID=…
+Error message: HTTP remote state already locked:
+ID=…
 Lock Info:
   ID:        …
-  Operation: OperationTypeApply
-  Who:       vous@votre-poste
+  Who:       votre-identifiant-gitlab
+  Created:   …
 ```
 
-Le verrou est cette fois posé dans **GitLab** : il arrête tout le monde, sur tous les postes. Dans GitLab, **Operate > Terraform states** montre le state verrouillé, avec un cadenas. Répondez `no` dans le premier terminal : le verrou est levé.
+Le verrou est cette fois posé dans **GitLab**, qui renvoie ses propres informations : `Who` est le compte GitLab qui le tient. Il arrête tout le monde, sur tous les postes. Dans GitLab, **Operate > Terraform states** montre le state verrouillé, avec un cadenas. Répondez `no` dans le premier terminal : le verrou est levé.
 
 > ⚠️ **Un verrou orphelin.** Si un Terraform s'arrête brutalement (terminal fermé, réseau coupé), son verrou reste posé et bloque toute l'équipe. `terraform force-unlock <ID>`, avec l'`ID` affiché dans l'erreur, ou **Unlock** dans *Operate > Terraform states*, le lève. Avant, assurez-vous que personne n'est réellement en train d'appliquer : lever le verrou d'un apply en cours, c'est risquer le state corrompu qu'il devait éviter.
 

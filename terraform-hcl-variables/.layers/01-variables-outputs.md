@@ -41,7 +41,7 @@ variable "wp_port" {
 | Argument | Rôle |
 |---|---|
 | `description` | ce que la variable règle ; affiché par les outils et la documentation |
-| `type` | le type attendu : `string`, `number`, `bool`, ou un type composé (étape 03) ; Terraform refuse une valeur du mauvais type |
+| `type` | le type attendu : `string`, `number`, `bool`, ou un type composé (étape 03) ; Terraform convertit une valeur quand il le peut (`"8888"` devient `8888`) et refuse les autres |
 | `default` | la valeur prise si personne n'en donne ; sans `default`, la variable est **obligatoire** |
 
 On la lit avec `var.<nom>` : `external = var.wp_port`. Dans une chaîne, par interpolation : `"MYSQL_USER=${var.mysql_user}"`.
@@ -130,6 +130,7 @@ D=~/byte-layers/terraform/wordpress
 grep -Eq 'variable *"wp_port"' "$D/variables.tf" 2>/dev/null || { echo "variables.tf : il manque la variable wp_port."; exit 1; }
 grep -Eq 'variable *"mysql_user"' "$D/variables.tf" || { echo "variables.tf : il manque la variable mysql_user."; exit 1; }
 grep -Eq 'external *= *var\.wp_port' "$D/main.tf" || { echo "main.tf : le port doit valoir var.wp_port."; exit 1; }
+! grep -q '=wp_user' "$D/main.tf" || { echo "main.tf contient encore =wp_user : remplacez les deux par \${var.mysql_user}."; exit 1; }
 grep -Fq '${var.mysql_user}' "$D/main.tf" || { echo "main.tf : l'utilisateur doit valoir \${var.mysql_user}."; exit 1; }
 TF=$(command -v terraform || command -v tofu)
 U=$(cd "$D" && "$TF" output -raw wordpress_url 2>/dev/null)

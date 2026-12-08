@@ -18,7 +18,7 @@ contract:
   goal_verbs: [configure, secure, observe]
   level: intermediate
   profile: [learner, professional]
-  knows: ["la pile WordPress en module (terraform-hcl-loops-modules)", "un projet dans un groupe GitLab (gitlab-python-project-setup)", "créer un jeton d'accès personnel GitLab"]
+  knows: ["la pile WordPress en module (terraform-hcl-loops-modules)", "ce qu'est un backend distant (terraform-remote-backend)", "un projet dans un groupe GitLab (gitlab-python-project-setup)", "créer un jeton d'accès personnel GitLab"]
   subject: [backend, "backend local", "backend distant", "backend http", "-backend-config", "configuration partielle", TF_HTTP_ADDRESS, TF_HTTP_LOCK_ADDRESS, TF_HTTP_USERNAME, TF_HTTP_PASSWORD, lock_method, "migration de state", "-migrate-state", "Operate > Terraform states", verrou, "Error acquiring the state lock", force-unlock, "terraform state pull", CI_JOB_TOKEN, "backend s3"]
   scaffold: kit
   scaffold_reason: "La pile en module du lab précédent sert de point de départ ; le backend et sa configuration partielle sont donnés avec leur structure, l'apprenant y met les adresses de son projet et garde le jeton hors de tout fichier ; une solution de référence reste disponible."
@@ -35,7 +35,7 @@ Jusqu'ici, le **state** de la pile vit dans un fichier, `terraform.tfstate`, sur
 | 02 | Déclarer le backend HTTP, donner un jeton à Terraform sans l'écrire, migrer le state, le voir dans GitLab | objectif |
 | 03 | Constater le verrou partagé avec le collègue ; voir comment une CI s'y branche, et la variante S3 ; tout détruire | expérience, support |
 
-**Niveau** : vous avez fait le lab [Boucler et factoriser avec des modules](https://byte-layers.com/fr/labs/terraform-hcl-loops-modules), dont vous reprenez la pile, et le lab [Préparer un projet GitLab avant sa CI](https://byte-layers.com/fr/labs/gitlab-python-project-setup), qui a créé votre groupe GitLab. Vous savez créer un jeton d'accès personnel GitLab ; la page à ouvrir est rappelée.
+**Niveau** : vous avez fait le lab [Boucler et factoriser avec des modules](https://byte-layers.com/fr/labs/terraform-hcl-loops-modules), dont vous reprenez la pile, après le bit [Le state partagé : les backends distants de Terraform](https://byte-layers.com/fr/bits/terraform-remote-backend). Il vous faut un groupe GitLab, par exemple celui créé par le lab [Préparer un projet GitLab avant sa CI](https://byte-layers.com/fr/labs/gitlab-python-project-setup). Vous savez créer un jeton d'accès personnel GitLab ; la page à ouvrir est rappelée.
 
 **Ce qu'il faut** : Terraform (ou OpenTofu, en tapant `tofu` : le backend se déclare de la même façon), Docker qui tourne, Git, un compte sur [gitlab.com](https://gitlab.com/) ou une instance GitLab à vous, et la pile du lab précédent, ou la page de rattrapage liée à l'étape 01. L'étape 01 demande **deux terminaux** ouverts côte à côte.
 

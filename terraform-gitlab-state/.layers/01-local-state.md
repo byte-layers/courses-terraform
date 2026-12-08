@@ -7,15 +7,15 @@ Avant de déplacer le state, on regarde ce qui ne va pas avec un state local, en
 
 ## 01.1 - Une seule instance
 
+**Rattrapage**, si vous arrivez sans le lab précédent : la [page de rattrapage](https://github.com/byte-layers/courses-terraform/blob/main/stacks/terraform-essentials/RATTRAPAGE.md#lab-5) récupère ses fichiers ; elle s'ouvre dans un nouvel onglet : revenez ici ensuite, pour lancer la commande ci-dessous.
+
 Le lab précédent s'est terminé par la destruction de ses deux environnements. On repart du seul environnement de review : dans `main.tf` à la racine, supprimez le bloc `module "wp_staging"`, et dans `outputs.tf` l'output `staging_url`. Puis créez la pile :
 
 ```exec
 cd ~/byte-layers/terraform/wordpress && terraform init && terraform apply
 ```
 
-Le plan annonce `Plan: 9 to add` : les deux images, le réseau, deux volumes, trois conteneurs dont Adminer. Répondez `yes`.
-
-**Rattrapage**, si vous arrivez sans le lab précédent : la [page de rattrapage](https://github.com/byte-layers/courses-terraform/blob/main/stacks/terraform-essentials/RATTRAPAGE.md#lab-5) récupère ses fichiers et monte la pile ; elle s'ouvre dans un nouvel onglet : revenez ici ensuite.
+Le plan annonce `Plan: 9 to add` : les trois images, le réseau, deux volumes, trois conteneurs dont Adminer. Répondez `yes`.
 
 ```verify
 D=~/byte-layers/terraform/wordpress

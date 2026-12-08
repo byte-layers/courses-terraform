@@ -27,7 +27,7 @@ d_ents = [
     ent("d-s1", "node", (0, -3.5), (8, 2.4), "g", parent="d-cloud", title="serveur 1"),
     ent("d-s2", "node", (0, -0.5), (8, 2.4), "g", parent="d-cloud", title="serveur 2"),
     ent("d-net", "node", (0, 2.5), (8, 2.4), "g", parent="d-cloud", title="réseau"),
-    ent("d-s3", "node", (0, 5.2), (8, 2.4), "r", parent="d-cloud", title="serveur 3 ?", sub="doublon"),
+    ent("d-s3", "node", (0, 5.2), (8, 2.4), "r", parent="d-cloud", title="serveurs 3 et 4 ?", sub="doublons"),
 ]
 step_d = {
     "id": "declare", "label": "Déclarer", "title": "Dire comment, ou dire quoi",
@@ -39,7 +39,7 @@ step_d = {
         scene(say="Un script **impératif** enchaîne des étapes : créer, créer, créer.", show=["d-s1", "d-s2", "d-net"],
               set=[{"id": "d-script", "tone": "y"}]),
         wait(700),
-        scene(say="Relancé, il **refait** les étapes : un serveur de trop, ou une erreur.", show=["d-s3"],
+        scene(say="Relancé, il **refait** les étapes : deux serveurs de trop, ou une erreur.", show=["d-s3"],
               set=[{"id": "d-script", "tone": "v"}]),
         wait(900),
         scene(say="Un fichier **déclaratif** décrit l'**état voulu** : deux serveurs et un réseau.", ms=900,
@@ -57,7 +57,7 @@ step_d = {
 P = [("p-docker", "docker", "Docker sur un poste : images, conteneurs, réseaux, volumes."),
      ("p-aws", "aws", "Amazon Web Services : machines, réseaux, bases, stockage."),
      ("p-gitlab", "gitlab", "GitLab : groupes, projets, variables de CI, membres."),
-     ("p-local", "local", "Des fichiers sur le poste : utile pour apprendre.")]
+     ("p-local", "local", "Des fichiers sur le poste, sans API : utile pour apprendre.")]
 p_ents = [
     ent("p-file", "node", (-12, 0), (7, 3), "v", title="main.tf", sub="en HCL",
         detail="Le code Terraform s'écrit en **HCL**, un langage de configuration lisible, le même pour tous les fournisseurs."),
@@ -65,7 +65,7 @@ p_ents = [
 ]
 for k, (i, t, d) in enumerate(P):
     p_ents.append(ent(i, "node", (6, -5.4 + 3.6 * k), (6, 2.6), "b", title=t, sub="provider", detail=d))
-    p_ents.append(ent(i + "-api", "node", (13.5, -5.4 + 3.6 * k), (5.5, 2.6), "g", title="API " + t))
+    p_ents.append(ent(i + "-api", "node", (13.5, -5.4 + 3.6 * k), (5.5, 2.6), "g", title=("fichiers" if t == "local" else "API " + t)))
 step_p = {
     "id": "providers", "label": "Providers", "title": "Un moteur, des providers",
     "body": ["Terraform ne connaît aucun fournisseur : ses providers, si."],
@@ -91,7 +91,7 @@ step_p = {
 
 # ---------- 4. le cycle
 C = [("c-write", "écrire", "v", (-12, 0), "Écrire ou modifier les fichiers `.tf`."),
-     ("c-init", "init", "b", (-4, -4.5), "`terraform init` télécharge les providers déclarés. Une fois, puis à chaque nouveau provider ou module."),
+     ("c-init", "init", "b", (-4, -4.5), "`terraform init` télécharge providers et modules, et branche le backend. À refaire quand l'un d'eux change."),
      ("c-plan", "plan", "b", (4, -4.5), "`terraform plan` calcule ce qui va changer, sans rien toucher."),
      ("c-apply", "apply", "b", (12, 0), "`terraform apply` refait le plan, demande `yes`, puis applique."),
      ("c-real", "infrastructure", "g", (4, 4.5), "Ce qui existe chez le fournisseur, conforme aux fichiers."),
@@ -112,7 +112,7 @@ step_c = {
         scene(say="**apply** applique ce plan, après un `yes`.", show=["c-apply", "c-real"],
               link=[L("c-plan", "c-apply"), L("c-apply", "c-real")]),
         wait(700),
-        scene(say="Un besoin change : on **réécrit**, puis plan et apply. init ne revient qu'avec un nouveau provider.",
+        scene(say="Un besoin change : on **réécrit**, puis plan et apply. init ne revient qu'avec un nouveau provider, module ou backend.",
               link=[L("c-real", "c-write", dashed=True)], set=[{"id": "c-write", "tone": "y"}]),
         wait(800),
         scene(say="Et quand l'infrastructure ne sert plus, **destroy** la supprime en entier.", show=["c-destroy"],

@@ -5,9 +5,8 @@ variable "with_adminer" {
 }
 
 resource "docker_image" "adminer" {
-  count        = var.with_adminer ? 1 : 0
-  name         = "adminer:5.5.1"
-  keep_locally = true
+  count = var.with_adminer ? 1 : 0
+  name  = "adminer:5.5.1"
 }
 
 resource "docker_container" "adminer" {

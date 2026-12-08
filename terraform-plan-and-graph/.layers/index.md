@@ -19,7 +19,7 @@ contract:
   validated_on: 2026-12-08
 ---
 
-Avant chaque `apply`, Terraform affiche un **plan** : la liste de ce qu'il va faire, ressource par ressource. Le lire vite et bien est le geste le plus important du métier : c'est là qu'on voit qu'un changement anodin va détruire une base. Ce bit apprend à le lire, puis montre comment Terraform décide dans quel ordre agir.
+Avant chaque `apply`, Terraform affiche un **plan** : la liste de ce qu'il va faire, ressource par ressource. Le lire vite et bien est un réflexe essentiel : c'est là qu'on voit qu'un changement anodin va détruire une base. Ce bit apprend à le lire, puis montre comment Terraform décide dans quel ordre agir.
 
 **Pour qui** : toute personne qui connaît le cycle de Terraform et le rôle du state, présentés dans [L'infrastructure as code avec Terraform](https://byte-layers.com/fr/bits/infrastructure-as-code) et [Le state de Terraform](https://byte-layers.com/fr/bits/terraform-state).
 
@@ -56,6 +56,8 @@ Dans un remplacement, le plan marque l'attribut responsable :
 ```
 
 C'est le **provider** qui décide, attribut par attribut, s'il sait le modifier sur place. La règle suit le fournisseur : Docker sait changer la politique de redémarrage d'un conteneur qui tourne, pas son nom ni ses volumes ; un cloud sait agrandir le disque d'une machine, pas changer sa région. Un remplacement coupe le service le temps de recréer l'objet, et perd ce qu'il contenait si les données vivaient dedans.
+
+> ⚖️ **Remarque.** Deux réglages du bloc `lifecycle` d'une ressource changent ce comportement : `create_before_destroy = true` crée le nouvel objet avant de détruire l'ancien (le plan écrit alors `+/-`), ce qui réduit la coupure ; `prevent_destroy = true` fait échouer tout plan qui détruirait la ressource, une ceinture de sécurité pour une base de données.
 
 Sauriez-vous prévoir le symbole ?
 
@@ -118,7 +120,7 @@ resource "docker_container" "app" {
 
 On le réserve à ce cas : une référence dit la même chose, et dit en plus **pourquoi**. Un `depends_on` de trop ralentit le parcours, sans rien apporter.
 
-> ⚖️ **Remarque.** Ce graphe a un cousin dans les pipelines de CI : `needs` dans GitLab CI déclare qu'un job attend un autre, et les jobs sans lien entre eux tournent en parallèle. Même idée, un graphe orienté sans boucle, écrit à la main dans un cas, déduit des références dans l'autre.
+> ⚖️ **Remarque.** Ce graphe a un cousin dans les pipelines de CI : [`needs`](https://docs.gitlab.com/ci/yaml/#needs) dans GitLab CI déclare qu'un job attend un autre, et les jobs sans lien entre eux tournent en parallèle. Même idée, un graphe orienté sans boucle, écrit à la main dans un cas, déduit des références dans l'autre.
 
 Pour finir, l'ordre et le graphe :
 

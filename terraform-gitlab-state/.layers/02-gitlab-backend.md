@@ -9,9 +9,9 @@ Un **backend** dit à Terraform où ranger le state. Celui de jusqu'ici, le back
 
 <!-- goal: configure -->
 
-Le state appartient à l'infrastructure, pas au script `ipconvert` : il lui faut son projet. Dans votre groupe GitLab `ci-python-…`, créez un projet vide nommé **`wp-infra`** (**New project**, puis **Create blank project**). Sa visibilité n'a pas d'importance : le state n'est jamais public, seuls les membres du projet y accèdent. Sur la page du projet, le menu **⋮** en haut à droite propose **Copy project ID** : notez ce numéro.
+Le state appartient à l'infrastructure, pas au script `ipconvert` : il lui faut son projet. Dans votre groupe GitLab, créez un projet vide nommé **`wp-infra`** (**New project**, puis **Create blank project**). Sa visibilité n'a pas d'importance : le state n'est jamais public. GitLab demande le rôle **Developer** pour lire un state, et **Maintainer** pour l'écrire ou le verrouiller : un collègue qui applique doit être Maintainer du projet. Vous en êtes Owner. Sur la page du projet, le menu **⋮** en haut à droite propose **Copy project ID** : notez ce numéro.
 
-Le backend se déclare dans le bloc `terraform`, avec le bloc **`backend "http"`**. Il peut rester **vide** : ses réglages lui seront donnés à l'init, par un fichier à part. C'est une **configuration partielle**, et c'est nécessaire : un bloc `backend` est lu avant tout le reste, il refuse les `var.…` et les locals.
+Le backend se déclare dans le bloc `terraform`, avec le bloc **`backend "http"`**. Ses réglages lui seront donnés à l'init, par un fichier à part : c'est une **configuration partielle**, et c'est nécessaire, car un bloc `backend` est lu avant tout le reste et Terraform y refuse les `var.…` et les locals (OpenTofu les accepte depuis sa version 1.8, mais la configuration partielle marche avec les deux).
 
 Le fichier à part contient les adresses de l'API de GitLab pour ce state. GitLab range plusieurs states par projet, chacun sous un nom : ici `wordpress`.
 
@@ -35,7 +35,7 @@ terraform {
     # … inchangé
   }
 
-  # TODO : un bloc backend "http", vide
+  # TODO : le bloc du backend http, sans réglage
 }
 ```
 
@@ -75,6 +75,18 @@ terraform {
 }
 
 provider "docker" {}
+```
+
+`backend.hcl` (avec votre numéro de projet et votre identifiant) :
+
+```hcl
+address        = "https://gitlab.com/api/v4/projects/<ID>/terraform/state/wordpress"
+lock_address   = "https://gitlab.com/api/v4/projects/<ID>/terraform/state/wordpress/lock"
+unlock_address = "https://gitlab.com/api/v4/projects/<ID>/terraform/state/wordpress/lock"
+username       = "<votre identifiant GitLab>"
+lock_method    = "POST"
+unlock_method  = "DELETE"
+retry_wait_min = 5
 ```
 ````
 
@@ -125,7 +137,7 @@ Collez le jeton, puis **Entrée** : rien ne s'affiche, c'est voulu. La variable 
 ```verify
 D=~/byte-layers/terraform/wordpress
 ! grep -rqs 'glpat-' "$D"/*.tf "$D"/*.hcl "$D"/*.tfvars || { echo "Un jeton GitLab (glpat-…) est écrit dans un fichier de $D : retirez-le, et révoquez ce jeton."; exit 1; }
-echo "Aucun jeton dans les fichiers du projet. Gardez ce terminal ouvert : la variable n'existe que dans celui-ci."
+echo "Contrôle de sécurité : aucun jeton dans les fichiers du projet. Gardez ce terminal ouvert : la variable n'existe que dans celui-ci."
 ```
 
 ## 02.3 - Migrer le state
@@ -193,10 +205,4 @@ Vous lisez le début du JSON, avec `"version"`, `"terraform_version"` et `"seria
 
 📖 [GitLab : voir les states d'un projet](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/#manage-opentofu-state-files) · [terraform state pull](https://developer.hashicorp.com/terraform/cli/commands/state/pull)
 
-```verify
-D=~/byte-layers/terraform/wordpress
-[ -n "$TF_HTTP_PASSWORD" ] || { echo "TF_HTTP_PASSWORD est vide dans ce terminal de vérification : le state n'a pas pu être lu. Si terraform state pull a fonctionné dans votre terminal, passez à la suite."; exit 0; }
-TF=$(command -v terraform || command -v tofu)
-(cd "$D" && "$TF" state pull 2>/dev/null) | grep -q '"serial"' || { echo "terraform state pull ne rend pas de state : vérifiez TF_HTTP_PASSWORD et backend.hcl."; exit 1; }
-echo "Le state se lit depuis GitLab."
-```
+Cette observation n'a pas de vérification automatique : le jeton n'existe que dans votre terminal.

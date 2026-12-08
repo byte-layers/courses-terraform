@@ -3,7 +3,7 @@ title: "02 - Traduire une pile compose en Terraform"
 description: "Lire le compose.yaml d'une pile WordPress + MySQL, en écrire la traduction HCL (images, réseau, volumes, conteneurs db et wordpress), puis la monter et ouvrir l'installeur de WordPress."
 ---
 
-Un `compose.yaml` et une configuration Terraform peuvent décrire la même intention : quelles images, quels conteneurs, reliés par quel réseau, avec quels volumes. Traduire l'un en l'autre est le meilleur moyen de manipuler les ressources Docker de Terraform sur une pile qu'on connaît. 02.1 est un **support** ; 02.2 à 02.4 sont des **objectifs**.
+Un `compose.yaml` et une configuration Terraform peuvent décrire la même intention : quelles images, quels conteneurs, reliés par quel réseau, avec quels volumes. L'étape 01 a montré les briques une à une ; on les assemble maintenant. Traduire l'un en l'autre est le meilleur moyen de manipuler les ressources Docker de Terraform sur une pile qu'on connaît. 02.1 est un **support** ; 02.2 à 02.4 sont des **objectifs**.
 
 > 💡 **Remarque.** En entreprise, on ne remplace pas Compose par Terraform pour faire tourner une application sur un poste : chacun son rôle. Cet exercice sert à apprendre les ressources ; la vraie valeur de Terraform apparaît quand il crée l'infrastructure elle-même, chez un fournisseur de cloud.
 
@@ -213,7 +213,7 @@ echo "Les images, le réseau, les volumes et db sont traduits."
 
 Le conteneur `wordpress` suit le même modèle que `db`, avec un bloc de plus : `ports`, qui publie le port 80 du conteneur sur le port 8888 de votre poste. Cette partie est **moins guidée** : la structure est là, à vous d'écrire les arguments à partir du compose et du conteneur `db`.
 
-Un détail mérite une ligne : WordPress doit joindre la base par le nom de son conteneur. Plutôt que d'écrire `db` en dur, faites-y référence dans une **interpolation** : `"WORDPRESS_DB_HOST=${docker_container.db.name}"`. La référence crée la dépendance que `depends_on` exprimait dans le compose : Terraform créera `db` avant `wordpress`.
+Un détail mérite une ligne : WordPress doit joindre la base par le nom de son conteneur. Plutôt que d'écrire `db` en dur, faites-y référence dans une **interpolation** : dans une chaîne, `${…}` insère la valeur d'une expression, comme `"tf-${docker_volume.wp_data.name}"` vaudrait `"tf-wp_data"`. La référence crée la dépendance que `depends_on` exprimait dans le compose : Terraform créera `db` avant `wordpress`.
 
 🚧 **À écrire** : ajoutez le conteneur à la fin de `main.tf`.
 
@@ -277,6 +277,7 @@ grep -Eq 'resource *"docker_container" *"wordpress"' "$F" 2>/dev/null || { echo 
 grep -Fq 'WORDPRESS_DB_HOST=${docker_container.db.name}' "$F" || { echo "WORDPRESS_DB_HOST doit faire référence à docker_container.db.name."; exit 1; }
 grep -Eq 'external *= *8888' "$F" || { echo "Il manque le port externe 8888."; exit 1; }
 grep -Eq 'volume_name *= *docker_volume\.wp_data\.name' "$F" || { echo "wordpress ne monte pas docker_volume.wp_data.name."; exit 1; }
+[ "$(grep -Ec 'name *= *docker_network\.wp_net\.name' "$F")" -ge 2 ] || { echo "wordpress doit aussi être relié à docker_network.wp_net.name (bloc networks_advanced)."; exit 1; }
 TF=$(command -v terraform || command -v tofu)
 (cd "$D" && "$TF" validate >/dev/null 2>&1) || { echo "terraform validate échoue : lancez-le dans $D et lisez l'erreur."; exit 1; }
 echo "Le conteneur wordpress est traduit."
@@ -327,6 +328,7 @@ Même pile qu'en compose, mais décrite en HCL et suivie par le state : `terrafo
 ```verify
 [ "$(docker inspect -f '{{.State.Running}}' db 2>/dev/null)" = "true" ] || { echo "Le conteneur db ne tourne pas : lancez terraform apply dans ~/byte-layers/terraform/wordpress."; exit 1; }
 [ "$(docker inspect -f '{{.State.Running}}' wp 2>/dev/null)" = "true" ] || { echo "Le conteneur wp ne tourne pas."; exit 1; }
+docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' wp 2>/dev/null | grep -qw wp_net || { echo "Le conteneur wp n'est pas sur le réseau wp_net : il ne trouvera jamais db. Vérifiez son bloc networks_advanced."; exit 1; }
 C=$(curl -s -o /dev/null -w '%{http_code}' -L http://localhost:8888/ 2>/dev/null)
 case "$C" in
   200) echo "WordPress répond sur le port 8888." ;;

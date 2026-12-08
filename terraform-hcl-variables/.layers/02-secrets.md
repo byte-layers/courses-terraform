@@ -19,6 +19,8 @@ Une variable obligatoire, sans `default`, doit recevoir une valeur. Terraform en
 | `-var "nom=valeur"` | en ligne de commande | une valeur ponctuelle |
 | une variable d'environnement `TF_VAR_nom` | automatiquement | une machine de CI, un secret injecté |
 
+Quand une variable reçoit plusieurs valeurs, la dernière chargée gagne, dans cet ordre : `TF_VAR_…`, puis `terraform.tfvars`, puis les `*.auto.tfvars`, puis `-var` et `-var-file` dans l'ordre de la ligne de commande.
+
 Un fichier `.tfvars` contient des lignes `nom = valeur`. On y mettra les deux mots de passe : `secrets.auto.tfvars`, chargé sans option.
 
 L'argument `sensitive = true` d'une variable demande à Terraform de **masquer** sa valeur dans le plan, l'apply et les outputs.
@@ -29,7 +31,7 @@ Git doit ignorer le fichier de secrets. Le dossier n'est pas encore un dépôt :
 cd ~/byte-layers/terraform/wordpress && git init
 ```
 
-🚧 **À écrire** : quatre fichiers.
+🚧 **À écrire** : cinq fichiers.
 
 1. Dans `variables.tf`, ajoutez deux variables sans `default` : `mysql_user_pwd` et `mysql_root_pwd`, de type `string`, marquées sensibles :
 
@@ -37,7 +39,7 @@ cd ~/byte-layers/terraform/wordpress && git init
 variable "mysql_user_pwd" {
   description = "Mot de passe de l'utilisateur applicatif"
   type        = string
-  # TODO : sensitive, à true
+  # TODO : l'argument qui marque la variable comme sensible
 }
 # TODO : la variable mysql_root_pwd, sur le même modèle
 ```
@@ -62,7 +64,7 @@ mysql_root_pwd = "MySQLRootPassword"
 # TODO : le nom du fichier de secrets
 ```
 
-Ce qui se versionne, c'est un **modèle** sans valeurs, qui dit à un collègue quelles valeurs fournir. Créez `~/byte-layers/terraform/wordpress/secrets.auto.tfvars.sample` :
+5. Ce qui se versionne, c'est un **modèle** sans valeurs, qui dit à un collègue quelles valeurs fournir. Créez `~/byte-layers/terraform/wordpress/secrets.auto.tfvars.sample` :
 
 ```hcl
 mysql_user_pwd = "<à remplir>"
@@ -170,6 +172,8 @@ grep -c wp_password terraform.tfstate
 ```
 
 La commande compte les lignes qui le contiennent : `2`. Le mot de passe est **en clair** dans le state. `sensitive` masque l'affichage dans le terminal et dans les journaux d'un pipeline ; il ne chiffre rien. C'est pourquoi le state ne va jamais dans Git, et pourquoi, dès qu'on travaille à plusieurs, on le range dans un stockage protégé, ce que fait le lab [Ranger le state dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-state).
+
+> ⚖️ Terraform 1.10 et plus connaît aussi les valeurs **ephemeral** et les arguments *write-only*, qui ne sont jamais écrits dans le state, et OpenTofu sait chiffrer le state : deux réponses à ce problème, au-delà de ce lab.
 
 > ⚖️ Un fichier de secrets sur un poste dépanne pour un lab. En équipe, les secrets viennent d'un coffre (HashiCorp Vault, le gestionnaire de secrets d'un cloud, les variables masquées d'une CI) et arrivent à Terraform par `TF_VAR_…`, sans fichier.
 

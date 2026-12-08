@@ -13,7 +13,7 @@ options:
   allowManualProgress: false
   autoCompleteOnNext: unverifiable
 contract:
-  goal: "Installer Terraform (ou OpenTofu), écrire une première ressource local_file et la faire vivre de bout en bout : init, plan, apply, lecture du state, modification au delta, destroy."
+  goal: "Installer Terraform (ou OpenTofu), écrire une première ressource local_file et la faire vivre de bout en bout : init, plan, apply, lecture du state, modification et remplacement, dérive, destroy."
   goal_verbs: [install, configure, run, observe]
   level: beginner
   profile: [learner, professional]
@@ -35,7 +35,7 @@ Terraform crée, modifie et détruit de l'infrastructure à partir de fichiers q
 | 03 | Lire le state, changer une valeur, supprimer le fichier à la main | trois expériences |
 | 04 | Tout détruire | objectif |
 
-**Niveau** : vous n'avez jamais utilisé Terraform. Vous savez vous servir d'un terminal (`cd`, `ls`, `cat`, `rm`). Le principe de l'infrastructure as code est expliqué dans le bit [L'infrastructure as code : décrire plutôt que cliquer](https://byte-layers.com/fr/bits/infrastructure-as-code) ; ce que Terraform garde en mémoire, dans [Le state Terraform : la mémoire de ce qui existe](https://byte-layers.com/fr/bits/terraform-state), à lire après ce lab.
+**Niveau** : vous n'avez jamais utilisé Terraform. Vous savez vous servir d'un terminal (`cd`, `ls`, `cat`, `rm`). Le principe de l'infrastructure as code est expliqué dans le bit [L'infrastructure as code avec Terraform](https://byte-layers.com/fr/bits/infrastructure-as-code) ; ce que Terraform garde en mémoire, dans [Le state de Terraform](https://byte-layers.com/fr/bits/terraform-state), à lire après ce lab. Chaque fichier à écrire part d'un squelette, sauf la seconde ressource de l'étape 03, à écrire seul.
 
 **Ce qu'il faut** : un poste macOS, Linux ou Windows, et le droit d'y installer un programme. Une connexion Internet : Terraform télécharge son provider au premier `init`.
 

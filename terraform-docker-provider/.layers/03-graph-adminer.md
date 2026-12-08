@@ -57,9 +57,9 @@ resource "docker_image" "adminer" {
 
 resource "docker_container" "adminer" {
   name  = "adminer"
-  # TODO : image, par référence
-  # TODO : un bloc ports, internal = 8080, external = 8081
-  # TODO : un bloc networks_advanced, sur wp_net
+  # TODO : image, par référence à l'image ci-dessus
+  # TODO : un bloc ports, vers le port 8081 du poste
+  # TODO : un bloc networks_advanced, pour joindre db
 }
 ```
 
@@ -107,6 +107,7 @@ Ajouter une brique, c'est ajouter un bloc et lancer `apply` : le state suit.
 D=~/byte-layers/terraform/wordpress
 grep -Eq 'resource *"docker_container" *"adminer"' "$D/adminer.tf" 2>/dev/null || { echo "Pas de conteneur adminer dans $D/adminer.tf."; exit 1; }
 [ "$(docker inspect -f '{{.State.Running}}' adminer 2>/dev/null)" = "true" ] || { echo "Le conteneur adminer ne tourne pas : lancez terraform apply."; exit 1; }
+docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' adminer 2>/dev/null | grep -qw wp_net || { echo "Le conteneur adminer n'est pas sur le réseau wp_net : il ne joindra pas db."; exit 1; }
 C=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/ 2>/dev/null)
 [ "$C" = "200" ] || { echo "http://localhost:8081 répond « $C » : le port 8081 est-il libre ?"; exit 1; }
 echo "Adminer répond sur le port 8081."

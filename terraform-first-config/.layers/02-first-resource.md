@@ -21,10 +21,10 @@ mkdir -p ~/byte-layers/terraform/first && cd ~/byte-layers/terraform/first
 
 Le premier fichier, `providers.tf`, contient un bloc `terraform` : les réglages de Terraform lui-même. Son bloc `required_providers` liste les providers dont la configuration a besoin, chacun avec deux arguments :
 
-| Argument | Rôle | Ici |
-|---|---|---|
-| `source` | où trouver le provider dans le registre : `<éditeur>/<nom>` | `hashicorp/local` |
-| `version` | quelle version accepter ; un numéro seul l'**épingle** | `2.9.1` |
+| Argument | Rôle |
+|---|---|
+| `source` | où trouver le provider dans le registre : `<éditeur>/<nom>` ; celui des fichiers locaux est publié par HashiCorp sous le nom `local` |
+| `version` | quelle version accepter ; un numéro seul l'**épingle**. Prenez la dernière version listée sur la page du provider, `2.9.1` au moment d'écrire ce lab |
 
 Épingler la version garantit que vous, un collègue et un pipeline utilisez exactement le même provider.
 
@@ -35,7 +35,7 @@ terraform {
   required_providers {
     local = {                    # le nom court du provider dans la configuration
       # TODO : source, l'adresse du provider dans le registre
-      # TODO : version, le numéro 2.9.1 entre guillemets
+      # TODO : version, le numéro épinglé, entre guillemets
     }
   }
 }
@@ -77,13 +77,13 @@ resource "local_file" "sample" {
 | nom local | `sample` | un nom libre, pour désigner la ressource ailleurs dans la configuration : `local_file.sample` |
 | arguments | `content`, `filename` | les réglages de la ressource, `nom = valeur` |
 
-Pour `local_file`, deux arguments suffisent : `content`, le texte du fichier, et `filename`, son chemin. Pour le chemin, Terraform fournit `path.module`, le dossier qui contient vos fichiers `.tf` : le fichier sera créé à côté d'eux, d'où que vous lanciez la commande. On l'insère dans une chaîne avec `${…}`, une **interpolation**.
+Pour `local_file`, deux arguments suffisent : `content`, le texte du fichier, et `filename`, son chemin. Pour le chemin, Terraform fournit `path.module`, le dossier qui contient vos fichiers `.tf` : le fichier sera créé à côté d'eux. On l'insère dans une chaîne avec `${…}`, une **interpolation**.
 
 🚧 **À écrire** : créez `~/byte-layers/terraform/first/main.tf` à partir de ce squelette.
 
 ```hcl
 resource "local_file" "sample" {
-  # TODO : content, le texte "Bonjour Terraform !"
+  # TODO : content, le texte "Bonjour Terraform !" (le verify le cherche)
   # TODO : filename, sample.txt dans le dossier ${path.module}
 }
 ```

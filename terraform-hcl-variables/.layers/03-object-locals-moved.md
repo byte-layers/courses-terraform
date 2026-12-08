@@ -95,8 +95,8 @@ cd ~/byte-layers/terraform/wordpress && terraform plan
 D=~/byte-layers/terraform/wordpress
 grep -Eq 'variable *"db_config"' "$D/variables.tf" 2>/dev/null || { echo "variables.tf : il manque la variable db_config."; exit 1; }
 grep -Eq 'object *\(' "$D/variables.tf" || { echo "db_config doit être de type object({ … })."; exit 1; }
-! grep -Eq 'var\.mysql_user(_pwd)?\b' "$D/main.tf" || { echo "main.tf lit encore var.mysql_user ou var.mysql_user_pwd."; exit 1; }
-grep -Fq '${var.db_config.database}' "$D/main.tf" || { echo "main.tf : la base doit valoir \${var.db_config.database}."; exit 1; }
+! grep -Eq 'var\.mysql_user(_pwd)?([^a-z_]|$)' "$D/main.tf" || { echo "main.tf lit encore var.mysql_user ou var.mysql_user_pwd."; exit 1; }
+[ "$(grep -Fc '${var.db_config.database}' "$D/main.tf")" -ge 2 ] || { echo "main.tf : les deux conteneurs doivent lire la base dans \${var.db_config.database}."; exit 1; }
 grep -q 'db_config' "$D/secrets.auto.tfvars.sample" 2>/dev/null || { echo "Le .sample ne documente pas db_config."; exit 1; }
 TF=$(command -v terraform || command -v tofu)
 (cd "$D" && "$TF" plan -detailed-exitcode -no-color >/dev/null 2>&1); RC=$?
@@ -172,7 +172,7 @@ Le plan remplace chaque ressource renommée :
 Plan: 6 to add, 0 to change, 6 to destroy.
 ```
 
-Un nom Docker ne se change pas : chaque ressource renommée est **détruite puis recréée**. Pour les conteneurs, c'est une coupure courte. Pour les **volumes**, c'est la perte de leurs données : la base MySQL repartira vide. Ici, WordPress n'a jamais été installé, on accepte. Appliquez :
+Un nom Docker ne se change pas : chaque ressource renommée est **détruite puis recréée**. Pour les conteneurs, c'est une coupure courte. Pour les **volumes**, c'est la perte de leurs données : la base MySQL repartira vide. Si vous avez installé WordPress, ce site est perdu ; dans ce lab, on l'accepte. Appliquez :
 
 ```exec
 terraform apply -auto-approve

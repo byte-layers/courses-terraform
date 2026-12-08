@@ -38,7 +38,25 @@ step: three
 
 Terraform tient trois choses ensemble. Le **code** décrit l'état voulu. Le **réel** est ce qui existe chez le fournisseur. Entre les deux, le **state** note, pour chaque ressource du code, l'objet réel qui lui correspond : son **identifiant**, donné par le fournisseur à la création, et la valeur de ses attributs. Par défaut, c'est un fichier JSON à côté du code, `terraform.tfstate`, écrit à chaque `apply`.
 
-Deux commandes le lisent : `terraform state list` donne l'adresse de chaque ressource suivie, `terraform state show <adresse>` le détail de l'une d'elles.
+Deux commandes le lisent : `terraform state list` donne l'adresse de chaque ressource suivie, `terraform state show <adresse>` le détail de l'une d'elles. Un extrait du fichier, pour un serveur :
+
+```text
+{
+  "version": 4,
+  "serial": 3,
+  "resources": [
+    {
+      "type": "aws_instance",
+      "name": "web",
+      "instances": [
+        { "attributes": { "id": "i-0abc42", "instance_type": "t3.small", … } }
+      ]
+    }
+  ]
+}
+```
+
+L'adresse `aws_instance.web` du code est reliée à l'objet `i-0abc42` du fournisseur.
 
 ## 2 - Le plan se calcule contre le state
 
@@ -70,7 +88,7 @@ Cet écart entre le réel et ce que Terraform croit s'appelle une **dérive**. L
 
 ## 4 - Un fichier à protéger
 
-Le state contient tous les attributs des ressources, **y compris les secrets** : mots de passe d'une base, clés générées. Ils y sont **en clair**, même pour une variable marquée `sensitive`, qui ne masque que l'affichage. D'où trois règles :
+Le state contient les attributs des ressources, **y compris les secrets** : mots de passe d'une base, clés générées. Ils y sont **en clair**, même pour une variable marquée `sensitive`, qui ne masque que l'affichage. Les versions récentes ont des parades partielles : Terraform n'écrit pas les valeurs `ephemeral` ni les arguments *write-only*, et OpenTofu sait chiffrer le state ; tant qu'on ne s'en sert pas, la règle est simple. D'où trois règles :
 
 - le state ne va **jamais dans Git** : `*.tfstate` et `*.tfstate.*` dans le `.gitignore` ;
 - on ne le **modifie pas à la main** : les commandes `terraform state …` le font sans le casser ;

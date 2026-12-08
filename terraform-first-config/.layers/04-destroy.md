@@ -15,22 +15,24 @@ Une ressource gérée par Terraform se supprime aussi par Terraform : il retire 
 cd ~/byte-layers/terraform/first && terraform destroy
 ```
 
-Le plan liste la ressource précédée d'un `-`, « sera détruite », et conclut `Plan: 0 to add, 0 to change, 1 to destroy.` Répondez `yes` :
+Le plan liste les deux ressources, chacune précédée d'un `-`, « sera détruite », et conclut `Plan: 0 to add, 0 to change, 2 to destroy.` Répondez `yes` :
 
 ```text
+local_file.notes: Destroying... [id=…]
 local_file.sample: Destroying... [id=…]
+local_file.notes: Destruction complete after 0s
 local_file.sample: Destruction complete after 0s
 
-Destroy complete! Resources: 1 destroyed.
+Destroy complete! Resources: 2 destroyed.
 ```
 
-Le fichier a disparu, et le state ne connaît plus rien :
+Les deux fichiers ont disparu, et le state ne connaît plus rien :
 
 ```exec
 terraform state list
 ```
 
-La commande ne répond rien. Le fichier `terraform.tfstate`, lui, existe toujours : un state vide est encore un state, prêt pour le prochain `apply`. Vos fichiers `.tf` n'ont pas bougé : un `terraform apply` recréerait `sample.txt` à l'identique. C'est ce qui rend une infrastructure décrite **jetable** : on la détruit quand on n'en a plus besoin, et on la reconstruit quand on veut.
+La commande ne répond rien. Le fichier `terraform.tfstate`, lui, existe toujours : un state vide est encore un state, prêt pour le prochain `apply`. Vos fichiers `.tf` n'ont pas bougé : un `terraform apply` recréerait les deux fichiers à l'identique. C'est ce qui rend une infrastructure décrite **jetable** : on la détruit quand on n'en a plus besoin, et on la reconstruit quand on veut.
 
 📖 [terraform destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy)
 
@@ -41,7 +43,7 @@ TF=$(command -v terraform || command -v tofu)
 cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
 [ -f terraform.tfstate ] || { echo "Pas de terraform.tfstate : avez-vous fait les étapes 02 et 03 ?"; exit 1; }
 [ -z "$("$TF" state list 2>/dev/null)" ] || { echo "Le state contient encore des ressources : lancez terraform destroy et répondez yes."; exit 1; }
-[ ! -f sample.txt ] || { echo "sample.txt existe encore : terraform destroy est-il allé au bout ?"; exit 1; }
+[ ! -f sample.txt ] && [ ! -f notes.txt ] || { echo "sample.txt ou notes.txt existe encore : terraform destroy est-il allé au bout ?"; exit 1; }
 echo "Tout est détruit, le state est vide."
 ```
 
@@ -53,6 +55,6 @@ echo "Tout est détruit, le state est vide."
 - Le **state** (`terraform.tfstate`) est sa mémoire : Terraform compare le code, le state et la réalité, et propose de ramener la réalité au code.
 - Lisez la ligne `# forces replacement` avant de dire `yes`.
 
-Pour mettre des mots et des images sur ce state, lisez le bit [Le state Terraform : la mémoire de ce qui existe](https://byte-layers.com/fr/bits/terraform-state). Le lab [Piloter Docker avec Terraform](https://byte-layers.com/fr/labs/terraform-docker-provider) applique le même cycle à des conteneurs, des volumes et un réseau.
+Pour mettre des mots et des images sur ce state, lisez le bit [Le state de Terraform](https://byte-layers.com/fr/bits/terraform-state). Le lab [Piloter Docker avec Terraform](https://byte-layers.com/fr/labs/terraform-docker-provider) applique le même cycle à des conteneurs, des volumes et un réseau.
 
 Vos fichiers restent dans `~/byte-layers/terraform/first`. Pour les supprimer : `rm -rf ~/byte-layers/terraform/first`.
