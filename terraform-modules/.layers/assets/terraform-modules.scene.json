@@ -335,6 +335,12 @@
     },
     {
      "do": "scene",
+     "set": [
+      {
+       "id": "a-root-f",
+       "tone": "y"
+      }
+     ],
      "say": "Le dossier où vous lancez `terraform` est déjà un module : le **module racine**."
     },
     {
@@ -347,6 +353,12 @@
       "a-mod",
       "a-mod-f",
       "a-mod-io"
+     ],
+     "set": [
+      {
+       "id": "a-root-f",
+       "tone": "n"
+      }
      ],
      "say": "Un autre dossier de fichiers `.tf`, ici `modules/stockage`, est un **module enfant**."
     },
@@ -398,6 +410,16 @@
     },
     {
      "do": "scene",
+     "set": [
+      {
+       "id": "b-res1",
+       "tone": "y"
+      },
+      {
+       "id": "b-res2",
+       "tone": "y"
+      }
+     ],
      "say": "Le module crée ses ressources, sans rien savoir de qui l'appelle."
     },
     {
@@ -407,8 +429,14 @@
     {
      "do": "scene",
      "show": [
-      "b-in1",
-      "b-in2"
+      {
+       "id": "b-in1",
+       "tone": "y"
+      },
+      {
+       "id": "b-in2",
+       "tone": "y"
+      }
      ],
      "link": [
       {
@@ -422,12 +450,12 @@
      ],
      "set": [
       {
-       "id": "b-in1",
-       "tone": "y"
+       "id": "b-res1",
+       "tone": "b"
       },
       {
-       "id": "b-in2",
-       "tone": "y"
+       "id": "b-res2",
+       "tone": "b"
       }
      ],
      "say": "Ce qui change d'un appel à l'autre entre par ses **variables**."
@@ -439,7 +467,10 @@
     {
      "do": "scene",
      "show": [
-      "b-out"
+      {
+       "id": "b-out",
+       "tone": "y"
+      }
      ],
      "link": [
       {
@@ -455,10 +486,6 @@
       {
        "id": "b-in2",
        "tone": "i"
-      },
-      {
-       "id": "b-out",
-       "tone": "y"
       }
      ],
      "say": "Ce que l'appelant doit connaître sort par ses **outputs** ; le reste reste caché."
@@ -494,6 +521,21 @@
     },
     {
      "do": "scene",
+     "show": [
+      "c-b1"
+     ],
+     "link": [
+      {
+       "from": "c-mod",
+       "to": "c-b1"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-call1",
+       "tone": "y"
+      }
+     ],
      "say": "Un bloc `module` donne une `source`, le chemin du dossier, et une valeur par variable."
     },
     {
@@ -512,7 +554,10 @@
     {
      "do": "scene",
      "show": [
-      "c-call2",
+      {
+       "id": "c-call2",
+       "tone": "y"
+      },
       "c-b2"
      ],
      "link": [
@@ -527,8 +572,8 @@
      ],
      "set": [
       {
-       "id": "c-call2",
-       "tone": "y"
+       "id": "c-call1",
+       "tone": "n"
       }
      ],
      "say": "Un **second appel** du même module, avec d'autres valeurs : un second bucket, sans recopier de code."

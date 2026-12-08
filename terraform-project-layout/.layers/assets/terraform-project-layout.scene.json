@@ -332,6 +332,16 @@
     },
     {
      "do": "scene",
+     "set": [
+      {
+       "id": "a-net",
+       "tone": "y"
+      },
+      {
+       "id": "a-srv",
+       "tone": "y"
+      }
+     ],
      "say": "Dans `modules/`, le **comment** : un réseau, un serveur, écrits une seule fois."
     },
     {
@@ -344,6 +354,16 @@
       "a-envs",
       "a-dev",
       "a-prod"
+     ],
+     "set": [
+      {
+       "id": "a-net",
+       "tone": "n"
+      },
+      {
+       "id": "a-srv",
+       "tone": "n"
+      }
      ],
      "say": "Dans `environments/`, un dossier par environnement : **dev**, **prod**."
     },
@@ -407,6 +427,12 @@
     },
     {
      "do": "scene",
+     "set": [
+      {
+       "id": "b-main",
+       "tone": "y"
+      }
+     ],
      "say": "`environments/dev` est un **module racine** : on y lance `terraform plan`."
     },
     {
@@ -416,6 +442,10 @@
     {
      "do": "scene",
      "set": [
+      {
+       "id": "b-main",
+       "tone": "n"
+      },
       {
        "id": "b-prov",
        "tone": "y"
@@ -430,16 +460,15 @@
     {
      "do": "scene",
      "show": [
-      "b-vals"
+      {
+       "id": "b-vals",
+       "tone": "y"
+      }
      ],
      "set": [
       {
        "id": "b-prov",
        "tone": "n"
-      },
-      {
-       "id": "b-vals",
-       "tone": "y"
       }
      ],
      "say": "Ses **valeurs** propres sont dans un fichier : petite machine en dev…"
@@ -451,9 +480,6 @@
     {
      "do": "scene",
      "show": [
-      "b-prodv"
-     ],
-     "set": [
       {
        "id": "b-prodv",
        "tone": "y"
