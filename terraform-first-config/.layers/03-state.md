@@ -85,7 +85,7 @@ Terraform sait, grâce au state, que la ressource existe ; il compare et trouve 
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-Le `~` en début de ligne signale un attribut qui change. Le `-/+` dit ce que Terraform va faire de la ressource : **détruire puis recréer**. La raison est écrite sur la ligne : `# forces replacement`. Le provider `local` ne sait pas modifier un fichier qu'il a créé ; il le remplace.
+Le `~` en début de ligne signale un attribut qui change. Le `-/+` dit ce que Terraform va faire de la ressource : **détruire puis recréer**. La raison est écrite sur la ligne : `# forces replacement`. Pour le provider `local`, un changement de `content` force le remplacement du fichier.
 
 D'autres ressources, d'autres attributs se modifient sur place, sans destruction : le plan écrit alors `will be updated in-place`, avec un `~` devant la ressource, et compte « 1 to change ». Lire cette ligne avant de répondre `yes` est le premier réflexe : remplacer un fichier texte ne coûte rien, remplacer une base de données peut coûter ses données.
 
@@ -103,6 +103,7 @@ Répondez `yes`. Terraform conclut `Resources: 1 added, 0 changed, 1 destroyed.`
 D=~/byte-layers/terraform/first
 [ -f "$D/sample.txt" ] || { echo "Pas de sample.txt dans $D : lancez terraform apply."; exit 1; }
 T=$(cat "$D/sample.txt")
+[ -n "$T" ] || { echo "sample.txt est vide : donnez un texte à content dans main.tf, puis terraform apply."; exit 1; }
 [ "$T" != "Bonjour Terraform !" ] || { echo "sample.txt contient encore « Bonjour Terraform ! » : changez content dans main.tf, puis terraform apply."; exit 1; }
 grep -qF "$T" "$D/main.tf" || { echo "sample.txt ne contient pas le texte de main.tf : lancez terraform apply et répondez yes."; exit 1; }
 echo "Terraform a remplacé le fichier."

@@ -89,7 +89,7 @@ Le plan dit si le refactoring a changé quelque chose à l'infrastructure :
 cd ~/byte-layers/terraform/wordpress && terraform plan
 ```
 
-`No changes. Your infrastructure matches the configuration.` : même infrastructure, code plus clair. Si le plan propose un changement, une valeur diffère de l'ancienne : comparez-la au `compose.yaml`.
+`No changes. Your infrastructure matches the configuration.` : même infrastructure, code plus clair. Si le plan propose un changement, une valeur diffère de l'ancienne : comparez-la à celle de l'étape précédente, ou au `compose.yaml` du lab précédent.
 
 ```verify
 D=~/byte-layers/terraform/wordpress
@@ -117,7 +117,7 @@ locals {
 }
 ```
 
-`terraform.workspace` est le nom de l'**espace de travail** courant, `default` tant que vous n'en créez pas d'autre : le préfixe vaut donc `wp-lab-default`.
+`terraform.workspace` est le nom de l'**espace de travail** courant, `default` tant que vous n'en créez pas d'autre : le préfixe vaut donc `wp-lab-default`. Il entre dans le préfixe pour qu'un second espace de travail, une recette par exemple, crée des conteneurs aux noms distincts au lieu d'entrer en collision avec les premiers.
 
 🚧 **À écrire** : créez `~/byte-layers/terraform/wordpress/locals.tf` avec ce bloc. Puis, dans `main.tf` et `adminer.tf`, préfixez le `name` des six ressources nommées (réseau, deux volumes, trois conteneurs) : `name = "${local.name_prefix}-net"`, `"${local.name_prefix}-mysql-data"`, `"${local.name_prefix}-wp-data"`, `"${local.name_prefix}-db"`, `"${local.name_prefix}-wp"`, `"${local.name_prefix}-adminer"`. Les images gardent leur nom : c'est celui de l'image à télécharger.
 
@@ -196,7 +196,7 @@ echo "Toutes les ressources portent le préfixe wp-lab-default."
 
 <!-- goal: configure, observe -->
 
-🧪 **Expérience.** Le nom **local** d'une ressource, celui de son adresse Terraform, est un autre sujet. Le conteneur WordPress s'appelle `docker_container.wordpress` dans le code, mais `wp` partout ailleurs. Renommez son bloc : `resource "docker_container" "wp" {`. Demandez le plan :
+🧪 **Expérience.** Le **nom Terraform** d'une ressource, la seconde partie de son adresse, est un autre sujet. Le conteneur WordPress s'appelle `docker_container.wordpress` dans le code, mais `wp` partout ailleurs. Renommez son bloc : `resource "docker_container" "wp" {`. Demandez le plan :
 
 ```exec
 cd ~/byte-layers/terraform/wordpress && terraform plan

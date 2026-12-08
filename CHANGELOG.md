@@ -17,3 +17,6 @@ Boris. Relecture notée `layers-content-review` (grille v4), puis corrections : 
   et graphe, backends distants.
 - **stacks/terraform-essentials** : cinq couches, avec `beyond-ci-cd` de courses-devops ; page de rattrapage des
   labs 3 à 5.
+- Seconde relecture notée de terraform-first-config (86,7) et terraform-hcl-variables (73,7), puis corrections de
+  **forme** et deux `verify` élargis (`filename` avec espaces dans `${ }`, `content` vide refusé) : pas de rejeu de
+  geste, le lab 1 a été rejoué en script (vert) avant ces deux retouches de contrôle.

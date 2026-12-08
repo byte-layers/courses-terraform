@@ -18,7 +18,7 @@ Deux programmes font la même chose. **Terraform** est édité par HashiCorp, un
 | Commande | `terraform` | `tofu` |
 | Fichiers `.tf`, providers | les mêmes | les mêmes |
 
-Ce lab, comme la plupart des offres d'emploi, utilise Terraform. Si votre organisation refuse la licence BSL, prenez OpenTofu : tapez `tofu` partout où le lab écrit `terraform`, et rien d'autre ne change.
+Ce lab utilise Terraform, l'outil d'origine. Si votre organisation refuse la licence BSL, prenez OpenTofu : tapez `tofu` partout où le lab écrit `terraform`, et rien d'autre ne change.
 
 Installez **l'un des deux**, selon votre système. La page officielle donne chaque méthode à jour ; voici celles qui demandent le moins d'effort :
 

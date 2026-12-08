@@ -115,7 +115,7 @@ grep -Eq 'source *= *"hashicorp/local"' "$D/providers.tf" || { echo "providers.t
 grep -Eq 'version *= *"' "$D/providers.tf" || { echo "providers.tf : il manque la version du provider."; exit 1; }
 grep -Eq 'resource *"local_file" *"sample"' "$D/main.tf" || { echo "main.tf : il manque le bloc resource \"local_file\" \"sample\"."; exit 1; }
 grep -Eq 'content *= *"' "$D/main.tf" || { echo "main.tf : il manque l'argument content."; exit 1; }
-grep -Eq 'filename *= *"\$\{path\.module\}/sample\.txt"' "$D/main.tf" || { echo "main.tf : filename doit valoir \"\${path.module}/sample.txt\"."; exit 1; }
+grep -Eq 'filename *= *"\$\{ *path\.module *\}/sample\.txt"' "$D/main.tf" || { echo "main.tf : filename doit valoir \"\${path.module}/sample.txt\"."; exit 1; }
 echo "Les deux fichiers sont écrits."
 ```
 
@@ -169,7 +169,7 @@ Terraform will perform the following actions:
 Plan: 1 to add, 0 to change, 0 to destroy.
 ```
 
-Le `+` veut dire « sera créé ». `(known after apply)` marque les valeurs que Terraform ne connaîtra qu'après la création, comme l'empreinte du fichier. Le dossier ne contient toujours pas de `sample.txt` : `ls` le montre.
+Le `+` veut dire « sera créé ». `(known after apply)` marque les valeurs que Terraform ne connaîtra qu'après la création, comme l'empreinte du fichier. Le plan ne touche à rien : le dossier ne contient toujours pas de `sample.txt`.
 
 `terraform apply` refait le plan, vous le montre, puis demande confirmation :
 

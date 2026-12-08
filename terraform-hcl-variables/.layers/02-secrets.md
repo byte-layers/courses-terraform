@@ -23,7 +23,7 @@ Quand une variable reçoit plusieurs valeurs, la dernière chargée gagne, dans 
 
 Un fichier `.tfvars` contient des lignes `nom = valeur`. On y mettra les deux mots de passe : `secrets.auto.tfvars`, chargé sans option.
 
-L'argument `sensitive = true` d'une variable demande à Terraform de **masquer** sa valeur dans le plan, l'apply et les outputs.
+L'argument `sensitive` d'une variable, mis à `true`, demande à Terraform de **masquer** sa valeur dans le plan, l'apply et les outputs.
 
 Git doit ignorer le fichier de secrets. Le dossier n'est pas encore un dépôt : faites-en un, comme le serait un vrai projet. `git init` crée le dépôt, sans rien envoyer nulle part :
 
@@ -115,6 +115,13 @@ secrets.auto.tfvars
     "MYSQL_PASSWORD=${var.mysql_user_pwd}",
     "WORDPRESS_DB_PASSWORD=${var.mysql_user_pwd}",
 ```
+
+`secrets.auto.tfvars.sample`, le modèle versionné :
+
+```hcl
+mysql_user_pwd = "<à remplir>"
+mysql_root_pwd = "<à remplir>"
+```
 ````
 
 Demandez à Git les fichiers qu'il verrait si vous vouliez les versionner :
@@ -123,7 +130,7 @@ Demandez à Git les fichiers qu'il verrait si vous vouliez les versionner :
 git status --short
 ```
 
-Le fichier de secrets, le state et `.terraform/` n'apparaissent pas ; le `.sample`, les `.tf`, `.gitignore`, `compose.yaml` et `.terraform.lock.hcl` sont proposés, marqués `??` (pas encore suivis).
+Le fichier de secrets, le state et `.terraform/` n'apparaissent pas ; le `.sample`, les `.tf`, `.gitignore` et `.terraform.lock.hcl` sont proposés (avec `compose.yaml`, si vous l'avez écrit au lab précédent), marqués `??` (pas encore suivis).
 
 ```verify
 D=~/byte-layers/terraform/wordpress
@@ -173,7 +180,7 @@ grep -c wp_password terraform.tfstate
 
 La commande compte les lignes qui le contiennent : `2`. Le mot de passe est **en clair** dans le state. `sensitive` masque l'affichage dans le terminal et dans les journaux d'un pipeline ; il ne chiffre rien. C'est pourquoi le state ne va jamais dans Git, et pourquoi, dès qu'on travaille à plusieurs, on le range dans un stockage protégé, ce que fait le lab [Ranger le state dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-state).
 
-> ⚖️ Terraform 1.10 et plus connaît aussi les valeurs **ephemeral** et les arguments *write-only*, qui ne sont jamais écrits dans le state, et OpenTofu sait chiffrer le state : deux réponses à ce problème, au-delà de ce lab.
+> ⚖️ Terraform connaît aussi les valeurs **ephemeral** (depuis 1.10) et les arguments *write-only* (depuis 1.11), qui ne sont jamais écrits dans le state, et OpenTofu sait chiffrer le state : deux réponses à ce problème, au-delà de ce lab.
 
 > ⚖️ Un fichier de secrets sur un poste dépanne pour un lab. En équipe, les secrets viennent d'un coffre (HashiCorp Vault, le gestionnaire de secrets d'un cloud, les variables masquées d'une CI) et arrivent à Terraform par `TF_VAR_…`, sans fichier.
 
