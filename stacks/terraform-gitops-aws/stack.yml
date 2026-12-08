@@ -1,0 +1,31 @@
+title: "Terraform GitOps avec AWS EC2 : des environnements livrés par un pipeline GitLab"
+description: "Une machine EC2 décrite en Terraform, rangée dans un module, déclinée en deux environnements dev et prod, leurs states dans GitLab, puis un pipeline GitLab CI qui planifie à chaque push et applique le plan relu par un job manuel."
+level: beginner
+tags: [terraform, iac, aws, gitlab, ci-cd, gitops]
+prerequisites: "Avoir fait un premier init, plan, apply avec Terraform, connaître Git et un premier pipeline GitLab CI (stages, jobs, script, variables), avoir un projet sur gitlab.com ou une instance GitLab, et un compte AWS (de formation ou le vôtre)."
+layers:
+  - title: "Rappel"
+    summary: "Ce qu'apporte l'infrastructure as code, une première configuration"
+    contents:
+      - { slug: infrastructure-as-code, role: read-first }
+      - { slug: terraform-first-config }
+  - title: "Une machine dans le cloud"
+    summary: "Le state, puis une machine EC2 gratuite à Paris, et une connexion SSH"
+    contents:
+      - { slug: terraform-state }
+      - { slug: terraform-aws-ec2, role: proof }
+  - title: "Des modules et des environnements"
+    summary: "Un module pour la machine, un dossier par environnement, dev et prod"
+    contents:
+      - { slug: terraform-modules, role: read-first }
+      - { slug: terraform-project-layout }
+      - { slug: terraform-aws-modules, role: proof }
+  - title: "Le state dans GitLab"
+    summary: "Le backend http de GitLab, un state par environnement, le verrou"
+    contents:
+      - { slug: terraform-remote-backend, role: read-first }
+      - { slug: terraform-gitlab-backend, role: proof }
+  - title: "Livrer par un pipeline"
+    summary: "Plan à chaque push, apply et destroy manuels, prod par merge request"
+    contents:
+      - { slug: terraform-gitlab-pipeline, role: proof }
