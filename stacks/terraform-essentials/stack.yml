@@ -1,8 +1,8 @@
 title: "Les essentiels de Terraform : de la première ressource au state partagé"
-description: "Décrire une infrastructure dans des fichiers, du premier fichier local à une pile WordPress + MySQL sous Docker : plan, graphe, variables, secrets, boucles, modules, puis un state partagé et verrouillé dans GitLab. Avec Terraform ou OpenTofu."
+description: "Décrire une infrastructure dans des fichiers, du premier fichier local à une pile WordPress + MySQL sous Docker : plan, graphe, variables, secrets, boucles, modules, puis un state partagé et verrouillé dans GitLab, et une première machine dans le cloud AWS. Avec Terraform ou OpenTofu."
 level: intermediate
-tags: [terraform, iac, docker, gitlab]
-prerequisites: "Savoir utiliser la ligne de commande et Git, connaître les bases de Docker (images, conteneurs, volumes, Docker Compose), et avoir un compte sur gitlab.com ou une instance GitLab pour le dernier lab."
+tags: [terraform, iac, docker, gitlab, aws]
+prerequisites: "Savoir utiliser la ligne de commande et Git, connaître les bases de Docker (images, conteneurs, volumes, Docker Compose), avoir un compte sur gitlab.com ou une instance GitLab pour le lab du state partagé, et un compte AWS pour le lab dans le cloud."
 layers:
   - title: "Comprendre"
     summary: "Ce qu'apporte l'infrastructure as code, et comment Terraform travaille"
@@ -29,3 +29,7 @@ layers:
     contents:
       - { slug: terraform-remote-backend, role: read-first }
       - { slug: terraform-gitlab-state, role: proof }
+  - title: "Dans le cloud"
+    summary: "Une machine EC2 gratuite sur AWS, à Paris, et une connexion SSH"
+    contents:
+      - { slug: terraform-aws-ec2, role: proof }

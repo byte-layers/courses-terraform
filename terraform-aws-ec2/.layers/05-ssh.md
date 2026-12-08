@@ -9,11 +9,13 @@ La machine tourne, le port 22 est ouvert à votre IP, et AWS a installé votre c
 
 <!-- goal: connect, observe -->
 
-L'output `ssh_command` de l'étape 04 contient la commande toute prête. Affichez-la, sans guillemets grâce à `-raw` :
+L'output `ssh_command` de l'étape 04 contient la commande toute prête. Affichez-la ; `-raw` l'écrit sans guillemets :
 
 ```exec
-cd ~/byte-layers/terraform/aws-ec2 && terraform output -raw ssh_command
+cd ~/byte-layers/terraform/aws-ec2 && terraform output -raw ssh_command; echo
 ```
+
+`-raw` n'ajoute pas de retour à la ligne ; le `echo` qui suit en ajoute un, pour que l'invite du terminal ne se colle pas à la commande.
 
 🚧 **À taper** : la commande affichée, dans le terminal. Elle assemble trois morceaux : `-i` désigne la clé privée, `ec2-user` est l'utilisateur des images Amazon Linux, puis vient l'IP publique.
 
@@ -35,7 +37,7 @@ Répondez `yes`. L'invite change : vous êtes **sur la machine**, à Paris.
 [ec2-user@ip-172-31-… ~]$
 ```
 
-Si `ssh` répond `Connection refused`, la machine démarre encore : attendez trente secondes et relancez. S'il répond `UNPROTECTED PRIVATE KEY FILE`, la clé est lisible par d'autres : refaites le `chmod 400` de 01.3.
+Si `ssh` répond `Connection refused`, la machine démarre encore : attendez trente secondes et relancez. S'il répond `UNPROTECTED PRIVATE KEY FILE`, la clé est lisible par d'autres : refaites le `chmod 400` de 01.3. S'il répond `Permission denied (publickey)`, la clé ou l'utilisateur de la commande est faux : relisez l'output `ssh_command` (04.3).
 
 Regardez où vous êtes :
 

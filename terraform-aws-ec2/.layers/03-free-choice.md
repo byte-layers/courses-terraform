@@ -146,7 +146,8 @@ TF=$(command -v terraform || command -v tofu)
 cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
 grep -Eq 'data *"aws_ec2_instance_types" *"free"' main.tf || { echo "main.tf : il manque data \"aws_ec2_instance_types\" \"free\"."; exit 1; }
 grep -q 'free-tier-eligible' main.tf || { echo "main.tf : il manque le filtre free-tier-eligible."; exit 1; }
-grep -q 'processor-info.supported-architecture' main.tf || { echo "main.tf : il manque le filtre processor-info.supported-architecture."; exit 1; }
+grep -Eq 'name *= *"processor-info\.supported-architecture"' main.tf || { echo "main.tf : il manque le filtre processor-info.supported-architecture."; exit 1; }
+grep -A1 'name *= *"processor-info' main.tf | grep -q '"x86_64"' || { echo "main.tf : le filtre d'architecture doit valoir x86_64, comme l'image."; exit 1; }
 grep -Eq 'name *= *"instance-type"' main.tf || { echo "main.tf : il manque le filtre instance-type, sur les tailles micro."; exit 1; }
 grep -Eq 'data *"aws_ami" *"al2023"' main.tf || { echo "main.tf : il manque data \"aws_ami\" \"al2023\"."; exit 1; }
 A=$("$TF" output -raw ami 2>/dev/null)

@@ -312,5 +312,6 @@ L=$("$TF" state list 2>/dev/null)
 echo "$L" | grep -qx 'aws_security_group.ssh' || { echo "Le state ne contient pas aws_security_group.ssh : lancez terraform apply et répondez yes."; exit 1; }
 echo "$L" | grep -qx 'aws_instance.web' || { echo "Le state ne contient pas aws_instance.web : terraform apply est-il allé au bout ?"; exit 1; }
 "$TF" output -raw public_ip 2>/dev/null | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' || { echo "L'output public_ip ne donne pas d'adresse : relisez outputs.tf, puis relancez terraform apply."; exit 1; }
+"$TF" output -raw ssh_command 2>/dev/null | grep -Eq '^ssh -i ~/\.ssh/byte-layers-lab\.pem ec2-user@[0-9.]+$' || { echo "L'output ssh_command ne donne pas « ssh -i ~/.ssh/byte-layers-lab.pem ec2-user@<ip> » : relisez outputs.tf, puis relancez terraform apply."; exit 1; }
 echo "La machine $("$TF" output -raw instance_type) tourne, IP publique $("$TF" output -raw public_ip)."
 ```

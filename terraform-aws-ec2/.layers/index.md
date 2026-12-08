@@ -46,7 +46,7 @@ Jusqu'ici, Terraform a créé des fichiers sur votre poste. Son vrai terrain, c'
 - un client `ssh` et `curl`, présents sur macOS, Linux et dans Git Bash ;
 - un **compte AWS** à vous, avec une carte bancaire enregistrée : AWS la demande à l'inscription, même pour l'offre gratuite.
 
-**Ce que ça coûte** : rien, tant que votre compte est dans l'offre gratuite et que vous allez jusqu'à l'étape 06. Cette offre a une durée limitée : 12 mois pour un compte créé avant le 15 juillet 2025 ; depuis, des crédits et une période gratuite fixés à l'inscription. Hors offre, la machine et son adresse IPv4 publique sont facturées à l'heure : quelques centimes pour la durée du lab. Une machine oubliée, elle, continue de compter : l'étape 01 pose une alerte de budget qui vous prévient au premier centime.
+**Ce que ça coûte** : rien, tant que votre compte est dans l'offre gratuite et que vous allez jusqu'à l'étape 06. Cette offre a une durée limitée : 12 mois pour un compte créé avant le 15 juillet 2025 ; depuis, des crédits et une période gratuite fixés à l'inscription. Hors offre, la machine, son disque et son adresse IPv4 publique sont facturés au temps passé : quelques centimes pour la durée du lab. Une machine oubliée, elle, continue de compter : l'étape 01 pose une alerte de budget qui vous prévient dès le premier centime, avec quelques heures de retard : AWS ne compte pas les dépenses en temps réel.
 
 **Vos fichiers** vivent dans `~/byte-layers/terraform/aws-ec2`. Vos clés d'accès AWS et votre clé SSH restent **hors** de ce dossier, dans `~/.aws` et `~/.ssh`.
 
