@@ -160,7 +160,9 @@ Le fichier local n'est plus lu ; supprimez-le, avec sa sauvegarde :
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/dev && rm -f terraform.tfstate terraform.tfstate.backup
-``` Dans votre projet GitLab, **Operate**, puis **Terraform states** : le state `dev` y figure, avec sa date de mise à jour et qui l'a écrit.
+```
+
+Dans votre projet GitLab, **Operate**, puis **Terraform states** : le state `dev` y figure, avec sa date de mise à jour et qui l'a écrit.
 
 ![La page Terraform states de GitLab : le state dev, mis à jour par Alice Replay](assets/gb-03-state-dev.png)
 
