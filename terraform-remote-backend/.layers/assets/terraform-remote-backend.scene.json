@@ -214,7 +214,7 @@
     1
    ],
    "title": "backend \"<type>\" { }",
-   "sub": "le type choisit la famille : http, s3, gcs…"
+   "sub": "le type choisit le backend : http, s3, gcs…"
   },
   {
    "id": "c-code",
@@ -899,9 +899,9 @@
   {
    "id": "families",
    "label": "Les familles",
-   "title": "Où ranger le state : trois familles",
+   "title": "Où ranger le state : trois familles de backends",
    "body": [
-    "Le type du bloc backend choisit où vit le state, et comment il se verrouille."
+    "Le type du bloc backend choisit le backend ; les backends se rangent en trois familles."
    ],
    "show": [
     "c-tf"
@@ -920,7 +920,7 @@
        "tone": "y"
       }
      ],
-     "say": "Le **type** écrit dans le bloc `backend`, `http`, `s3`…, choisit **où** vit le state."
+     "say": "Le **type** écrit dans le bloc `backend`, `http`, `s3`…, choisit le backend, donc **où** vit le state."
     },
     {
      "do": "wait",
@@ -935,7 +935,7 @@
      "link": [
       {
        "from": "c-tf",
-       "to": "c-http"
+       "to": "c-code"
       }
      ],
      "set": [
@@ -979,7 +979,7 @@
      "link": [
       {
        "from": "c-tf",
-       "to": "c-tfc"
+       "to": "c-hcp"
       }
      ],
      "say": "Ou un **service dédié** : HCP Terraform range le state et lance aussi les plans."

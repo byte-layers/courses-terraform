@@ -79,27 +79,27 @@ lesson: assets/terraform-modules.scene.json
 step: call
 ```
 
-Le module racine l'appelle par un bloc **`module`**. Ce bloc porte un nom, choisi par l'appelant, puis la **`source`**, le chemin du dossier du module, puis une valeur pour chaque variable. Le même module s'appelle deux fois, avec d'autres valeurs :
+Le module racine l'appelle par un bloc **`module`**. Ce bloc porte un nom, libre, choisi par l'appelant : le préfixer par le module appelé, `fichier_accueil`, dit d'un coup d'œil ce que fait l'appel. Viennent ensuite la **`source`**, le chemin du dossier du module, puis une valeur pour chaque variable. Le même module s'appelle deux fois, avec d'autres valeurs :
 
 ```hcl
 # main.tf du module racine
-module "accueil" {
+module "fichier_accueil" {
   source = "./modules/fichier"
   nom    = "accueil"
   texte  = "Bienvenue sur le site"
 }
 
-module "contact" {
+module "fichier_contact" {
   source = "./modules/fichier"
   nom    = "contact"
 }
 
 output "chemin_accueil" {
-  value = module.accueil.chemin
+  value = module.fichier_accueil.chemin
 }
 ```
 
-Deux fichiers sont créés, `accueil.txt` et `contact.txt` ; le second garde le texte par défaut. Un output du module se lit par **`module.<nom>.<output>`**, ici `module.accueil.chemin`. Ajouter un bloc `module`, ou changer sa `source`, demande un nouveau `terraform init`.
+Deux fichiers sont créés, `accueil.txt` et `contact.txt` ; le second garde le texte par défaut. Un output du module se lit par **`module.<nom>.<output>`**, ici `module.fichier_accueil.chemin`. Ajouter un bloc `module`, ou changer sa `source`, demande un nouveau `terraform init`.
 
 > ⚖️ **Remarque.** Un module bien découpé porte **une** chose qui a du sens seule : un réseau, une machine et son pare-feu, un stockage. Un module qui enveloppe une seule ressource sans rien y ajouter, comme celui-ci, n'apporte en vrai qu'un niveau de plus à lire : il sert ici d'exemple.
 
@@ -123,9 +123,9 @@ questions:
       - "Terraform refuse : le module ne voit que ses propres variables"
     correct: 2
     explanation: "Un module ne voit que ce qu'on lui passe : il faut déclarer dossier dans le module et la passer dans le bloc module."
-  - prompt: "Comment le module racine lit-il l'output chemin de l'appel nommé contact ?"
+  - prompt: "Comment le module racine lit-il l'output chemin de l'appel nommé fichier_contact ?"
     answers:
-      - "module.contact.chemin"
+      - "module.fichier_contact.chemin"
       - "modules.fichier.chemin"
     correct: 1
     explanation: "Un output se lit par module.<nom de l'appel>.<nom de l'output>."
@@ -134,7 +134,7 @@ questions:
       - "Un terraform init"
       - "Un terraform apply"
     correct: 1
-    explanation: "init prépare les modules, comme il installe les providers ; il se relance à chaque bloc module ajouté ou changé."
+    explanation: "init prépare les modules, comme il installe les providers ; il se relance à chaque bloc module ajouté, ou quand une source change."
 ```
 
 ## Récap

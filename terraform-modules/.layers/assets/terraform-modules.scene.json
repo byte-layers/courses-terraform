@@ -40,7 +40,7 @@
    ],
    "tone": "v",
    "size": [
-    9.5,
+    11,
     11,
     1
    ],
@@ -56,7 +56,7 @@
    ],
    "tone": "n",
    "size": [
-    8,
+    10,
     2.4,
     1
    ],
@@ -72,12 +72,12 @@
    ],
    "tone": "n",
    "size": [
-    8,
+    10,
     2.4,
     1
    ],
    "in": "a-root",
-   "title": "module \"accueil\""
+   "title": "module \"fichier_accueil\""
   },
   {
    "id": "a-mod",
@@ -212,12 +212,12 @@
    "id": "c-root",
    "kind": "layer",
    "at": [
-    -10,
+    -10.5,
     0.5
    ],
    "tone": "v",
    "size": [
-    10,
+    11,
     11,
     1
    ],
@@ -232,12 +232,12 @@
    ],
    "tone": "n",
    "size": [
-    8.5,
+    10,
     2.6,
     1
    ],
    "in": "c-root",
-   "title": "module \"accueil\"",
+   "title": "module \"fichier_accueil\"",
    "sub": "nom = \"accueil\""
   },
   {
@@ -249,12 +249,12 @@
    ],
    "tone": "n",
    "size": [
-    8.5,
+    10,
     2.6,
     1
    ],
    "in": "c-root",
-   "title": "module \"contact\"",
+   "title": "module \"fichier_contact\"",
    "sub": "nom = \"contact\""
   },
   {
@@ -522,7 +522,7 @@
      ],
      "label": "apply",
      "explain": [
-      "L'appel accueil passe ses valeurs…",
+      "L'appel fichier_accueil passe ses valeurs…",
       "…le module écrit accueil.txt."
      ]
     },

@@ -7,7 +7,7 @@
  "legend": [
   {
    "tone": "n",
-   "label": "module, rôle"
+   "label": "module"
   },
   {
    "tone": "v",
@@ -23,7 +23,7 @@
   },
   {
    "tone": "g",
-   "label": "infrastructure"
+   "label": "infra"
   },
   {
    "tone": "r",
@@ -491,13 +491,13 @@
    "id": "b-dev",
    "kind": "layer",
    "at": [
-    -8,
-    0
+    -10,
+    0.3
    ],
    "tone": "v",
    "size": [
     12,
-    11,
+    12,
     1
    ],
    "title": "environments/dev",
@@ -512,13 +512,13 @@
    ],
    "tone": "n",
    "size": [
-    10,
+    10.5,
     2.2,
     1
    ],
    "in": "b-dev",
    "title": "main.tf",
-   "sub": "appelle les modules"
+   "sub": "appelle le module"
   },
   {
    "id": "b-prov",
@@ -529,12 +529,13 @@
    ],
    "tone": "n",
    "size": [
-    10,
+    10.5,
     2.2,
     1
    ],
    "in": "b-dev",
-   "title": "providers.tf, backend"
+   "title": "providers.tf",
+   "sub": "provider, backend"
   },
   {
    "id": "b-vals",
@@ -545,7 +546,7 @@
    ],
    "tone": "i",
    "size": [
-    10,
+    10.5,
     2.2,
     1
    ],
@@ -554,51 +555,87 @@
    "sub": "instance_type = \"t3.micro\""
   },
   {
-   "id": "b-prodenv",
-   "kind": "layer",
-   "at": [
-    10,
-    3.6
-   ],
-   "tone": "v",
-   "size": [
-    11,
-    5,
-    1
-   ],
-   "title": "environments/prod"
-  },
-  {
-   "id": "b-prodv",
-   "kind": "node",
-   "at": [
-    0,
-    0.9
-   ],
-   "tone": "i",
-   "size": [
-    10,
-    2.2,
-    1
-   ],
-   "in": "b-prodenv",
-   "title": "prod.tfvars",
-   "sub": "instance_type = \"t3.small\""
-  },
-  {
    "id": "b-mod",
    "kind": "node",
    "at": [
-    10,
-    -3
+    0,
+    -5.5
    ],
    "tone": "n",
    "size": [
-    9,
+    7,
     2.2,
     1
    ],
-   "title": "modules/server"
+   "title": "modules/server",
+   "sub": "écrit une fois"
+  },
+  {
+   "id": "b-prod",
+   "kind": "layer",
+   "at": [
+    10,
+    0.3
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    12,
+    1
+   ],
+   "title": "environments/prod",
+   "sub": "un autre module racine"
+  },
+  {
+   "id": "b-pmain",
+   "kind": "node",
+   "at": [
+    0,
+    -2.3
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-prod",
+   "title": "main.tf",
+   "sub": "appelle le même module"
+  },
+  {
+   "id": "b-pprov",
+   "kind": "node",
+   "at": [
+    0,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-prod",
+   "title": "providers.tf",
+   "sub": "provider, backend"
+  },
+  {
+   "id": "b-pvals",
+   "kind": "node",
+   "at": [
+    0,
+    3.3
+   ],
+   "tone": "i",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-prod",
+   "title": "prod.tfvars",
+   "sub": "instance_type = \"t3.small\""
   },
   {
    "id": "c-dev",
@@ -984,7 +1021,7 @@
    "label": "Un environnement",
    "title": "Un environnement, c'est un module racine",
    "body": [
-    "On lance Terraform dans le dossier de l'environnement."
+    "Chaque environnement a ses propres fichiers ; aucun n'hérite de l'autre."
    ],
    "show": [
     "b-dev",
@@ -1029,7 +1066,7 @@
        "tone": "y"
       }
      ],
-     "say": "Il déclare le provider et le **backend**, et appelle les modules."
+     "say": "Il déclare le provider et le **backend**, et appelle le module."
     },
     {
      "do": "wait",
@@ -1049,19 +1086,24 @@
        "tone": "n"
       }
      ],
-     "say": "Ses **valeurs** propres sont dans un fichier : petite machine en dev…"
+     "say": "Ses **valeurs** propres sont dans un fichier : petite machine en dev."
     },
     {
      "do": "wait",
-     "ms": 600
+     "ms": 700
     },
     {
      "do": "scene",
      "show": [
-      "b-prodenv",
+      "b-prod",
+      "b-pmain",
+      "b-pprov",
+      "b-pvals"
+     ],
+     "link": [
       {
-       "id": "b-prodv",
-       "tone": "y"
+       "from": "b-pmain",
+       "to": "b-mod"
       }
      ],
      "set": [
@@ -1070,7 +1112,25 @@
        "tone": "i"
       }
      ],
-     "say": "…plus grosse en prod : même code, autres valeurs."
+     "say": "`environments/prod` est **un autre** module racine, avec **ses propres** fichiers : il n'hérite pas de dev."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-vals",
+       "tone": "y"
+      },
+      {
+       "id": "b-pvals",
+       "tone": "y"
+      }
+     ],
+     "say": "Les deux appellent **le même module** ; seules les valeurs changent : plus grosse machine en prod."
     },
     {
      "do": "wait",

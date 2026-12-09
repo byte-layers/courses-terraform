@@ -116,31 +116,37 @@ step_a = {
     ],
 }
 
-# ---------- 2. un environnement = un module racine
+# ---------- 2. un environnement = un module racine ; prod en est un autre, pas un enfant de dev
 b_ents = [
-    ent("b-dev", "layer", (-8, 0), (12, 11), "v", title="environments/dev", sub="un module racine"),
-    ent("b-main", "node", (0, -2.3), (10, 2.2), "n", parent="b-dev", title="main.tf", sub="appelle les modules"),
-    ent("b-prov", "node", (0, 0.5), (10, 2.2), "n", parent="b-dev", title="providers.tf, backend"),
-    ent("b-vals", "node", (0, 3.3), (10, 2.2), "i", parent="b-dev", title="dev.tfvars", sub='instance_type = "t3.micro"'),
-    ent("b-prodenv", "layer", (10, 3.6), (11, 5), "v", title="environments/prod"),
-    ent("b-prodv", "node", (0, 0.9), (10, 2.2), "i", parent="b-prodenv", title="prod.tfvars", sub='instance_type = "t3.small"'),
-    ent("b-mod", "node", (10, -3), (9, 2.2), "n", title="modules/server"),
+    ent("b-dev", "layer", (-10, 0.3), (12, 12), "v", title="environments/dev", sub="un module racine"),
+    ent("b-main", "node", (0, -2.3), (10.5, 2.2), "n", parent="b-dev", title="main.tf", sub="appelle le module"),
+    ent("b-prov", "node", (0, 0.5), (10.5, 2.2), "n", parent="b-dev", title="providers.tf", sub="provider, backend"),
+    ent("b-vals", "node", (0, 3.3), (10.5, 2.2), "i", parent="b-dev", title="dev.tfvars", sub='instance_type = "t3.micro"'),
+    ent("b-mod", "node", (0, -5.5), (7, 2.2), "n", title="modules/server", sub="écrit une fois"),
+    ent("b-prod", "layer", (10, 0.3), (12, 12), "v", title="environments/prod", sub="un autre module racine"),
+    ent("b-pmain", "node", (0, -2.3), (10.5, 2.2), "n", parent="b-prod", title="main.tf", sub="appelle le même module"),
+    ent("b-pprov", "node", (0, 0.5), (10.5, 2.2), "n", parent="b-prod", title="providers.tf", sub="provider, backend"),
+    ent("b-pvals", "node", (0, 3.3), (10.5, 2.2), "i", parent="b-prod", title="prod.tfvars", sub='instance_type = "t3.small"'),
 ]
 step_b = {
     "id": "env", "label": "Un environnement", "title": "Un environnement, c'est un module racine",
-    "body": ["On lance Terraform dans le dossier de l'environnement."],
+    "body": ["Chaque environnement a ses propres fichiers ; aucun n'hérite de l'autre."],
     "show": ["b-dev", "b-main", "b-prov", "b-mod"],
     "links": [L("b-main", "b-mod")],
     "script": [
         wait(700),
         scene(say="`environments/dev` est un **module racine** : on y lance `terraform plan`.", set=[{"id": "b-main", "tone": "y"}]),
         wait(600),
-        scene(say="Il déclare le provider et le **backend**, et appelle les modules.", set=[{"id": "b-main", "tone": "n"}, {"id": "b-prov", "tone": "y"}]),
+        scene(say="Il déclare le provider et le **backend**, et appelle le module.", set=[{"id": "b-main", "tone": "n"}, {"id": "b-prov", "tone": "y"}]),
         wait(600),
-        scene(say="Ses **valeurs** propres sont dans un fichier : petite machine en dev…",
+        scene(say="Ses **valeurs** propres sont dans un fichier : petite machine en dev.",
               show=[{"id": "b-vals", "tone": "y"}], set=[{"id": "b-prov", "tone": "n"}]),
-        wait(600),
-        scene(say="…plus grosse en prod : même code, autres valeurs.", show=["b-prodenv", {"id": "b-prodv", "tone": "y"}], set=[{"id": "b-vals", "tone": "i"}]),
+        wait(700),
+        scene(say="`environments/prod` est **un autre** module racine, avec **ses propres** fichiers : il n'hérite pas de dev.",
+              show=["b-prod", "b-pmain", "b-pprov", "b-pvals"], link=[L("b-pmain", "b-mod")], set=[{"id": "b-vals", "tone": "i"}]),
+        wait(700),
+        scene(say="Les deux appellent **le même module** ; seules les valeurs changent : plus grosse machine en prod.",
+              set=[{"id": "b-vals", "tone": "y"}, {"id": "b-pvals", "tone": "y"}]),
         wait(3000),
     ],
 }
@@ -172,8 +178,8 @@ step_c = {
 
 lesson = {
     "format": "bl-scenes/0.3", "id": "terraform-project-layout", "title": "Organiser un projet Terraform", "lang": "fr", "kit": "plan",
-    "legend": [{"tone": "n", "label": "module, rôle"}, {"tone": "v", "label": "environnement"},
-               {"tone": "i", "label": "valeurs"}, {"tone": "b", "label": "state"}, {"tone": "g", "label": "infrastructure"},
+    "legend": [{"tone": "n", "label": "module"}, {"tone": "v", "label": "environnement"},
+               {"tone": "i", "label": "valeurs"}, {"tone": "b", "label": "state"}, {"tone": "g", "label": "infra"},
                {"tone": "r", "label": "détruit"}],
     "entities": m_ents + e_ents + a_ents + b_ents + c_ents,
     "steps": [step_m, step_e, step_a, step_b, step_c],

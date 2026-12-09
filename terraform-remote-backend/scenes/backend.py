@@ -73,7 +73,7 @@ step_b = {
 
 # ---------- 3. les familles de backends
 c_ents = [
-    ent("c-tf", "node", (0, -6), (12, 2.6), "n", title='backend "<type>" { }', sub="le type choisit la famille : http, s3, gcs…"),
+    ent("c-tf", "node", (0, -6), (12, 2.6), "n", title='backend "<type>" { }', sub="le type choisit le backend : http, s3, gcs…"),
     ent("c-code", "layer", (-11, 2.5), (10, 10), "v", title="dans la plateforme de code"),
     ent("c-http", "node", (0, 1), (9, 2.6), "b", parent="c-code", title="http : GitLab", sub="verrou par l'API de GitLab"),
     ent("c-cloud", "layer", (0, 2.5), (10, 10), "g", title="dans le stockage d'un cloud"),
@@ -84,22 +84,22 @@ c_ents = [
     ent("c-tfc", "node", (0, 1), (9, 2.6), "b", parent="c-hcp", title="cloud : HCP Terraform", sub="se déclare par un bloc cloud { }"),
 ]
 step_c = {
-    "id": "families", "label": "Les familles", "title": "Où ranger le state : trois familles",
-    "body": ["Le type du bloc backend choisit où vit le state, et comment il se verrouille."],
+    "id": "families", "label": "Les familles", "title": "Où ranger le state : trois familles de backends",
+    "body": ["Le type du bloc backend choisit le backend ; les backends se rangent en trois familles."],
     "show": ["c-tf"],
     "links": [],
     "script": [
         wait(700),
-        scene(say="Le **type** écrit dans le bloc `backend`, `http`, `s3`…, choisit **où** vit le state.", set=[{"id": "c-tf", "tone": "y"}]),
+        scene(say="Le **type** écrit dans le bloc `backend`, `http`, `s3`…, choisit le backend, donc **où** vit le state.", set=[{"id": "c-tf", "tone": "y"}]),
         wait(600),
         scene(say="Dans la **plateforme de code** : GitLab range les states de chaque projet.",
-              show=["c-code", "c-http"], link=[L("c-tf", "c-http")], set=[{"id": "c-tf", "tone": "n"}]),
+              show=["c-code", "c-http"], link=[L("c-tf", "c-code")], set=[{"id": "c-tf", "tone": "n"}]),
         wait(700),
         scene(say="Dans le **stockage d'un cloud** : un bucket ou un conteneur, avec son verrou.",
               show=["c-cloud", "c-s3", "c-az", "c-gcs"], link=[L("c-tf", "c-cloud")]),
         wait(700),
         scene(say="Ou un **service dédié** : HCP Terraform range le state et lance aussi les plans.",
-              show=["c-hcp", "c-tfc"], link=[L("c-tf", "c-tfc")]),
+              show=["c-hcp", "c-tfc"], link=[L("c-tf", "c-hcp")]),
         wait(700),
         scene(say="On prend souvent celui de la plateforme déjà là : le code est dans GitLab, le state aussi.",
               set=[{"id": "c-http", "tone": "y"}]),

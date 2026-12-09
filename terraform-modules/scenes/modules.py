@@ -17,9 +17,9 @@ from scene_kit import L, scene, send, wait, write
 
 # ---------- 1. un module, c'est un dossier
 a_ents = [
-    ent("a-root", "layer", (-8.5, 0), (9.5, 11), "v", title="où l'on lance terraform", sub="module racine"),
-    ent("a-root-f", "node", (0, -0.5), (8, 2.4), "n", parent="a-root", title="main.tf"),
-    ent("a-root-call", "node", (0, 3), (8, 2.4), "n", parent="a-root", title='module "accueil"'),
+    ent("a-root", "layer", (-8.5, 0), (11, 11), "v", title="où l'on lance terraform", sub="module racine"),
+    ent("a-root-f", "node", (0, -0.5), (10, 2.4), "n", parent="a-root", title="main.tf"),
+    ent("a-root-call", "node", (0, 3), (10, 2.4), "n", parent="a-root", title='module "fichier_accueil"'),
     ent("a-mod", "layer", (8.5, 0), (9.5, 11), "n", title="modules/fichier", sub="un module enfant"),
     ent("a-mod-f", "node", (0, -0.5), (8, 2.4), "b", parent="a-mod", title="main.tf", sub="la ressource"),
     ent("a-mod-io", "node", (0, 3), (8, 2.4), "n", parent="a-mod", title="variables.tf, outputs.tf"),
@@ -72,9 +72,9 @@ step_b = {
 
 # ---------- 3. appeler, deux fois
 c_ents = [
-    ent("c-root", "layer", (-10, 0.5), (10, 11), "v", title="module racine"),
-    ent("c-call1", "node", (0, -0.5), (8.5, 2.6), "n", parent="c-root", title='module "accueil"', sub='nom = "accueil"'),
-    ent("c-call2", "node", (0, 3), (8.5, 2.6), "n", parent="c-root", title='module "contact"', sub='nom = "contact"'),
+    ent("c-root", "layer", (-10.5, 0.5), (11, 11), "v", title="module racine"),
+    ent("c-call1", "node", (0, -0.5), (10, 2.6), "n", parent="c-root", title='module "fichier_accueil"', sub='nom = "accueil"'),
+    ent("c-call2", "node", (0, 3), (10, 2.6), "n", parent="c-root", title='module "fichier_contact"', sub='nom = "contact"'),
     ent("c-mod", "node", (1.5, 0.5), (7.5, 2.6), "n", title="modules/fichier", sub="écrit une fois"),
     ent("c-b1", "node", (11.5, -2), (7, 2.4), "b", title="accueil.txt"),
     ent("c-b2", "node", (11.5, 3), (7, 2.4), "b", title="contact.txt"),
@@ -88,7 +88,7 @@ step_c = {
         wait(700),
         scene(say="Un bloc `module` donne une `source`, le chemin du dossier, et une valeur par variable.",
               show=["c-b1"], link=[L("c-mod", "c-b1")], set=[{"id": "c-call1", "tone": "y"}]),
-        send(["c-call1", "c-mod", "c-b1"], label="apply", explain=["L'appel accueil passe ses valeurs…", "…le module écrit accueil.txt."]),
+        send(["c-call1", "c-mod", "c-b1"], label="apply", explain=["L'appel fichier_accueil passe ses valeurs…", "…le module écrit accueil.txt."]),
         scene(say="Un **second appel** du même module, avec un autre nom : un second fichier, sans recopier de code.",
               show=[{"id": "c-call2", "tone": "y"}, "c-b2"], link=[L("c-call2", "c-mod"), L("c-mod", "c-b2")],
               set=[{"id": "c-call1", "tone": "n"}]),
