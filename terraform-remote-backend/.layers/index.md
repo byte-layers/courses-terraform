@@ -138,16 +138,16 @@ terraform {
 }
 ```
 
-Et le fichier le complète, un par environnement :
+Le reste va dans un fichier **`backend.hcl`**. Chaque environnement a le sien, dans son dossier : `environments/dev/backend.hcl` désigne le state de dev, `environments/prod/backend.hcl` celui de prod. Celui de la prod :
 
 ```hcl
-# backend.hcl
+# environments/prod/backend.hcl
 bucket = "equipe-state"
 key    = "boutique/prod.tfstate"
 region = "eu-west-3"
 ```
 
-`terraform init -backend-config=backend.hcl` assemble les deux.
+Celui de dev a la même forme, avec `key = "boutique/dev.tfstate"`. Dans le dossier de chaque environnement, `terraform init -backend-config=backend.hcl` assemble le bloc du code et ce fichier.
 
 ## 7 - Un backend, plusieurs states
 
