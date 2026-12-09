@@ -24,6 +24,10 @@
   {
    "tone": "g",
    "label": "output"
+  },
+  {
+   "tone": "y",
+   "label": "à regarder"
   }
  ],
  "entities": [
@@ -441,10 +445,7 @@
     {
      "do": "scene",
      "show": [
-      {
-       "id": "b-out",
-       "tone": "y"
-      }
+      "b-out"
      ],
      "link": [
       {
@@ -572,7 +573,7 @@
        "tone": "y"
       }
      ],
-     "say": "Dans le state, chaque appel a son adresse : `module.accueil…` et `module.contact…`."
+     "say": "Chaque appel a ses propres ressources : `accueil.txt` d'un côté, `contact.txt` de l'autre."
     },
     {
      "do": "wait",

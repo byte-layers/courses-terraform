@@ -7,7 +7,7 @@
  "legend": [
   {
    "tone": "n",
-   "label": "module"
+   "label": "module, rôle"
   },
   {
    "tone": "v",
@@ -24,6 +24,10 @@
   {
    "tone": "g",
    "label": "infrastructure"
+  },
+  {
+   "tone": "r",
+   "label": "détruit"
   }
  ],
  "entities": [
@@ -49,6 +53,7 @@
     7,
     -6.2
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -78,6 +83,7 @@
     7,
     -4.050000000000001
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -107,6 +113,7 @@
     7,
     -1.9000000000000004
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -136,6 +143,7 @@
     7,
     0.2499999999999991
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -165,6 +173,7 @@
     7,
     2.3999999999999995
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -194,6 +203,7 @@
     7,
     4.55
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -223,6 +233,7 @@
     7,
     -6.2
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -252,6 +263,7 @@
     7,
     -4.050000000000001
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -281,6 +293,7 @@
     7,
     -1.9000000000000004
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -310,6 +323,7 @@
     7,
     0.2499999999999991
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -339,6 +353,7 @@
     7,
     2.3999999999999995
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -368,6 +383,7 @@
     7,
     4.55
    ],
+   "tone": "n",
    "size": [
     15,
     1.8,
@@ -535,23 +551,39 @@
    ],
    "in": "b-dev",
    "title": "dev.tfvars",
-   "sub": "type = t3.micro"
+   "sub": "instance_type = \"t3.micro\""
+  },
+  {
+   "id": "b-prodenv",
+   "kind": "layer",
+   "at": [
+    10,
+    3.6
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    5,
+    1
+   ],
+   "title": "environments/prod"
   },
   {
    "id": "b-prodv",
    "kind": "node",
    "at": [
-    10,
-    3.3
+    0,
+    0.9
    ],
    "tone": "i",
    "size": [
-    9,
+    10,
     2.2,
     1
    ],
+   "in": "b-prodenv",
    "title": "prod.tfvars",
-   "sub": "type = t3.small"
+   "sub": "instance_type = \"t3.small\""
   },
   {
    "id": "b-mod",
@@ -671,12 +703,7 @@
     "m-root",
     "m-root-r"
    ],
-   "links": [
-    {
-     "from": "m-root",
-     "to": "m-root-r"
-    }
-   ],
+   "links": [],
    "script": [
     {
      "do": "wait",
@@ -702,12 +729,6 @@
       "m-net",
       "m-net-r"
      ],
-     "link": [
-      {
-       "from": "m-net",
-       "to": "m-net-r"
-      }
-     ],
      "set": [
       {
        "id": "m-root",
@@ -726,12 +747,6 @@
       "m-main",
       "m-main-r"
      ],
-     "link": [
-      {
-       "from": "m-main",
-       "to": "m-main-r"
-      }
-     ],
      "say": "`main.tf` décrit ses **ressources**."
     },
     {
@@ -743,12 +758,6 @@
      "show": [
       "m-vars",
       "m-vars-r"
-     ],
-     "link": [
-      {
-       "from": "m-vars",
-       "to": "m-vars-r"
-      }
      ],
      "say": "`variables.tf` dit ce qu'il **reçoit**…"
     },
@@ -762,12 +771,6 @@
       "m-outs",
       "m-outs-r"
      ],
-     "link": [
-      {
-       "from": "m-outs",
-       "to": "m-outs-r"
-      }
-     ],
      "say": "…et `outputs.tf` ce qu'il **rend** à qui l'appelle."
     },
     {
@@ -779,12 +782,6 @@
      "show": [
       "m-srv",
       "m-srv-r"
-     ],
-     "link": [
-      {
-       "from": "m-srv",
-       "to": "m-srv-r"
-      }
      ],
      "say": "Le **serveur** a son propre module, avec les mêmes trois fichiers."
     },
@@ -805,12 +802,7 @@
     "e-root",
     "e-root-r"
    ],
-   "links": [
-    {
-     "from": "e-root",
-     "to": "e-root-r"
-    }
-   ],
+   "links": [],
    "script": [
     {
      "do": "wait",
@@ -836,12 +828,6 @@
       "e-dev",
       "e-dev-r"
      ],
-     "link": [
-      {
-       "from": "e-dev",
-       "to": "e-dev-r"
-      }
-     ],
      "set": [
       {
        "id": "e-root",
@@ -860,12 +846,6 @@
       "e-main",
       "e-main-r"
      ],
-     "link": [
-      {
-       "from": "e-main",
-       "to": "e-main-r"
-      }
-     ],
      "say": "Son `main.tf` **appelle** les modules, sans les recopier."
     },
     {
@@ -877,12 +857,6 @@
      "show": [
       "e-prov",
       "e-prov-r"
-     ],
-     "link": [
-      {
-       "from": "e-prov",
-       "to": "e-prov-r"
-      }
      ],
      "say": "`providers.tf` déclare le provider, et le **backend** où vit son state."
     },
@@ -896,12 +870,6 @@
       "e-vals",
       "e-vals-r"
      ],
-     "link": [
-      {
-       "from": "e-vals",
-       "to": "e-vals-r"
-      }
-     ],
      "say": "`dev.tfvars` garde **ses valeurs**."
     },
     {
@@ -913,12 +881,6 @@
      "show": [
       "e-prod",
       "e-prod-r"
-     ],
-     "link": [
-      {
-       "from": "e-prod",
-       "to": "e-prod-r"
-      }
      ],
      "say": "**prod** a la même structure : seules les valeurs changent."
     },
@@ -1096,9 +1058,16 @@
     {
      "do": "scene",
      "show": [
+      "b-prodenv",
       {
        "id": "b-prodv",
        "tone": "y"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-vals",
+       "tone": "i"
       }
      ],
      "say": "…plus grosse en prod : même code, autres valeurs."
@@ -1159,7 +1128,7 @@
        "tone": "y"
       }
      ],
-     "say": "Chaque dossier a **son** state : le backend les range sous deux noms."
+     "say": "Chaque dossier a **son** state."
     },
     {
      "do": "wait",
@@ -1204,8 +1173,8 @@
        "tone": "r"
       },
       {
-       "id": "c-iprod",
-       "tone": "y"
+       "id": "c-dev",
+       "tone": "v"
       }
      ],
      "say": "…ne détruit que l'infra de dev : la prod n'est pas dans son state."

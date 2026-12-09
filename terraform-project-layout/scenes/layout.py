@@ -22,14 +22,13 @@ def tree(prefix, tone, rows, top=-6.2, gap=2.15):
     for i, (rid, lvl, name, role) in enumerate(rows):
         y = top + i * gap
         ents.append(ent(f"{prefix}-{rid}", "node", (-12 + 2 * lvl, y), (7, 1.8), tone, title=name))
-        ents.append(ent(f"{prefix}-{rid}-r", "node", (7, y), (15, 1.8), title=role))
+        ents.append(ent(f"{prefix}-{rid}-r", "node", (7, y), (15, 1.8), "n", title=role))
         ids.append(rid)
     return ents, ids
 
 
 def reveal(prefix, rid, say, extra=None):
-    return scene(say=say, show=[f"{prefix}-{rid}", f"{prefix}-{rid}-r"] + (extra or []),
-                 link=[L(f"{prefix}-{rid}", f"{prefix}-{rid}-r")])
+    return scene(say=say, show=[f"{prefix}-{rid}", f"{prefix}-{rid}-r"] + (extra or []))
 
 
 m_ents, _ = tree("m", "n", [
@@ -43,12 +42,12 @@ m_ents, _ = tree("m", "n", [
 step_m = {
     "id": "modules", "label": "Des modules", "title": "Découper le code en modules",
     "body": ["Chaque morceau d'infrastructure dans son dossier, avec ses entrées et ses sorties."],
-    "show": ["m-root", "m-root-r"], "links": [L("m-root", "m-root-r")],
+    "show": ["m-root", "m-root-r"], "links": [],
     "script": [
         wait(500),
         scene(set=[{"id": "m-root", "tone": "y"}], say="`modules/` range le code **réutilisable** : il ne dit ni où, ni combien."),
         wait(600),
-        scene(say="Un dossier par morceau d'infrastructure : ici, le **réseau**.", show=["m-net", "m-net-r"], link=[L("m-net", "m-net-r")], set=[{"id": "m-root", "tone": "n"}]),
+        scene(say="Un dossier par morceau d'infrastructure : ici, le **réseau**.", show=["m-net", "m-net-r"], set=[{"id": "m-root", "tone": "n"}]),
         wait(600),
         reveal("m", "main", "`main.tf` décrit ses **ressources**."),
         wait(500),
@@ -72,12 +71,12 @@ e_ents, _ = tree("e", "v", [
 step_e = {
     "id": "envs", "label": "Des environnements", "title": "Gérer des environnements",
     "body": ["Un dossier par environnement, qui appelle les mêmes modules."],
-    "show": ["e-root", "e-root-r"], "links": [L("e-root", "e-root-r")],
+    "show": ["e-root", "e-root-r"], "links": [],
     "script": [
         wait(500),
         scene(set=[{"id": "e-root", "tone": "y"}], say="`environments/` dit **où** et **combien** : un dossier par environnement."),
         wait(600),
-        scene(say="**dev**, pour essayer sans risque.", show=["e-dev", "e-dev-r"], link=[L("e-dev", "e-dev-r")], set=[{"id": "e-root", "tone": "v"}]),
+        scene(say="**dev**, pour essayer sans risque.", show=["e-dev", "e-dev-r"], set=[{"id": "e-root", "tone": "v"}]),
         wait(500),
         reveal("e", "main", "Son `main.tf` **appelle** les modules, sans les recopier."),
         wait(500),
@@ -122,8 +121,9 @@ b_ents = [
     ent("b-dev", "layer", (-8, 0), (12, 11), "v", title="environments/dev", sub="un module racine"),
     ent("b-main", "node", (0, -2.3), (10, 2.2), "n", parent="b-dev", title="main.tf", sub="appelle les modules"),
     ent("b-prov", "node", (0, 0.5), (10, 2.2), "n", parent="b-dev", title="providers.tf, backend"),
-    ent("b-vals", "node", (0, 3.3), (10, 2.2), "i", parent="b-dev", title="dev.tfvars", sub="type = t3.micro"),
-    ent("b-prodv", "node", (10, 3.3), (9, 2.2), "i", title="prod.tfvars", sub="type = t3.small"),
+    ent("b-vals", "node", (0, 3.3), (10, 2.2), "i", parent="b-dev", title="dev.tfvars", sub='instance_type = "t3.micro"'),
+    ent("b-prodenv", "layer", (10, 3.6), (11, 5), "v", title="environments/prod"),
+    ent("b-prodv", "node", (0, 0.9), (10, 2.2), "i", parent="b-prodenv", title="prod.tfvars", sub='instance_type = "t3.small"'),
     ent("b-mod", "node", (10, -3), (9, 2.2), "n", title="modules/server"),
 ]
 step_b = {
@@ -140,7 +140,7 @@ step_b = {
         scene(say="Ses **valeurs** propres sont dans un fichier : petite machine en dev…",
               show=[{"id": "b-vals", "tone": "y"}], set=[{"id": "b-prov", "tone": "n"}]),
         wait(600),
-        scene(say="…plus grosse en prod : même code, autres valeurs.", show=[{"id": "b-prodv", "tone": "y"}]),
+        scene(say="…plus grosse en prod : même code, autres valeurs.", show=["b-prodenv", {"id": "b-prodv", "tone": "y"}], set=[{"id": "b-vals", "tone": "i"}]),
         wait(3000),
     ],
 }
@@ -161,19 +161,20 @@ step_c = {
     "links": [L("c-dev", "c-sdev"), L("c-prod", "c-sprod"), L("c-sdev", "c-idev"), L("c-sprod", "c-iprod")],
     "script": [
         wait(700),
-        scene(say="Chaque dossier a **son** state : le backend les range sous deux noms.", set=[{"id": "c-sdev", "tone": "y"}, {"id": "c-sprod", "tone": "y"}]),
+        scene(say="Chaque dossier a **son** state.", set=[{"id": "c-sdev", "tone": "y"}, {"id": "c-sprod", "tone": "y"}]),
         wait(700),
         scene(say="Un `terraform destroy` lancé dans `dev`…", set=[{"id": "c-sdev", "tone": "b"}, {"id": "c-sprod", "tone": "b"}, {"id": "c-dev", "tone": "y"}]),
         send(["c-dev", "c-sdev", "c-idev"], label="destroy", explain=["Terraform lit le state de dev…", "…et ne détruit que ce qu'il contient."]),
-        scene(say="…ne détruit que l'infra de dev : la prod n'est pas dans son state.", set=[{"id": "c-idev", "tone": "r"}, {"id": "c-iprod", "tone": "y"}]),
+        scene(say="…ne détruit que l'infra de dev : la prod n'est pas dans son state.", set=[{"id": "c-idev", "tone": "r"}, {"id": "c-dev", "tone": "v"}]),
         wait(3000),
     ],
 }
 
 lesson = {
     "format": "bl-scenes/0.3", "id": "terraform-project-layout", "title": "Organiser un projet Terraform", "lang": "fr", "kit": "plan",
-    "legend": [{"tone": "n", "label": "module"}, {"tone": "v", "label": "environnement"},
-               {"tone": "i", "label": "valeurs"}, {"tone": "b", "label": "state"}, {"tone": "g", "label": "infrastructure"}],
+    "legend": [{"tone": "n", "label": "module, rôle"}, {"tone": "v", "label": "environnement"},
+               {"tone": "i", "label": "valeurs"}, {"tone": "b", "label": "state"}, {"tone": "g", "label": "infrastructure"},
+               {"tone": "r", "label": "détruit"}],
     "entities": m_ents + e_ents + a_ents + b_ents + c_ents,
     "steps": [step_m, step_e, step_a, step_b, step_c],
 }

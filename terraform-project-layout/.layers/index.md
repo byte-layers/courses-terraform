@@ -19,7 +19,7 @@ contract:
   validated_on: 2026-12-09
 ---
 
-Un projet Terraform vit rarement dans un seul environnement : on essaie en **dev**, on livre en **prod**, parfois avec une recette entre les deux. Les mêmes ressources, avec d'autres tailles, d'autres noms, et surtout sans qu'une erreur en dev touche la prod. Ce bit présente une organisation répandue : les modules d'un côté, un dossier par environnement de l'autre.
+Un projet Terraform vit rarement dans un seul environnement : on essaie en **dev**, on livre en **prod**, parfois avec une recette entre les deux. On veut les mêmes ressources, avec d'autres tailles et d'autres noms, sans qu'une erreur en dev touche la prod. Ce bit présente une organisation répandue : les modules d'un côté, un dossier par environnement de l'autre.
 
 **Pour qui** : toute personne qui connaît les modules, présentés dans [Les modules de Terraform](https://byte-layers.com/fr/bits/terraform-modules), et le rôle du state, présenté dans [Le state de Terraform](https://byte-layers.com/fr/bits/terraform-state).
 
@@ -45,7 +45,7 @@ lesson: assets/terraform-project-layout.scene.json
 step: envs
 ```
 
-Le second besoin : faire tourner ce code en **dev**, pour essayer, et en **prod**, pour de vrai, sans qu'une erreur de l'un touche l'autre. **`environments/`** a un dossier par environnement. Chacun **appelle** les modules dans son `main.tf`, déclare son provider et son backend dans `providers.tf`, et garde **ses valeurs** dans un fichier à son nom, `dev.tfvars`. `prod/` a la même structure.
+Le second besoin : faire tourner ce code en **dev**, pour essayer, et en **prod**, pour de vrai, sans qu'une erreur de l'un touche l'autre. **`environments/`** a un dossier par environnement. Chacun **appelle** les modules dans son `main.tf`, déclare son provider, et son **backend**, l'endroit où Terraform range son state, dans `providers.tf`, et garde **ses valeurs** dans un fichier à son nom, `dev.tfvars`. `prod/` a la même structure.
 
 ## 3 - Écrire une fois, jouer partout
 
@@ -54,7 +54,7 @@ lesson: assets/terraform-project-layout.scene.json
 step: split
 ```
 
-Les deux dossiers se partagent le travail : **`modules/`** porte le **comment**, écrit une fois ; **`environments/`** porte le **combien** et le **où**. Tout le projet :
+Les deux dossiers se partagent le travail : **`modules/`** dit **comment** construire un réseau ou un serveur, une fois pour toutes ; **`environments/`** dit **avec quelles valeurs** : la taille des machines, leur nombre, la région. Tout le projet :
 
 ```text
 projet/
@@ -85,7 +85,7 @@ instance_type = "t3.micro"
 instance_type = "t3.small"
 ```
 
-Terraform ne lit seul que `terraform.tfvars` et les fichiers en `.auto.tfvars`. Un fichier nommé d'après son environnement se passe par **`-var-file`** : `terraform plan -var-file=dev.tfvars`. Le nom dit, dans chaque commande et chaque log, quelles valeurs ont servi.
+Sans option, Terraform ne lit automatiquement que `terraform.tfvars` et les fichiers en `.auto.tfvars`. Un fichier nommé d'après son environnement se passe par **`-var-file`** : `terraform plan -var-file=dev.tfvars`. Le nom dit, dans chaque commande et chaque log, quelles valeurs ont servi.
 
 ## 5 - Un state par environnement
 
@@ -94,9 +94,9 @@ lesson: assets/terraform-project-layout.scene.json
 step: state
 ```
 
-Chaque dossier d'environnement a **son propre state**. Un `terraform destroy` lancé dans `environments/dev` lit le state de dev et ne détruit que ce qu'il contient : la prod n'y figure pas. Avec un backend distant, les deux states vivent au même endroit, chacun sous son nom, et chaque dossier dit le sien dans sa configuration de backend.
+Chaque dossier d'environnement a **son propre state**. Un `terraform destroy` lancé dans `environments/dev` lit le state de dev et ne détruit que ce qu'il contient : la prod n'y figure pas. Si les states sont rangés sur un service partagé, un backend distant, ils vivent au même endroit, chacun sous un nom différent : chaque dossier d'environnement indique le nom de son state dans sa configuration.
 
-> ⚖️ **Remarque.** Ce n'est pas la seule organisation. Une seule configuration avec un fichier de valeurs par environnement, choisi à l'`init` et au `plan`, évite de répéter les `main.tf` ; les **workspaces** de Terraform donnent plusieurs states à une même configuration ; des outils comme Terragrunt factorisent le reste. Les dossiers séparés ont un avantage simple : ce qui diffère entre dev et prod se voit en comparant deux dossiers.
+> ⚖️ **Remarque.** Ce n'est pas la seule organisation. Autres choix courants : une seule configuration, avec un fichier de valeurs par environnement passé à l'`init` et au `plan` ; les **workspaces** de Terraform, qui donnent plusieurs states à une même configuration ; des outils comme Terragrunt. Les dossiers séparés ont un avantage simple : la différence entre dev et prod se voit en comparant deux dossiers.
 
 ## 6 - Quatre questions sur l'organisation d'un projet
 
@@ -123,7 +123,7 @@ questions:
       - "Toutes : Terraform lit les .tfvars du dossier"
       - "Aucune : il faut -var-file=dev.tfvars"
     correct: 2
-    explanation: "Terraform ne lit seul que terraform.tfvars et les .auto.tfvars ; un autre fichier se passe par -var-file."
+    explanation: "Sans option, Terraform ne lit automatiquement que terraform.tfvars et les .auto.tfvars ; un autre fichier se passe par -var-file."
   - prompt: "Un terraform destroy est lancé par erreur dans environments/dev. Que devient la prod ?"
     answers:
       - "Rien : elle n'est pas dans le state de dev"

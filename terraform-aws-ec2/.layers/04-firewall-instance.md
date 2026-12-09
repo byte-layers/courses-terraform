@@ -31,7 +31,7 @@ variable "my_ip" {
 }
 ```
 
-> ℹ️ **Rappel : variables et `terraform.tfvars`.** Une variable sans `default` doit recevoir une valeur. Terraform lit seul, à chaque `plan` et `apply`, le fichier **`terraform.tfvars`** du dossier : une ligne `nom = valeur` par variable. On y met ce qui change d'une personne ou d'un poste à l'autre.
+> ℹ️ **Rappel : variables et `terraform.tfvars`.** Une variable sans `default` doit recevoir une valeur. Terraform lit automatiquement, sans option, à chaque `plan` et `apply`, le fichier **`terraform.tfvars`** du dossier : une ligne `nom = valeur` par variable. On y met ce qui change d'une personne ou d'un poste à l'autre.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-ec2/terraform.tfvars` avec ces deux lignes, et remplacez chaque `____`.
 
@@ -67,7 +67,9 @@ echo "Les deux variables sont déclarées, vos valeurs sont dans terraform.tfvar
 
 <!-- goal: configure, secure -->
 
-> ℹ️ **Rappel : le security group et le CIDR.** Sur AWS, le pare-feu d'une machine est un **security group** : des règles d'entrée (`ingress`) et de sortie (`egress`) ; tout ce qu'aucune règle n'autorise est refusé. Une règle reçoit un port de début et de fin, un protocole, et des adresses en notation **CIDR** : `203.0.113.10/32` désigne une seule adresse, le `/32` disant que ses 32 bits sont fixés ; `0.0.0.0/0` désigne Internet entier.
+> ℹ️ **Rappel : le security group et le CIDR.** Sur AWS, le pare-feu d'une machine est un **security group** : des règles d'entrée (`ingress`) et de sortie (`egress`) ; tout ce qu'aucune règle n'autorise est refusé.
+>
+> Une règle reçoit un port de début et de fin, un protocole, et des adresses en notation **CIDR** : `203.0.113.10/32` désigne une seule adresse, le `/32` disant que ses 32 bits sont fixés ; `0.0.0.0/0` désigne Internet entier.
 
 Le chemin d'une connexion SSH, une fois la machine créée :
 
@@ -243,7 +245,7 @@ echo "La machine est décrite."
 
 <!-- goal: configure, run, observe -->
 
-Pour vous connecter, il vous faudra l'IP publique de la machine, connue seulement après sa création. Cette partie est **moins guidée** : les commentaires disent quoi mettre, plus où le trouver.
+Pour vous connecter, il vous faudra l'IP publique de la machine, connue seulement après sa création. Cette partie est **moins guidée** : les commentaires disent quoi mettre, mais ne disent plus où le trouver.
 
 🚧 **À compléter** : ajoutez ces trois outputs à la fin de `~/byte-layers/terraform/aws-ec2/outputs.tf`, et remplacez chaque `____`.
 
@@ -299,7 +301,7 @@ Lisez le plan avant d'appliquer : c'est lui qui dit ce qui sera créé, et donc 
 cd ~/byte-layers/terraform/aws-ec2 && terraform plan
 ```
 
-Deux créations, et le type déjà connu, puisqu'il vient d'une source de données lue au plan :
+Le plan annonce deux créations. Le type est déjà affiché : il vient d'une source de données, que Terraform lit pendant le plan. L'IP publique, elle, ne sera connue qu'après l'apply :
 
 ```text
   # aws_instance.web will be created

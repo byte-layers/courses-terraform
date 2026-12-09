@@ -65,7 +65,7 @@ grep -q '/terraform/state/prod"' "$D/.terraform/terraform.tfstate" 2>/dev/null |
 echo "Prod a son state dans GitLab, sous son nom."
 ```
 
-## 04.2 - Détruire dev depuis GitLab, puis enregistrer
+## 04.2 - Détruire dev, avec son state lu dans GitLab, puis enregistrer
 
 <!-- goal: run, observe -->
 

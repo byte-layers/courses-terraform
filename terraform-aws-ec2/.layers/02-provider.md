@@ -17,7 +17,7 @@ mkdir -p ~/byte-layers/terraform/aws-ec2 && cd ~/byte-layers/terraform/aws-ec2
 
 > ℹ️ **Rappel : le provider.** Terraform ne sait rien d'AWS. Le bloc `terraform { required_providers { … } }` dit quel plugin télécharger (sa `source`) et quelle version épingler ; `terraform init` le télécharge. Le bloc `provider "aws"`, nouveau ici, règle ce plugin : pour AWS, la **région**.
 
-Les clés d'accès n'y figurent pas : le provider les lit seul dans `~/.aws/credentials`.
+Les clés d'accès n'y figurent pas : le provider les lit automatiquement dans `~/.aws/credentials`.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-ec2/providers.tf` avec ce contenu, et remplacez chaque `____`.
 

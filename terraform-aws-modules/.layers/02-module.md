@@ -9,7 +9,7 @@ description: "Déplacer les sources de données, le security group et l'instance
 
 <!-- goal: configure -->
 
-Deux choses deviennent variables, en plus de votre nom et de votre IP. L'**environnement**, `dev` ou `prod`, entre dans le nom de chaque ressource : deux environnements d'un même compte ne doivent pas se disputer un nom. La **taille**, `micro` ou `small`, choisit les types gratuits que lit la source de données.
+Deux choses deviennent variables, en plus de votre nom et de votre IP. L'**environnement**, `dev` ou `prod`, entre dans le nom de chaque ressource : deux environnements d'un même compte ne doivent pas se disputer un nom. La **taille**, `micro` ou `small`, sert de filtre : la source de données ne renvoie que les types gratuits de cette taille.
 
 > ℹ️ **Rappel : l'interpolation.** `"${var.learner}-ssh"` insère la valeur d'une variable dans une chaîne. Plusieurs se suivent sans problème : `"${var.a}-${var.b}"`.
 

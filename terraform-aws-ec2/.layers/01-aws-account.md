@@ -7,9 +7,9 @@ description: "Avec un compte de formation ou votre propre compte : entrer dans l
 
 > ℹ️ **Cette étape.** Terraform agit sur AWS **en votre nom** : il lui faut une identité et une clé d'accès. Et pour entrer dans la machine, il vous faudra une clé SSH. Cette étape est un **support** : elle se fait une fois, surtout dans la console web d'AWS.
 
-> ℹ️ **Deux pistes.** Votre formateur vous a remis un compte de formation : suivez cette section, puis passez à 01.3. Vous utilisez votre propre compte AWS : passez directement à 01.2.
-
 Dans tout le lab, **votre nom** désigne votre identifiant, en minuscules, sans espace : sur un compte de formation, votre nom d'utilisateur AWS ; sur votre compte, un nom court de votre choix, `alice` par exemple. Plusieurs apprenants partagent parfois le même compte : chaque chose que vous créez portera ce nom.
+
+> ℹ️ **Deux pistes.** Votre formateur vous a remis un compte de formation : suivez cette section, puis passez à 01.3. Vous utilisez votre propre compte AWS : passez directement à 01.2.
 
 > ⚠️ **Avant de continuer : récupérez vos accès.** Un compte de formation ne s'utilise qu'avec les quatre accès ci-dessous, que votre formateur vous remet. S'il vous en manque un, demandez-le avant d'aller plus loin : sans clé d'accès, Terraform ne peut rien faire, et sans clé SSH, vous n'entrerez pas dans la machine.
 
@@ -34,7 +34,7 @@ Le compte est partagé par le groupe : vous y verrez peut-être les machines des
 
 > ⚠️ **Attention : avez-vous un compte de formation ?** 01.1 vous a proposé d'utiliser un compte de formation. Si c'est votre cas, cette section ne vous concerne pas : passez à 01.3. Sinon, vous préparez ici votre propre compte, et tout ce que vous y créez est facturé à votre carte au-delà de l'offre gratuite : posez l'alerte ci-dessous avant toute chose, et allez jusqu'à l'étape 06, qui détruit tout.
 
-Connectez-vous à la [console AWS](https://console.aws.amazon.com/) avec le compte qui l'a créé, le compte **root**, et choisissez la région **Europe (Paris)**, `eu-west-3`, dans le sélecteur en haut à droite.
+Connectez-vous à la [console AWS](https://console.aws.amazon.com/) avec l'adresse mail et le mot de passe choisis à l'inscription, le compte **root**, qui peut tout faire, et choisissez la région **Europe (Paris)**, `eu-west-3`, dans le sélecteur en haut à droite.
 
 **Une alerte au premier centime.** Dans la barre de recherche, ouvrez **Budgets**, puis **Create budget**, et prenez le modèle **Zero spend budget** : AWS vous écrit dès que vos dépenses dépassent 0,01 $, avec quelques heures de retard, car il ne compte pas les dépenses en temps réel. Indiquez votre adresse mail, puis **Create budget**.
 
@@ -70,7 +70,7 @@ aws_access_key_id     = ____ ; l'identifiant qui commence par AKIA
 aws_secret_access_key = ____ ; la clé secrète, montrée une seule fois
 ```
 
-Effacez aussi les commentaires après le `;` : le fichier ne doit garder que les deux valeurs.
+Effacez aussi les commentaires après le `;` : il reste trois lignes, `[default]` et vos deux valeurs.
 
 Ce fichier contient un secret : il ne va dans aucun dépôt Git, et il reste dans votre dossier personnel, hors du dossier du lab. C'est aussi pourquoi vous l'écrivez dans l'éditeur, et non par une commande : un secret tapé dans le terminal reste dans l'historique du shell.
 

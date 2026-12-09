@@ -36,7 +36,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: local
 ```
 
-Le code voyage par Git, pas le state, et c'est voulu : il contient des secrets en clair. Pour Karim, rien n'existe : son plan veut tout créer, et son apply ferait un doublon ou échouerait sur des noms pris. Envoyer le fichier ne règle rien : deux copies divergent au premier apply.
+Le code voyage par Git ; le state, non, et c'est voulu : le state contient des secrets en clair. Pour Karim, rien n'existe : son plan veut tout créer, et son apply ferait un doublon ou échouerait sur des noms pris. Envoyer le fichier ne règle rien : deux copies divergent au premier apply.
 
 Le backend local a bien un **verrou** : un second Terraform lancé dans le même dossier pendant un apply est refusé. Mais ce verrou porte sur le fichier : il ne protège que ce dossier, sur ce poste.
 
@@ -52,15 +52,15 @@ step: remote
 | Apport | Ce qu'il change |
 |---|---|
 | un **state commun** | chaque personne et chaque pipeline voit la même infrastructure |
-| un **verrou partagé** | un apply en cours bloque tous les autres, sur tous les postes ; `terraform force-unlock` lève un verrou resté orphelin |
-| un **historique** | les versions précédentes du state, pour revenir en arrière après une erreur : GitLab les garde d'office ; pour S3, GCS ou Azure, il faut activer le versionnage du stockage |
+| un **verrou partagé** | un apply en cours bloque tous les autres, sur tous les postes ; si un Terraform s'arrête brutalement, son verrou reste posé : `terraform force-unlock` le lève |
+| un **historique** | les versions précédentes du state, pour revenir en arrière après une erreur. GitLab les garde d'office. Pour S3, GCS ou Azure, il faut activer le versionnage du stockage |
 | un **accès contrôlé** et un **chiffrement au repos** | le state, et ses secrets, ne sont lisibles que par qui a les droits, et chiffrés sur le disque du service |
 
 Les ressources décrites ne changent pas : seul un bloc `backend` s'ajoute dans le bloc `terraform`, et `terraform init -migrate-state` copie le state existant vers le nouveau backend.
 
 ## 3 - Les familles de backends
 
-Chaque grand fournisseur a le sien, et les plateformes de code aussi.
+Chaque grand fournisseur a le sien, et les plateformes de code aussi. Ils se rangent en trois familles : ceux d'une plateforme de code (GitLab), ceux du stockage d'un cloud (S3, Azure, GCS) et un service dédié (HCP Terraform).
 
 ```scene
 lesson: assets/terraform-remote-backend.scene.json
@@ -127,7 +127,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: partial
 ```
 
-Ce qui change d'un environnement à l'autre va donc dans un fichier à part, donné à l'init : c'est une **configuration partielle**. Le bloc reste vide dans le code :
+Or le nom du bucket ou du state change souvent d'un environnement à l'autre : c'est justement là qu'on voudrait une variable. Ces valeurs vont donc dans un fichier à part, donné à l'init : c'est une **configuration partielle**. Dans le code, le bloc ne garde que ce qui ne change jamais, ici le verrou :
 
 ```hcl
 # providers.tf
@@ -176,7 +176,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: secrets
 ```
 
-`backend.hcl` ne contient que des adresses et des noms : il se versionne avec le code. Le jeton ou la clé d'accès au backend passent par une **variable d'environnement**, `TF_HTTP_PASSWORD` pour `http`, `AWS_SECRET_ACCESS_KEY` pour `s3`, jamais par un fichier versionné.
+`backend.hcl` ne contient que des adresses et des noms : il se versionne avec le code. Le jeton ou la clé d'accès au backend passent par une **variable d'environnement**, `AWS_SECRET_ACCESS_KEY` pour l'exemple `s3` ci-dessus, `TF_HTTP_PASSWORD` pour le backend `http` de GitLab, jamais par un fichier versionné.
 
 > ⚖️ **Remarque.** Un backend distant protège le state, mais le state reste un secret : quiconque peut le lire lit les mots de passe qu'il contient. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
 

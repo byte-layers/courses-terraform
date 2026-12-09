@@ -9,7 +9,7 @@ description: "Fusionner dev dans main par une merge request, lire le plan de pro
 
 <!-- goal: run -->
 
-Dans votre projet GitLab, **Code**, puis **Merge requests**, **New merge request** : source `dev`, cible `main`. Relisez l'onglet **Changes** : le pipeline, rien d'autre. Puis **Merge**, en décochant **Delete source branch** : la branche `dev` sert encore.
+Dans votre projet GitLab, **Code**, puis **Merge requests**, **New merge request** : source `dev`, cible `main`. Relisez l'onglet **Changes** : `.gitlab-ci.yml`, et peut-être quelques `.tf` réalignés par `terraform fmt`. Puis **Merge**, en décochant **Delete source branch** : la branche `dev` sert encore.
 
 <!-- capture: la merge request dev vers main, onglet Changes avec .gitlab-ci.yml -->
 
@@ -32,7 +32,7 @@ echo "Le pipeline est sur main."
 
 <!-- goal: observe, run -->
 
-Dans **Build > Pipelines**, le pipeline de `main`. Ouvrez le job **plan** et relisez son résumé : deux créations, et un type de la taille de prod, `small`.
+Dans **Build > Pipelines**, ouvrez le pipeline de `main`. Ouvrez le job **plan** et relisez son résumé : deux créations, et un type de la taille de prod, `small`.
 
 ```text
       + instance_type = "t3.small"
@@ -50,7 +50,7 @@ Puis, comme en dev : ▶ sur **apply**, la `ssh_command` du journal sur votre po
 
 <!-- goal: run -->
 
-Les machines sont détruites ; restent des secrets qui ne servent plus. Dans **Settings > CI/CD > Variables**, supprimez `AWS_ACCESS_KEY_ID` et `AWS_SECRET_ACCESS_KEY`. Dans votre profil, **Edit profile**, **Access tokens** : révoquez (**Revoke**) le jeton créé pour le state.
+Les machines sont détruites ; restent des secrets qui ne servent plus. Dans **Settings > CI/CD > Variables**, supprimez `AWS_ACCESS_KEY_ID` et `AWS_SECRET_ACCESS_KEY`. Dans votre profil, **Edit profile**, **Personal access tokens** : révoquez (**Revoke**) le jeton créé pour le state.
 
 Dans la console AWS, **EC2**, **Instances**, filtrez sur votre nom : aucune machine `Running`. **Security Groups** : aucun groupe `<nom>-dev-ssh` ni `<nom>-prod-ssh`.
 

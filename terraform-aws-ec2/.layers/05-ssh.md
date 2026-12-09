@@ -20,7 +20,7 @@ cd ~/byte-layers/terraform/aws-ec2 && terraform output -raw ssh_command; echo
 🚧 **À taper** : la commande affichée, dans le terminal. Elle assemble trois morceaux : `-i` désigne la clé privée, `ec2-user` est l'utilisateur des images Amazon Linux, puis vient l'IP publique.
 
 ```hint
-Copiez la ligne affichée, par exemple `ssh -i ~/.ssh/alice.pem ec2-user@15.188.48.175`, et lancez-la. Si elle affiche autre chose, relisez l'output ssh_command de 04.3.
+Copiez la ligne affichée, par exemple `ssh -i ~/.ssh/alice.pem ec2-user@15.188.48.175`, et lancez-la. Si elle affiche autre chose, relisez l'output ssh_command de 04.4.
 ```
 
 À la première connexion, `ssh` ne connaît pas encore cette machine et demande confirmation :
@@ -38,6 +38,8 @@ Répondez `yes`. L'invite change : vous êtes **sur la machine**, à Paris.
 ```
 
 Si `ssh` répond `Connection refused`, la machine démarre encore : attendez trente secondes et relancez. S'il répond `UNPROTECTED PRIVATE KEY FILE`, la clé est lisible par d'autres : refaites le `chmod 400` de 01.4. S'il répond `Permission denied (publickey)`, la clé ou l'utilisateur de la commande est faux : relisez l'output `ssh_command` (04.4) et la valeur de `learner`.
+
+Si `ssh` attend puis répond `Operation timed out`, alors que la machine tourne et que `my_ip` est juste, votre réseau bloque sans doute le port 22 en sortie : c'est fréquent sur un réseau d'école ou d'entreprise : l'encadré qui suit `exit` donne une autre entrée.
 
 Regardez où vous êtes :
 
@@ -59,15 +61,15 @@ Quittez la machine, pour revenir sur votre poste :
 exit
 ```
 
-Si `ssh` attend puis répond `Operation timed out`, alors que la machine tourne et que `my_ip` est juste, votre réseau bloque sans doute le port 22 en sortie : c'est fréquent sur un réseau d'école ou d'entreprise.
-
-> ℹ️ **SSH bloqué par votre réseau : entrer par la console.** La console d'AWS ouvre un terminal dans votre navigateur, par **EC2 Instance Connect** : **EC2**, **Instances**, cochez votre machine, **Connect**, onglet **EC2 Instance Connect**, utilisateur `ec2-user`, **Connect**. La connexion part alors des adresses d'AWS, pas des vôtres : le security group doit les autoriser. Ajoutez au bloc `aws_security_group` une seconde règle `ingress`, sur le port 22, avec `prefix_list_ids` à la place de `cidr_blocks`, et la liste gérée par AWS que lit cette source de données, à ajouter dans `main.tf` :
+> ℹ️ **SSH bloqué par votre réseau : entrer par la console.** La console d'AWS ouvre un terminal dans votre navigateur, par **EC2 Instance Connect** : **EC2**, **Instances**, cochez votre machine, **Connect**, onglet **EC2 Instance Connect**, utilisateur `ec2-user`, **Connect**. La connexion part alors des adresses d'AWS, pas des vôtres : le security group doit les autoriser. Deux ajouts dans `main.tf`. D'abord cette source de données, qui lit la liste des adresses d'AWS :
 >
 > ```hcl
 > data "aws_ec2_managed_prefix_list" "instance_connect" {
 >   name = "com.amazonaws.eu-west-3.ec2-instance-connect"
 > }
 > ```
+>
+> Puis, dans le bloc `aws_security_group`, une seconde règle `ingress` sur le port 22, avec `prefix_list_ids = [data.aws_ec2_managed_prefix_list.instance_connect.id]` à la place de `cidr_blocks`. Lancez ensuite `terraform apply`.
 >
 > Puis `prefix_list_ids = [data.aws_ec2_managed_prefix_list.instance_connect.id]` dans la règle, et `terraform apply`.
 
@@ -107,13 +109,13 @@ Avant de lire le plan, demandez-vous : la machine va-t-elle être recréée ? Le
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-Seul le security group change, **sur place** (`~`) : la machine n'est pas touchée. Répondez `yes`, puis tentez de vous connecter, avec une attente courte :
+Seul le security group change, **sur place** (`~`) : la machine n'est pas touchée. Répondez `yes`, puis tentez de vous connecter, avec une attente courte. Remplacez `alice` par votre nom dans la commande :
 
 ```exec
 cd ~/byte-layers/terraform/aws-ec2 && ssh -o ConnectTimeout=10 -i ~/.ssh/alice.pem ec2-user@$(terraform output -raw public_ip)
 ```
 
-> 🔍 **Comprendre la commande.** Remplacez `alice` par votre nom. C'est la commande de 05.1, avec deux différences. `-o ConnectTimeout=10` abandonne au bout de 10 secondes, sans attendre le délai du système. `$(terraform output -raw public_ip)` est remplacé par l'IP publique, lue dans le state.
+> 🔍 **Comprendre la commande.** C'est la commande de 05.1, avec deux différences. `-o ConnectTimeout=10` abandonne au bout de 10 secondes, sans attendre le délai du système. `$(terraform output -raw public_ip)` est remplacé par l'IP publique, lue dans le state.
 
 Aucun refus, aucun message : le security group ignore vos paquets, et `ssh` abandonne :
 

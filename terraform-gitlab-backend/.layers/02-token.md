@@ -5,13 +5,13 @@ description: "Relever le numéro de votre projet GitLab, créer un jeton d'accè
 
 ## 02.1 - Relever le numéro du projet
 
-> ℹ️ **Cette étape.** Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a pas de vérification automatique, sauf pour vos fichiers.
+> ℹ️ **Cette étape.** Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a qu'une vérification automatique : qu'aucun jeton n'est écrit dans vos fichiers.
 
 Chaque projet GitLab a un numéro, son **Project ID**. Sur la page de votre projet GitLab, le menu **⋮** en haut à droite propose **Copy project ID**. Notez ce numéro : l'adresse du backend le contient.
 
 <!-- capture: la page du projet GitLab, menu ⋮ ouvert sur Copy project ID -->
 
-GitLab demande le rôle **Maintainer** pour écrire ou verrouiller un state : vous êtes **Owner** de votre projet. Un collègue qui doit appliquer doit être Maintainer.
+Pour écrire ou verrouiller un state, GitLab demande au moins le rôle **Maintainer**. Vous êtes **Owner** de votre projet, un rôle au-dessus : c'est bon. Un collègue qui doit appliquer devra être au moins Maintainer.
 
 📖 [GitLab : les rôles et les states Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/)
 
@@ -39,7 +39,7 @@ Sur une instance GitLab à vous, le chemin est le même ; seule l'adresse change
 
 Le backend `http` de Terraform lit son identifiant dans la variable d'environnement **`TF_HTTP_USERNAME`** et son mot de passe dans **`TF_HTTP_PASSWORD`**. Le jeton ira là, et nulle part ailleurs : ni dans un fichier du projet, ni dans une option `-backend-config=password=…`, que Terraform recopierait dans `.terraform/`.
 
-Votre identifiant GitLab, celui qui apparaît dans l'adresse de votre profil, en remplaçant `alice` :
+Exportez votre identifiant GitLab, celui qui apparaît dans l'adresse de votre profil, en remplaçant `alice` :
 
 ```exec
 export TF_HTTP_USERNAME=alice

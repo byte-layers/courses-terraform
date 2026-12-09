@@ -112,7 +112,7 @@ output "ssh_command" {
 ```
 ````
 
-Restent les valeurs, dans deux fichiers. `dev.tfvars` porte ce qui fait **dev** : son nom et sa taille. `terraform.tfvars` porte ce qui est à **vous** : votre nom et votre IP, que Terraform lit seul ; le lab suivant le gardera hors de Git.
+Restent les valeurs, dans deux fichiers. `dev.tfvars` porte ce qui fait **dev** : son nom et sa taille. `terraform.tfvars` porte ce qui est à **vous**, votre nom et votre IP. Terraform le lit automatiquement. Le lab suivant le gardera hors de Git.
 
 🚧 **À compléter** : créez `environments/dev/dev.tfvars` et `environments/dev/terraform.tfvars` avec ces contenus, et remplacez chaque `____`. Pour `dev.tfvars` :
 
@@ -173,7 +173,7 @@ Initializing modules...
 Initializing provider plugins...
 ```
 
-Lisez le plan, avec les valeurs de dev. `-var-file` les ajoute à celles de `terraform.tfvars`, lues seules :
+Lisez le plan, avec les valeurs de dev. `-var-file=dev.tfvars` ajoute les valeurs de dev à celles de `terraform.tfvars`, lu automatiquement :
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/dev && terraform plan -var-file=dev.tfvars

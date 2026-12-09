@@ -13,7 +13,7 @@ Une seule règle relie Git et les environnements : la branche `dev` pilote **dev
 
 Les jobs tournent dans l'image officielle de Terraform. Son point d'entrée est la commande `terraform` elle-même ; `entrypoint: [""]` le vide, pour que GitLab y lance un shell.
 
-Le state est dans GitLab : le job y accède avec les mêmes variables que vous en 02.3 du lab précédent, mais avec l'identifiant `gitlab-ci-token` et le **jeton du job**, `CI_JOB_TOKEN`, que GitLab crée pour chaque job et révoque à sa fin.
+Le state est dans GitLab : le job y accède avec les deux variables que vous avez exportées en 02.3 du lab précédent, `TF_HTTP_USERNAME` et `TF_HTTP_PASSWORD`, mais avec d'autres valeurs : l'identifiant `gitlab-ci-token` et le **jeton du job**, `CI_JOB_TOKEN`, que GitLab crée pour chaque job et révoque à sa fin.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml` avec ce contenu, et remplacez chaque `____`.
 
@@ -169,7 +169,12 @@ echo "Le pipeline vérifie et enregistre le plan."
 
 <!-- goal: configure -->
 
-Un plan peut créer, changer ou **détruire** : on le relit avant de l'appliquer. **`when: manual`** fait d'un job un bouton, que quelqu'un clique après avoir lu le plan. **`needs: [plan]`** donne au job `apply` l'artefact du job `plan`, le fichier `tfplan`. **`environment`** inscrit le déploiement dans **Operate > Environments** de GitLab ; `action: stop` y relie le job qui détruit.
+Un plan peut créer, changer ou **détruire** : on le relit avant de l'appliquer. Quatre mots-clés nouveaux :
+
+- **`when: manual`** : le job devient un bouton ▶, que quelqu'un clique après avoir lu le plan ;
+- **`needs: [plan]`** : le job `apply` reçoit l'artefact du job `plan`, le fichier `tfplan` ;
+- **`environment`** : le déploiement apparaît dans **Operate > Environments** de GitLab ;
+- **`action: stop`** : relie le bouton **Stop** de l'environnement au job `destroy`.
 
 🚧 **À compléter** : ajoutez ces deux jobs à la fin de `.gitlab-ci.yml`, et remplacez chaque `____`.
 
@@ -204,7 +209,7 @@ Avant de pousser, mettez en forme tout le projet comme le demandera `fmt-validat
 cd ~/byte-layers/terraform/aws-gitops && terraform fmt -recursive
 ```
 
-`fmt` affiche les fichiers qu'il a réalignés, souvent ceux où vous avez rempli des `____` ; aucune ligne, rien à changer.
+`fmt` affiche les fichiers qu'il a réalignés, souvent ceux où vous avez rempli des `____` ; s'il n'affiche rien, tout était déjà bien mis en forme.
 
 📖 [GitLab : when manual](https://docs.gitlab.com/ci/jobs/job_control/#create-a-job-that-must-be-run-manually) · [GitLab : environment](https://docs.gitlab.com/ci/yaml/#environment) · [Terraform : apply d'un plan enregistré](https://developer.hashicorp.com/terraform/cli/commands/apply#apply-saved-plan-mode)
 

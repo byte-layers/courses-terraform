@@ -79,7 +79,7 @@ lesson: assets/terraform-modules.scene.json
 step: call
 ```
 
-Le module racine l'appelle par un bloc **`module`** : un nom local, la **`source`**, le chemin du dossier, puis une valeur par variable. Le même module s'appelle deux fois, avec d'autres valeurs :
+Le module racine l'appelle par un bloc **`module`**. Ce bloc porte un nom, choisi par l'appelant, puis la **`source`**, le chemin du dossier du module, puis une valeur pour chaque variable. Le même module s'appelle deux fois, avec d'autres valeurs :
 
 ```hcl
 # main.tf du module racine
@@ -99,7 +99,7 @@ output "chemin_accueil" {
 }
 ```
 
-Deux fichiers sont créés, `accueil.txt` et `contact.txt` ; le second garde le texte par défaut. Un output du module se lit par **`module.<nom>.<output>`**, ici `module.accueil.chemin`. Ajouter ou changer un bloc `module` demande un nouveau `terraform init`.
+Deux fichiers sont créés, `accueil.txt` et `contact.txt` ; le second garde le texte par défaut. Un output du module se lit par **`module.<nom>.<output>`**, ici `module.accueil.chemin`. Ajouter un bloc `module`, ou changer sa `source`, demande un nouveau `terraform init`.
 
 > ⚖️ **Remarque.** Un module bien découpé porte **une** chose qui a du sens seule : un réseau, une machine et son pare-feu, un stockage. Un module qui enveloppe une seule ressource sans rien y ajouter, comme celui-ci, n'apporte en vrai qu'un niveau de plus à lire : il sert ici d'exemple.
 
@@ -117,7 +117,7 @@ questions:
       - "Rien de particulier tant qu'il n'a pas de bloc module"
     correct: 1
     explanation: "Tout dossier de fichiers .tf est un module ; celui où l'on lance Terraform est le module racine."
-  - prompt: "Dans le module fichier, la ressource lit var.dossier, que le module racine déclare mais ne passe pas à l'appel. Que se passe-t-il ?"
+  - prompt: "Le module racine déclare une variable dossier. Dans modules/fichier, la ressource écrit var.dossier, mais le module ne déclare pas cette variable. Que se passe-t-il ?"
     answers:
       - "Le module lit la variable du module racine"
       - "Terraform refuse : le module ne voit que ses propres variables"

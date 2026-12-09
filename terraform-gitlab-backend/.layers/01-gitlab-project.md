@@ -37,7 +37,7 @@ echo "Le .gitignore garde states, valeurs personnelles et clés hors de Git."
 
 ## 01.2 - Pousser le projet dans votre projet GitLab
 
-Il vous faut un projet GitLab : créez-en un vide (**New project**, **Create blank project**, sans fichier README), ou prenez un projet existant qui vous appartient ; ses fichiers actuels ne gênent pas, le projet Terraform s'ajoute à côté. Dans la suite, c'est **votre projet GitLab**. Sur sa page, le bouton **Code** donne son adresse de clonage, en HTTPS ou en SSH.
+Il vous faut un projet GitLab : créez-en un vide (**New project**, **Create blank project**, sans fichier README), ou prenez un projet existant qui vous appartient : le projet Terraform s'ajoute à côté de ses fichiers, mais le premier push demandera une étape de plus (voir l'indice après `git push`). Dans la suite, c'est **votre projet GitLab**. Sur sa page, le bouton **Code** donne son adresse de clonage, en HTTPS ou en SSH.
 
 <!-- capture: la page d'un projet GitLab vide, bouton Code ouvert sur les adresses de clonage -->
 
@@ -59,7 +59,7 @@ Regardez la liste de ce qui sera enregistré : ni `terraform.tfstate`, ni `terra
 cd ~/byte-layers/terraform/aws-gitops && git status --short
 ```
 
-La liste commence ainsi, les fichiers de Terraform seulement :
+La liste commence ainsi : seulement vos fichiers de code, sans state ni `.terraform/` :
 
 ```text
 A  .gitignore

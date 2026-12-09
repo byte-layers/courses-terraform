@@ -30,7 +30,7 @@ contract:
   validated_on: 2026-12-09
 ---
 
-Le projet du lab [Ranger la machine EC2 en module et en environnements](https://byte-layers.com/fr/labs/terraform-aws-modules) a deux environnements, chacun avec son state. Mais ces deux states sont des fichiers sur votre poste : un collègue qui clone le projet, ou un pipeline, ne les voit pas, et créerait des doublons. Pour l'instant, **GitLab va tout centraliser** : le code, les states, puis le pipeline du lab suivant. Ce lab range le projet dans votre projet GitLab, et chaque state dans le backend que GitLab offre à chaque projet.
+Le projet du lab [Ranger la machine EC2 en module et en environnements](https://byte-layers.com/fr/labs/terraform-aws-modules) a deux environnements, chacun avec son state. Mais ces deux states sont des fichiers sur votre poste : un collègue qui clone le projet, ou un pipeline, ne les voit pas, et créerait des doublons. Dans ce lab et le suivant, **GitLab centralise tout** : le code, les states, puis le pipeline. Ce lab range le dossier `aws-gitops` dans votre projet GitLab, et chaque state dans le backend que GitLab offre à chaque projet.
 
 | Étape | Ce que vous faites | Rôle |
 |---|---|---|

@@ -64,7 +64,7 @@ step_b = {
               link=[L("b-in1", "b-res"), L("b-in2", "b-res")], set=[{"id": "b-res", "tone": "b"}]),
         wait(700),
         scene(say="Le chemin du fichier sort par un **output** ; le reste reste caché dans le module.",
-              show=[{"id": "b-out", "tone": "y"}], link=[L("b-res", "b-out")],
+              show=["b-out"], link=[L("b-res", "b-out")],
               set=[{"id": "b-in1", "tone": "i"}, {"id": "b-in2", "tone": "i"}]),
         wait(3000),
     ],
@@ -93,7 +93,7 @@ step_c = {
               show=[{"id": "c-call2", "tone": "y"}, "c-b2"], link=[L("c-call2", "c-mod"), L("c-mod", "c-b2")],
               set=[{"id": "c-call1", "tone": "n"}]),
         wait(800),
-        scene(say="Dans le state, chaque appel a son adresse : `module.accueil…` et `module.contact…`.",
+        scene(say="Chaque appel a ses propres ressources : `accueil.txt` d'un côté, `contact.txt` de l'autre.",
               set=[{"id": "c-call2", "tone": "n"}, {"id": "c-b1", "tone": "y"}, {"id": "c-b2", "tone": "y"}]),
         wait(3000),
     ],
@@ -102,7 +102,8 @@ step_c = {
 lesson = {
     "format": "bl-scenes/0.3", "id": "terraform-modules", "title": "Les modules de Terraform", "lang": "fr", "kit": "plan",
     "legend": [{"tone": "v", "label": "module racine"}, {"tone": "n", "label": "module, appel"},
-               {"tone": "i", "label": "variable"}, {"tone": "b", "label": "ressource"}, {"tone": "g", "label": "output"}],
+               {"tone": "i", "label": "variable"}, {"tone": "b", "label": "ressource"}, {"tone": "g", "label": "output"},
+               {"tone": "y", "label": "à regarder"}],
     "entities": a_ents + b_ents + c_ents,
     "steps": [step_a, step_b, step_c],
 }

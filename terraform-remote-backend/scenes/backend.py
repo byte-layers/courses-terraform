@@ -73,7 +73,7 @@ step_b = {
 
 # ---------- 3. les familles de backends
 c_ents = [
-    ent("c-tf", "node", (0, -6), (12, 2.6), "n", title='backend "http" { }', sub="le type, entre guillemets : http, s3, gcs…"),
+    ent("c-tf", "node", (0, -6), (12, 2.6), "n", title='backend "<type>" { }', sub="le type choisit la famille : http, s3, gcs…"),
     ent("c-code", "layer", (-11, 2.5), (10, 10), "v", title="dans la plateforme de code"),
     ent("c-http", "node", (0, 1), (9, 2.6), "b", parent="c-code", title="http : GitLab", sub="verrou par l'API de GitLab"),
     ent("c-cloud", "layer", (0, 2.5), (10, 10), "g", title="dans le stockage d'un cloud"),
@@ -81,7 +81,7 @@ c_ents = [
     ent("c-az", "node", (0, 1.1), (9, 2.2), "b", parent="c-cloud", title="azurerm : Azure Blob", sub="bail sur le blob"),
     ent("c-gcs", "node", (0, 3.6), (9, 2.2), "b", parent="c-cloud", title="gcs : Google Cloud", sub="fichier de verrou"),
     ent("c-hcp", "layer", (11, 2.5), (10, 10), "n", title="un service dédié"),
-    ent("c-tfc", "node", (0, 1), (9, 2.6), "b", parent="c-hcp", title="cloud : HCP Terraform", sub="verrou et plans à distance"),
+    ent("c-tfc", "node", (0, 1), (9, 2.6), "b", parent="c-hcp", title="cloud : HCP Terraform", sub="se déclare par un bloc cloud { }"),
 ]
 step_c = {
     "id": "families", "label": "Les familles", "title": "Où ranger le state : trois familles",
@@ -90,7 +90,7 @@ step_c = {
     "links": [],
     "script": [
         wait(700),
-        scene(say="Le **type** écrit dans le bloc `backend`, ici `http`, choisit **où** vit le state.", set=[{"id": "c-tf", "tone": "y"}]),
+        scene(say="Le **type** écrit dans le bloc `backend`, `http`, `s3`…, choisit **où** vit le state.", set=[{"id": "c-tf", "tone": "y"}]),
         wait(600),
         scene(say="Dans la **plateforme de code** : GitLab range les states de chaque projet.",
               show=["c-code", "c-http"], link=[L("c-tf", "c-http")], set=[{"id": "c-tf", "tone": "n"}]),
@@ -137,7 +137,7 @@ step_n = {
 
 # ---------- 4b. la configuration partielle
 d_ents = [
-    ent("d-code", "node", (-11, -3), (10, 3), "n", title='backend "s3" { }', sub="providers.tf : le bloc, vide"),
+    ent("d-code", "node", (-11, -3), (10, 3), "n", title='backend "s3" { }', sub="providers.tf : le verrou seulement"),
     ent("d-hcl", "node", (-11, 3), (10, 3), "n", title="backend.hcl", sub='bucket = "equipe-state"'),
     ent("d-init", "node", (2, 0), (9, 3), "n", title="terraform init", sub="-backend-config=backend.hcl"),
     ent("d-be", "node", (13.5, 0), (8, 3), "b", title="backend complet", sub="bloc + fichier"),
@@ -149,7 +149,7 @@ step_d = {
     "links": [],
     "script": [
         wait(700),
-        scene(say="Dans le code, le bloc `backend` reste **vide**.", set=[{"id": "d-code", "tone": "y"}]),
+        scene(say="Dans le code, le bloc `backend` ne garde que ce qui ne change pas.", set=[{"id": "d-code", "tone": "y"}]),
         wait(600),
         scene(say="Ses réglages vont dans un fichier à part, `backend.hcl`.", show=[{"id": "d-hcl", "tone": "y"}],
               set=[{"id": "d-code", "tone": "n"}]),
@@ -212,7 +212,7 @@ step_f = {
         scene(say="Le jeton reste **hors de Git** : une variable d'environnement, dans votre terminal ou dans la CI.",
               show=["f-out", {"id": "f-env", "tone": "y"}], set=[{"id": "f-hcl", "tone": "n"}]),
         wait(700),
-        scene(say="`terraform init` assemble les deux au moment de s'exécuter.",
+        scene(say="`terraform init` réunit `backend.hcl` et le jeton au moment de s'exécuter.",
               show=["f-init"], link=[L("f-hcl", "f-init"), L("f-env", "f-init")], set=[{"id": "f-env", "tone": "n"}]),
         wait(700),
         scene(say="Le **state** lui-même contient des mots de passe : ses droits se règlent comme ceux d'un coffre.",

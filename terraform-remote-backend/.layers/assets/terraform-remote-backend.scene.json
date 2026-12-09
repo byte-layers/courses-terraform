@@ -213,8 +213,8 @@
     2.6,
     1
    ],
-   "title": "backend \"http\" { }",
-   "sub": "le type, entre guillemets : http, s3, gcs…"
+   "title": "backend \"<type>\" { }",
+   "sub": "le type choisit la famille : http, s3, gcs…"
   },
   {
    "id": "c-code",
@@ -344,7 +344,7 @@
    ],
    "in": "c-hcp",
    "title": "cloud : HCP Terraform",
-   "sub": "verrou et plans à distance"
+   "sub": "se déclare par un bloc cloud { }"
   },
   {
    "id": "n-code",
@@ -424,7 +424,7 @@
     1
    ],
    "title": "backend \"s3\" { }",
-   "sub": "providers.tf : le bloc, vide"
+   "sub": "providers.tf : le verrou seulement"
   },
   {
    "id": "d-hcl",
@@ -920,7 +920,7 @@
        "tone": "y"
       }
      ],
-     "say": "Le **type** écrit dans le bloc `backend`, ici `http`, choisit **où** vit le state."
+     "say": "Le **type** écrit dans le bloc `backend`, `http`, `s3`…, choisit **où** vit le state."
     },
     {
      "do": "wait",
@@ -1129,7 +1129,7 @@
        "tone": "y"
       }
      ],
-     "say": "Dans le code, le bloc `backend` reste **vide**."
+     "say": "Dans le code, le bloc `backend` ne garde que ce qui ne change pas."
     },
     {
      "do": "wait",
@@ -1370,7 +1370,7 @@
        "tone": "n"
       }
      ],
-     "say": "`terraform init` assemble les deux au moment de s'exécuter."
+     "say": "`terraform init` réunit `backend.hcl` et le jeton au moment de s'exécuter."
     },
     {
      "do": "wait",

@@ -75,6 +75,8 @@ unlock_method  = "DELETE"
 retry_wait_min = 5
 ```
 
+Les trois dernières lignes sont fixes : GitLab pose le verrou par une requête `POST`, le lève par `DELETE`, et Terraform attend 5 secondes avant de réessayer si le state est verrouillé.
+
 📖 [Terraform : configuration partielle d'un backend](https://developer.hashicorp.com/terraform/language/backend#partial-configuration) · [Le backend http](https://developer.hashicorp.com/terraform/language/backend/http#configuration-variables) · [GitLab : state Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/#access-the-state-from-your-local-machine)
 
 ```hint
@@ -209,6 +211,6 @@ Le verrou est posé dans **GitLab** : il arrête tout le monde, sur tous les pos
 
 Dans le premier terminal, répondez `no` : l'apply s'arrête sans rien changer, et le verrou est levé.
 
-> ⚠️ **Un verrou orphelin.** Un Terraform arrêté brutalement laisse son verrou posé. `terraform force-unlock <ID>`, avec l'`ID` affiché dans l'erreur, ou **Unlock** dans *Operate > Terraform states*, le lève : seulement après avoir vérifié que personne n'applique vraiment.
+> ⚠️ **Un verrou orphelin.** Un Terraform arrêté brutalement laisse son verrou posé. Pour le lever : `terraform force-unlock <ID>`, avec l'`ID` affiché dans l'erreur, ou **Unlock** dans *Operate > Terraform states*. Faites-le seulement après avoir vérifié que personne n'applique vraiment.
 
 📖 [Terraform : le verrouillage du state](https://developer.hashicorp.com/terraform/language/state/locking) · [terraform force-unlock](https://developer.hashicorp.com/terraform/cli/commands/force-unlock)
