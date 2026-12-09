@@ -162,7 +162,7 @@ c_ents = [
 ]
 step_c = {
     "id": "state", "label": "Un state chacun", "title": "Un state par environnement",
-    "body": ["Une erreur en dev reste en dev."],
+    "body": ["Une commande lancée en dev ne touche que le state de dev."],
     "show": ["c-dev", "c-prod", "c-sdev", "c-sprod", "c-idev", "c-iprod"],
     "links": [L("c-dev", "c-sdev"), L("c-prod", "c-sprod"), L("c-sdev", "c-idev"), L("c-sprod", "c-iprod")],
     "script": [

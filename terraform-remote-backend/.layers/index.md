@@ -36,7 +36,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: local
 ```
 
-Le code voyage par Git ; le state, non, et c'est voulu : le state contient des secrets en clair. Pour Karim, rien n'existe : son plan veut tout créer, et son apply ferait un doublon ou échouerait sur des noms pris. Envoyer le fichier ne règle rien : deux copies divergent au premier apply.
+Le code voyage par Git ; le state, non : le `.gitignore` l'exclut, parce qu'il contient des secrets en clair. Pour Karim, rien n'existe : son plan veut tout créer, et son apply ferait un doublon ou échouerait sur des noms pris. Envoyer le fichier ne règle rien : deux copies divergent au premier apply.
 
 Le backend local a bien un **verrou** : un second Terraform lancé dans le même dossier pendant un apply est refusé. Mais ce verrou porte sur le fichier : il ne protège que ce dossier, sur ce poste.
 
@@ -54,13 +54,13 @@ step: remote
 | un **state commun** | chaque personne et chaque pipeline voit la même infrastructure |
 | un **verrou partagé** | un apply en cours bloque tous les autres, sur tous les postes ; si un Terraform s'arrête brutalement, son verrou reste posé : `terraform force-unlock` le lève |
 | un **historique** | les versions précédentes du state, pour revenir en arrière après une erreur. GitLab les garde d'office. Pour S3, GCS ou Azure, il faut activer le versionnage du stockage |
-| un **accès contrôlé** et un **chiffrement au repos** | le state, et ses secrets, ne sont lisibles que par qui a les droits, et chiffrés sur le disque du service |
+| un **accès contrôlé** et un **chiffrement au repos** | le state, et ses secrets, ne sont lisibles que par qui a les droits, et, selon le service, chiffrés sur son disque |
 
 Les ressources décrites ne changent pas : seul un bloc `backend` s'ajoute dans le bloc `terraform`, et `terraform init -migrate-state` copie le state existant vers le nouveau backend.
 
 ## 3 - Les familles de backends
 
-Chaque grand fournisseur a le sien, et les plateformes de code aussi. Ils se rangent en trois familles : ceux d'une plateforme de code (GitLab), ceux du stockage d'un cloud (S3, Azure, GCS) et un service dédié (HCP Terraform).
+Chaque grand fournisseur de cloud a son backend Terraform, et les plateformes de code aussi. Ils se rangent en trois familles : ceux d'une plateforme de code (GitLab), ceux du stockage d'un cloud (S3, Azure, GCS) et un service dédié (HCP Terraform).
 
 ```scene
 lesson: assets/terraform-remote-backend.scene.json
@@ -102,7 +102,7 @@ questions:
       - "Un state commun et un verrou qui vaut pour tout le monde"
       - "Des plans plus rapides"
     correct: 1
-    explanation: "Le partage et le verrou partagé sont la raison d'être d'un backend distant ; la vitesse des plans ne change pas."
+    explanation: "Le partage et le verrou partagé sont la raison d'être d'un backend distant ; la vitesse des plans n'est pas ce qu'il apporte."
 ```
 
 ## 5 - Pas de variable dans le bloc backend
@@ -158,16 +158,16 @@ step: states
 
 Le **backend**, c'est l'endroit où l'on range. Le **state**, c'est ce qu'on y range. Un même backend peut ranger plusieurs states.
 
-Alice et Karim ont deux environnements : une recette et une production. Avec un seul state pour les deux, un `terraform destroy` lancé pour la recette détruirait aussi la production.
+Alice et Karim ont deux environnements, dev et prod. Avec un seul state pour les deux, un `terraform destroy` lancé pour dev détruirait aussi la prod.
 
 Ils donnent donc à chaque environnement **son propre state**, dans le même backend, sous un nom différent. Ce nom s'écrit dans le `backend.hcl` de l'environnement :
 
-| Backend | Où s'écrit le nom | Pour la recette |
+| Backend | Où s'écrit le nom | Pour dev |
 |---|---|---|
-| `s3` | la `key` | `key = "boutique/recette.tfstate"` |
-| `http`, vers GitLab | la fin de l'`address` | `…/terraform/state/recette` |
+| `s3` | la `key` | `key = "boutique/dev.tfstate"` |
+| `http`, vers GitLab | la fin de l'`address` | `…/terraform/state/dev` |
 
-> ⚖️ **Remarque.** Les **workspaces** de Terraform sont une autre façon d'avoir plusieurs states pour une même configuration.
+> ⚖️ **Les workspaces, une autre voie.** Les **workspaces** de Terraform sont une autre façon d'avoir plusieurs states pour une même configuration.
 
 ## 8 - Les secrets restent hors des fichiers
 
@@ -176,9 +176,9 @@ lesson: assets/terraform-remote-backend.scene.json
 step: secrets
 ```
 
-`backend.hcl` ne contient que des adresses et des noms : il se versionne avec le code. Le jeton ou la clé d'accès au backend passent par une **variable d'environnement**, `AWS_SECRET_ACCESS_KEY` pour l'exemple `s3` ci-dessus, `TF_HTTP_PASSWORD` pour le backend `http` de GitLab, jamais par un fichier versionné.
+`backend.hcl` ne contient que des adresses et des noms : il se versionne avec le code. Le jeton ou la clé d'accès au backend passent par une **variable d'environnement**, `AWS_SECRET_ACCESS_KEY` pour le backend `s3`, `TF_HTTP_PASSWORD` pour le backend `http` de GitLab, jamais par un fichier versionné.
 
-> ⚖️ **Remarque.** Le state ne contient pas le jeton d'accès au backend, mais il contient les valeurs de chaque ressource créée, secrets compris : le mot de passe d'une base de données, une clé générée par Terraform. Quiconque peut lire le state lit donc ces secrets. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
+> ⚖️ **Le state, lui, contient des secrets.** Il ne contient pas le jeton d'accès au backend, mais il contient les valeurs de chaque ressource créée, secrets compris : le mot de passe d'une base de données, une clé générée par Terraform. Quiconque peut lire le state lit donc ces secrets. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
 
 ## 9 - Trois questions sur le bloc backend
 
@@ -211,7 +211,7 @@ questions:
 ## Récap
 
 - Le **backend** est l'endroit où vit le state ; le backend **local**, un fichier, ne se partage pas, et son verrou ne protège qu'un poste.
-- Un backend **distant** donne un **state commun**, un **verrou partagé**, souvent un **historique** et un accès contrôlé, chiffré au repos.
+- Un backend **distant** donne un **state commun**, un **verrou partagé**, souvent un **historique** et un accès contrôlé, chiffré au repos selon le service.
 - Les familles : **`http`** vers GitLab, **`s3`** (et compatibles), **`azurerm`**, **`gcs`**, **HCP Terraform**.
 - Le bloc backend refuse les variables : **configuration partielle** par `-backend-config`, secrets par variables d'environnement.
 - **Un state par environnement**, pour qu'une erreur reste dans son périmètre ; un backend en range plusieurs, chacun sous son nom : la `key` pour `s3`, la fin de l'adresse pour `http`.

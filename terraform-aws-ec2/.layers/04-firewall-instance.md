@@ -148,7 +148,7 @@ echo "Le security group n'ouvre SSH qu'à votre IP."
 
 La machine est une ressource **`aws_instance`**. Chacun de ses arguments reprend quelque chose que vous avez déjà : l'image et le type de l'étape 03, votre nom, le security group de 04.2.
 
-`sort` range une liste par ordre alphabétique, et `[0]` prend le premier élément : `t3.micro` avant `t8i.micro`. Sans `sort`, le choix suivrait l'ordre de la réponse d'AWS, qui n'est pas garanti.
+La source de données des types gratuits rend une **liste**, et une machine n'a qu'un type : il faut en prendre un, toujours le même. `sort` range la liste par ordre alphabétique, et `[0]` prend le premier élément : `t3.micro` avant `t8i.micro`. Sans `sort`, le choix suivrait l'ordre de la réponse d'AWS, qui n'est pas garanti.
 
 🚧 **À compléter** : ajoutez ce bloc à la fin de `~/byte-layers/terraform/aws-ec2/main.tf`, et remplacez chaque `____`.
 
@@ -245,7 +245,7 @@ echo "La machine est décrite."
 
 <!-- goal: configure, run, observe -->
 
-Pour vous connecter, il vous faudra l'IP publique de la machine, connue seulement après sa création. Cette partie est **moins guidée** : les commentaires disent quoi mettre, mais ne disent plus où le trouver.
+Pour vous connecter, il vous faudra l'IP publique de la machine, connue seulement après sa création. Cette partie est **moins guidée** : les commentaires disent quoi mettre ; à vous de trouver l'attribut, dans la référence liée plus bas.
 
 🚧 **À compléter** : ajoutez ces trois outputs à la fin de `~/byte-layers/terraform/aws-ec2/outputs.tf`, et remplacez chaque `____`.
 

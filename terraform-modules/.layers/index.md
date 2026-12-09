@@ -29,7 +29,7 @@ Une configuration Terraform grossit vite : des fichiers, des machines, des rése
 
 ## 1 - Un module, c'est un dossier
 
-Prenons une équipe qui écrit les pages d'un petit site, une par fichier, avec le provider `local`.
+Prenons une équipe qui écrit les pages d'un petit site, une par fichier, avec le provider `local` : il écrit des fichiers sur le poste, sans compte cloud.
 
 ```scene
 lesson: assets/terraform-modules.scene.json
@@ -45,7 +45,7 @@ lesson: assets/terraform-modules.scene.json
 step: io
 ```
 
-Un module ne voit que ce qu'on lui passe. Ce qui change d'un usage à l'autre, ici le nom et le texte de la page, entre par ses blocs **`variable`**. Ce que l'appelant doit connaître, ici le chemin du fichier, sort par ses blocs **`output`**. Le dossier `modules/fichier` :
+Un module ne voit que ce qu'on lui passe. Ce qui change d'un usage à l'autre, ici le nom et le texte de la page que le module écrit, entre par ses blocs **`variable`**. Ce que l'appelant doit connaître, ici le chemin du fichier, sort par ses blocs **`output`**. Le dossier `modules/fichier` :
 
 ```hcl
 # modules/fichier/variables.tf
@@ -101,7 +101,7 @@ output "chemin_accueil" {
 
 Deux fichiers sont créés, `accueil.txt` et `contact.txt` ; le second garde le texte par défaut. Un output du module se lit par **`module.<nom>.<output>`**, ici `module.fichier_accueil.chemin`. Ajouter un bloc `module`, ou changer sa `source`, demande un nouveau `terraform init`.
 
-> ⚖️ **Remarque.** Un module bien découpé porte **une** chose qui a du sens seule : un réseau, une machine et son pare-feu, un stockage. Un module qui enveloppe une seule ressource sans rien y ajouter, comme celui-ci, n'apporte en vrai qu'un niveau de plus à lire : il sert ici d'exemple.
+> ⚖️ **Un module, une chose qui a du sens.** Un module bien découpé porte **une** chose qui a du sens seule : un réseau, une machine et son pare-feu, un stockage. Un module qui enveloppe une seule ressource sans rien y ajouter, comme celui-ci, n'apporte en vrai qu'un niveau de plus à lire : il sert ici d'exemple.
 
 ## 4 - Quatre questions sur les modules
 

@@ -46,13 +46,13 @@ variable "size" {
 }
 ```
 
-> ℹ️ **Rappel : le bloc `module`.** Il donne un nom à l'appel, la `source`, le chemin du dossier du module, puis une valeur par variable du module. Un output du module se lit par `module.<nom>.<output>`.
+> ℹ️ **Rappel : le bloc `module`.** Il donne un nom à l'appel, la `source`, le chemin du dossier du module, puis une valeur par variable du module qui n'a pas de valeur par défaut. Un output du module se lit par `module.<nom>.<output>`.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/environments/dev/main.tf` et `outputs.tf` avec ces contenus, et remplacez chaque `____`. Pour `main.tf` :
 
 ```hcl
 module "ec2" {
-  source      = "____" # le chemin de modules/ec2 depuis ce dossier : remonter deux fois
+  source      = "____" # le chemin de modules/ec2 depuis ce dossier : ".." deux fois
   learner     = ____ # la variable du même nom, déclarée dans variables.tf
   my_ip       = var.my_ip
   environment = ____ # la variable du même nom
@@ -148,8 +148,12 @@ my_ip   = "203.0.113.10"
 D=~/byte-layers/terraform/aws-gitops/environments/dev
 for f in providers.tf variables.tf main.tf outputs.tf dev.tfvars terraform.tfvars; do [ -f "$D/$f" ] || { echo "Pas de $D/$f."; exit 1; }; grep -q '____' "$D/$f" && { echo "environments/dev/$f : il reste une valeur ____ à remplir."; exit 1; }; done
 grep -Eq 'source *= *"\.\./\.\./modules/ec2"' "$D/main.tf" || { echo "environments/dev/main.tf : source doit valoir \"../../modules/ec2\"."; exit 1; }
+grep -Eq '^ *learner *= *var\.learner' "$D/main.tf" || { echo "environments/dev/main.tf : learner doit valoir var.learner."; exit 1; }
+grep -Eq '^ *environment *= *var\.environment' "$D/main.tf" || { echo "environments/dev/main.tf : environment doit valoir var.environment."; exit 1; }
+grep -Eq 'value *= *module\.ec2\.ssh_command' "$D/outputs.tf" || { echo "environments/dev/outputs.tf : ssh_command doit valoir module.ec2.ssh_command."; exit 1; }
 grep -Eq 'value *= *module\.ec2\.public_ip' "$D/outputs.tf" || { echo "environments/dev/outputs.tf : public_ip doit valoir module.ec2.public_ip."; exit 1; }
 grep -Eq '^ *environment *= *"dev"' "$D/dev.tfvars" || { echo "environments/dev/dev.tfvars : environment doit valoir \"dev\"."; exit 1; }
+grep -Eq '^ *size *= *"micro"' "$D/dev.tfvars" || { echo "environments/dev/dev.tfvars : size doit valoir \"micro\", la plus petite taille."; exit 1; }
 N=$(sed -nE 's/^ *learner *= *"([a-z0-9._-]+)".*/\1/p' "$D/terraform.tfvars")
 [ -f ~/.ssh/"$N".pem ] || { echo "environments/dev/terraform.tfvars : learner doit être le nom de votre clé, ~/.ssh/<nom>.pem."; exit 1; }
 echo "L'environnement dev est écrit."
@@ -207,7 +211,7 @@ public_ip = "15.237.110.42"
 ssh_command = "ssh -i ~/.ssh/alice.pem ec2-user@15.237.110.42"
 ```
 
-Connectez-vous avec la commande affichée par `terraform output -raw ssh_command`, comme au lab EC2, puis `exit`.
+Le type dépend de l'âge du compte : `t3.micro` ici, `t2.micro` sur un compte plus ancien, par exemple. Connectez-vous avec la commande affichée par `terraform output -raw ssh_command`, comme au lab EC2, puis `exit`.
 
 ```verify
 D=~/byte-layers/terraform/aws-gitops/environments/dev

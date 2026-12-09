@@ -15,14 +15,14 @@ Copiez les fichiers de dev dans prod, sauf `dev.tfvars` et les fichiers de Terra
 cd ~/byte-layers/terraform/aws-gitops/environments && cp dev/providers.tf dev/variables.tf dev/main.tf dev/outputs.tf dev/terraform.tfvars prod/
 ```
 
+Les types gratuits de taille `small`, `t3.small` par exemple, n'existent que sur les comptes créés depuis le 15 juillet 2025. Comment savoir ? Au lab EC2 (étape 03), l'output `free_types` listait `t8i.micro` : `small` existe. Il listait `t2.micro` : c'est un compte plus ancien, la liste serait vide et le plan échouerait, gardez `micro`. Sur un compte de formation, demandez au formateur.
+
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/environments/prod/prod.tfvars` avec ce contenu, et remplacez chaque `____`.
 
 ```hcl
 environment = "____" # le nom de cet environnement
 size        = "____" # la taille au-dessus de micro
 ```
-
-Les types gratuits de taille `small`, `t3.small` par exemple, n'existent que sur les comptes créés depuis le 15 juillet 2025. Comment savoir ? Au lab EC2 (étape 03), l'output `free_types` listait `t8i.micro` : `small` existe. Il listait `t2.micro` : c'est un compte plus ancien, la liste serait vide et le plan échouerait, gardez `micro`. Sur un compte de formation, demandez au formateur.
 
 ````solution
 `environments/prod/prod.tfvars` :
@@ -113,7 +113,7 @@ echo "Dev est détruit, prod tourne toujours."
 
 <!-- goal: run -->
 
-Détruisez prod à son tour, avec ses valeurs, et répondez `yes` :
+Détruisez prod, la dernière machine du lab, avec ses valeurs, et répondez `yes` :
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/prod && terraform destroy -var-file=prod.tfvars

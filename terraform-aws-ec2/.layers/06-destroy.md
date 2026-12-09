@@ -28,14 +28,14 @@ Destroy complete! Resources: 2 destroyed.
 
 Dans la console, **EC2**, puis **Instances** : `<votre nom>-lab` est à l'état **Terminated**, et disparaît de la liste au bout d'une heure environ. Une machine terminée ne coûte plus rien.
 
-> ⚖️ **Remarque.** Ce qui reste ne coûte rien : la paire de clés, votre utilisateur et, sur votre compte, l'alerte de budget. La clé d'accès, elle, ouvre le compte à qui la trouve : sur votre compte, si vous n'en avez plus l'usage, désactivez-la dans **IAM**, onglet **Security credentials** ; sur un compte de formation, le formateur supprime les utilisateurs en fin de session.
+> ⚖️ **Ce qui reste après destroy.** Ce qui reste ne coûte rien : la paire de clés, votre utilisateur et, sur votre compte, l'alerte de budget. La clé d'accès, elle, ouvre le compte à qui la trouve : sur votre compte, si vous n'en avez plus l'usage, désactivez-la : **IAM**, **Users**, votre utilisateur, onglet **Security credentials**, **Actions**, **Deactivate** ; sur un compte de formation, le formateur supprime les utilisateurs en fin de session.
 
 ```verify
 D=~/byte-layers/terraform/aws-ec2
 TF=$(command -v terraform || command -v tofu)
 [ -n "$TF" ] || { echo "Ni terraform ni tofu ne répondent."; exit 1; }
 cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
-[ -f terraform.tfstate ] || { echo "Pas de terraform.tfstate : avez-vous fait l'étape 04 ?"; exit 1; }
+[ -f terraform.tfstate ] || { echo "Pas de terraform.tfstate dans $D."; exit 1; }
 "$TF" state list 2>/dev/null | grep -q '^aws_' && { echo "Le state contient encore des ressources : lancez terraform destroy et répondez yes."; exit 1; }
 echo "La machine et le security group sont détruits."
 ```

@@ -487,8 +487,8 @@
     2.8,
     1
    ],
-   "title": "recette",
-   "sub": "backend.hcl : …/recette"
+   "title": "dev",
+   "sub": "backend.hcl : …/dev"
   },
   {
    "id": "e-prod",
@@ -503,8 +503,8 @@
     2.8,
     1
    ],
-   "title": "production",
-   "sub": "backend.hcl : …/production"
+   "title": "prod",
+   "sub": "backend.hcl : …/prod"
   },
   {
    "id": "e-be",
@@ -535,7 +535,7 @@
     1
    ],
    "in": "e-be",
-   "title": "state recette"
+   "title": "state dev"
   },
   {
    "id": "e-s2",
@@ -551,7 +551,7 @@
     1
    ],
    "in": "e-be",
-   "title": "state production"
+   "title": "state prod"
   },
   {
    "id": "f-git",
@@ -648,7 +648,7 @@
     2.6,
     1
    ],
-   "title": "terraform init"
+   "title": "terraform init, apply"
   },
   {
    "id": "f-be",
@@ -1237,7 +1237,7 @@
        "tone": "n"
       }
      ],
-     "say": "La recette range son state sous **son nom**."
+     "say": "Dev range son state sous **son nom**."
     },
     {
      "do": "wait",
@@ -1264,7 +1264,7 @@
        "tone": "b"
       }
      ],
-     "say": "La production, dans le **même** backend, sous un autre nom."
+     "say": "Prod, dans le **même** backend, sous un autre nom."
     },
     {
      "do": "wait",
@@ -1282,7 +1282,7 @@
        "tone": "y"
       }
      ],
-     "say": "Un `destroy` de la recette ne lit que **son** state : la production n'y est pas."
+     "say": "Un `destroy` lancé dans dev ne lit que **son** state : prod n'y est pas."
     },
     {
      "do": "wait",
@@ -1385,7 +1385,7 @@
        "to": "f-state"
       }
      ],
-     "say": "Le **state** ne contient pas le jeton, mais les valeurs des ressources créées, **secrets compris** : le mot de passe d'une base de données, par exemple."
+     "say": "L'`apply` écrit le **state** : il ne contient pas le jeton, mais les valeurs des ressources créées, **secrets compris** : le mot de passe d'une base de données, par exemple."
     },
     {
      "do": "wait",

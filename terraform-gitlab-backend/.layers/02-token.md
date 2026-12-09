@@ -17,7 +17,7 @@ Pour écrire ou verrouiller un state, GitLab demande au moins le rôle **Maintai
 
 ## 02.2 - Créer un jeton d'accès personnel
 
-Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec des droits limités et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis **Personal access tokens** dans le menu de gauche, et **Generate token**, **Legacy token**. Sur une version plus ancienne de GitLab, le bouton s'appelle **Add new token**.
+Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec une portée choisie et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis **Personal access tokens** dans le menu de gauche, et **Generate token**, **Legacy token**. Sur une version plus ancienne de GitLab, le bouton s'appelle **Add new token**.
 
 | Champ | Valeur |
 |---|---|
@@ -31,7 +31,9 @@ Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, a
 
 ![La page Your new token has been created : le jeton masqué et son bouton de copie](assets/gb-02-token-created.png)
 
-Sur une instance GitLab à vous, le chemin est le même ; seule l'adresse change.
+Ce chemin a été relevé sur GitLab 19.6 ; d'une version à l'autre, le nom d'un bouton peut changer.
+
+> ⚠️ **Ce que ce jeton permet.** Un jeton de portée `api` agit avec tous vos droits, sur tous vos projets : rangez-le comme un mot de passe. Un jeton de projet (**Settings**, **Access tokens** du projet), limité à ce seul projet, ferait aussi l'affaire. À la fin du parcours, révoquez-le : **Personal access tokens**, **⋮**, **Revoke**.
 
 📖 [GitLab : les jetons d'accès personnels](https://docs.gitlab.com/user/profile/personal_access_tokens/)
 

@@ -7,7 +7,11 @@ description: "Vérifier que la machine du lab EC2 est détruite, puis créer les
 
 > ℹ️ Le projet a deux dossiers : `modules/`, le code réutilisable, et `environments/`, un dossier par environnement. Cette étape est un **support**.
 
-Si la machine du lab EC2 tourne encore, elle s'ajoutera aux deux machines de ce lab et consommera des heures pour rien. Si le dossier de ce lab existe, vérifiez que son state est vide :
+```hint
+Vous partez de zéro, sans avoir fait le lab EC2 ? Il vous faut deux choses de son étape 01 : votre clé d'accès AWS dans `~/.aws/credentials`, et votre clé privée SSH dans `~/.ssh/<votre nom>.pem`, la paire de clés portant votre nom dans la région de Paris. Le code de la machine, lui, est fourni à l'étape 02, avec quelques valeurs à remplir.
+```
+
+Si la machine du lab EC2 tourne encore, elle s'ajoutera aux deux machines de ce lab et consommera des heures pour rien. Si le dossier `~/byte-layers/terraform/aws-ec2` existe, vérifiez que son state est vide :
 
 ```exec
 cd ~/byte-layers/terraform/aws-ec2 && terraform state list
@@ -32,9 +36,6 @@ aws-gitops/
     └── prod/         providers.tf  main.tf  variables.tf  outputs.tf  prod.tfvars  terraform.tfvars
 ```
 
-```hint
-Vous partez de zéro, sans avoir fait le lab EC2 ? Il vous faut deux choses de son étape 01 : votre clé d'accès AWS dans `~/.aws/credentials`, et votre clé privée SSH dans `~/.ssh/<votre nom>.pem`, la paire de clés portant votre nom dans la région de Paris. Le code de la machine, lui, vous est donné en entier à l'étape 02.
-```
 
 📖 [Terraform : la structure d'un module](https://developer.hashicorp.com/terraform/language/modules/develop/structure)
 

@@ -43,4 +43,4 @@ Le projet du lab [Ranger la machine EC2 en module et en environnements](https://
 
 **Ce qu'il faut** : le projet `~/byte-layers/terraform/aws-gitops` du lab précédent, Git, et un compte **gitlab.com** ou une instance GitLab à vous.
 
-**Ce que ça coûte** : la machine de dev tourne quelques minutes ; l'étape 04 la détruit. GitLab ne facture pas le stockage des states.
+**Ce que ça coûte** : la machine de dev tourne quelques minutes ; l'étape 04 la détruit.

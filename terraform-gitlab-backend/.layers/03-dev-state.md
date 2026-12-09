@@ -5,11 +5,11 @@ description: "Créer la machine de dev avec un state local, déclarer le backend
 
 ## 03.1 - Créer la machine de dev, state sur le poste
 
-> ⚠️ Le state de dev quitte votre poste pour GitLab. Cette étape est un **objectif**, avec une **expérience** en 03.4. Faites-la dans le terminal où vous avez passé le jeton (02.3).
+> ⚠️ Faites cette étape dans le terminal où vous avez passé le jeton en 02.3 : les deux variables n'existent que dans celui-là.
 
 <!-- goal: run -->
 
-Pour que la migration ait quelque chose à déplacer, créez la machine de dev comme au lab précédent ; répondez `yes` :
+Le state de dev va quitter votre poste pour GitLab, en 03.3. Pour qu'il ait quelque chose à déplacer, créez la machine de dev, comme dans le lab [Ranger la machine EC2 en module et en environnements](https://byte-layers.com/fr/labs/terraform-aws-modules) ; répondez `yes` :
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/dev && terraform apply -var-file=dev.tfvars
@@ -43,9 +43,9 @@ flowchart LR
   end
 ```
 
-Le bloc `backend` n'accepte pas de variables : il est lu avant tout le reste. Il reste donc vide dans `providers.tf`, et ses réglages viennent d'un fichier à part, `backend.hcl`, donné à `terraform init` : une **configuration partielle**. Ce fichier ne contient aucun secret, il va dans Git ; l'identifiant et le jeton viennent des variables de 02.3.
+Les adresses du backend changent d'un environnement à l'autre, et le bloc `backend` n'accepte pas de variables : `terraform init` le lit avant tout le reste. Le bloc reste donc vide dans `providers.tf`, et ses réglages viennent d'un fichier à part, `backend.hcl`, donné à `terraform init` : une **configuration partielle**. Ce fichier ne contient aucun secret, il va dans Git ; l'identifiant et le jeton viennent des variables de 02.3.
 
-🚧 **À compléter** : dans `~/byte-layers/terraform/aws-gitops/environments/dev/providers.tf`, ajoutez la ligne du backend dans le bloc `terraform`, après `required_providers`, et remplacez le `____`.
+🚧 **À compléter** : dans `~/byte-layers/terraform/aws-gitops/environments/dev/providers.tf`, ajoutez la ligne du backend, `backend "http" {}`, dans le bloc `terraform`, après `required_providers`.
 
 ```hcl
 terraform {
@@ -56,7 +56,7 @@ terraform {
     }
   }
 
-  backend "____" {} # le type de backend qui parle à l'API de GitLab
+  backend "http" {} # le backend qui parle à l'API de GitLab
 }
 
 provider "aws" {
@@ -75,12 +75,12 @@ unlock_method  = "DELETE"
 retry_wait_min = 5
 ```
 
-Les trois dernières lignes sont fixes : GitLab pose le verrou par une requête `POST`, le lève par `DELETE`, et Terraform attend 5 secondes avant de réessayer si le state est verrouillé.
+Les trois dernières lignes sont fixes : GitLab pose le verrou par une requête `POST`, le lève par `DELETE`, et `retry_wait_min` fait attendre Terraform au moins 5 secondes avant de renvoyer une requête qui a échoué, sur une erreur du réseau ou du serveur. Un state verrouillé, lui, est refusé tout de suite, comme le montre 03.4.
 
 📖 [Terraform : configuration partielle d'un backend](https://developer.hashicorp.com/terraform/language/backend#partial-configuration) · [Le backend http](https://developer.hashicorp.com/terraform/language/backend/http#configuration-variables) · [GitLab : state Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/#access-the-state-from-your-local-machine)
 
 ```hint
-`backend "http" {}`. Avec le projet numéro `12345678` : `address = "https://gitlab.com/api/v4/projects/12345678/terraform/state/dev"`, puis la même suivie de `/lock` pour `lock_address` et `unlock_address`.
+Avec le projet numéro `12345678` : `address = "https://gitlab.com/api/v4/projects/12345678/terraform/state/dev"`, puis la même suivie de `/lock` pour `lock_address` et `unlock_address`.
 ```
 
 ````solution
@@ -148,19 +148,19 @@ Do you want to copy existing state to the new backend?
   backend? Enter "yes" to copy and "no" to start with an empty state.
 ```
 
-Répondez `yes` : `Successfully configured the backend "http"!`. Le fichier local n'est plus lu ; supprimez-le, avec sa sauvegarde :
-
-```exec
-cd ~/byte-layers/terraform/aws-gitops/environments/dev && rm -f terraform.tfstate terraform.tfstate.backup
-```
-
-Demandez le plan : Terraform lit maintenant le state dans GitLab.
+Répondez `yes` : `Successfully configured the backend "http"!`. Demandez le plan : Terraform lit maintenant le state dans GitLab.
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/dev && terraform plan -var-file=dev.tfvars
 ```
 
-`No changes. Your infrastructure matches the configuration.` : sans fichier local, Terraform sait que la machine existe. Dans votre projet GitLab, **Operate**, puis **Terraform states** : le state `dev` y figure, avec sa date de mise à jour et qui l'a écrit.
+`No changes. Your infrastructure matches the configuration.` : le state copié dans GitLab connaît la machine. Si le plan veut au contraire tout créer, la copie n'a pas eu lieu (réponse `no`) : gardez le fichier local et refaites l'init.
+
+Le fichier local n'est plus lu ; supprimez-le, avec sa sauvegarde :
+
+```exec
+cd ~/byte-layers/terraform/aws-gitops/environments/dev && rm -f terraform.tfstate terraform.tfstate.backup
+``` Dans votre projet GitLab, **Operate**, puis **Terraform states** : le state `dev` y figure, avec sa date de mise à jour et qui l'a écrit.
 
 ![La page Terraform states de GitLab : le state dev, mis à jour par Alice Replay](assets/gb-03-state-dev.png)
 
@@ -171,6 +171,9 @@ D=~/byte-layers/terraform/aws-gitops/environments/dev
 grep -q '"type": *"http"' "$D/.terraform/terraform.tfstate" 2>/dev/null || { echo "dev n'utilise pas le backend http : terraform init -migrate-state -backend-config=backend.hcl."; exit 1; }
 grep -q '/terraform/state/dev"' "$D/.terraform/terraform.tfstate" || { echo "dev n'utilise pas le state nommé dev : relisez address dans backend.hcl, puis refaites l'init."; exit 1; }
 grep -qi '"password": *"[^"]' "$D/.terraform/terraform.tfstate" && { echo ".terraform/terraform.tfstate contient un mot de passe, passé par -backend-config : révoquez ce jeton, puis refaites l'init avec TF_HTTP_PASSWORD."; exit 1; }
+if [ -n "$TF_HTTP_PASSWORD" ]; then
+  (cd "$D" && "$(command -v terraform || command -v tofu)" state list 2>/dev/null | grep -q '^module.ec2.aws_instance') || { echo "Le state de dev dans GitLab ne contient pas la machine : la copie n'a pas eu lieu. Si le fichier local existe encore, refaites terraform init -migrate-state -backend-config=backend.hcl et répondez yes."; exit 1; }
+fi
 [ -s "$D/terraform.tfstate" ] && { echo "Le state local existe encore : supprimez terraform.tfstate et terraform.tfstate.backup."; exit 1; }
 echo "Le state de dev est dans GitLab."
 ```
@@ -193,7 +196,7 @@ Ouvrez un **second terminal**. Les variables de 02.3 n'y existent pas : refaites
 cd ~/byte-layers/terraform/aws-gitops/environments/dev && terraform plan -var-file=dev.tfvars
 ```
 
-Le plan est refusé, et Terraform dit qui tient le verrou :
+Le plan est refusé, et Terraform dit qui tient le verrou : l'utilisateur et la machine du poste qui applique.
 
 ```text
 Error: Error acquiring the state lock
@@ -201,7 +204,7 @@ Error: Error acquiring the state lock
 Error message: HTTP remote state already locked: ID=…
 Lock Info:
   ID:        …
-  Who:       alice
+  Who:       alice@mon-poste
   Created:   …
 ```
 

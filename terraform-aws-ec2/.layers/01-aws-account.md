@@ -52,7 +52,7 @@ Ouvrez l'utilisateur créé, onglet **Security credentials**, puis **Create acce
 
 ![La page Retrieve access keys d'IAM : l'identifiant de la clé, et la clé secrète masquée derrière Show](assets/ec2-01-access-keys.png)
 
-> ⚖️ **Remarque.** Une clé d'accès sans date de fin et la politique **AmazonEC2FullAccess** sont des raccourcis de lab. En équipe, on se connecte par **IAM Identity Center** (`aws sso login`), avec des clés temporaires, et chaque rôle n'a que les droits dont il a besoin.
+> ⚖️ **Des raccourcis de lab.** Une clé d'accès sans date de fin et la politique **AmazonEC2FullAccess** sont des raccourcis de lab. En équipe, on se connecte par **IAM Identity Center** (`aws sso login`), avec des clés temporaires, et chaque rôle n'a que les droits dont il a besoin.
 
 ## 01.3 - Ranger la clé d'accès pour Terraform
 
@@ -109,7 +109,7 @@ Une machine EC2 n'a pas de mot de passe : on y entre avec une **paire de clés**
 
 **Create key pair** télécharge `<votre nom>.pem`. AWS n'en garde aucune copie : perdue, elle ne se récupère pas.
 
-![La page Key pairs d'EC2, filtrée sur le nom : la paire bl-replay-tf, de type rsa](assets/ec2-01-key-pairs.png)
+![La page Key pairs d'EC2, filtrée sur le nom : la paire à votre nom ; celle-ci, créée par un formateur, est de type rsa, la vôtre sera ED25519](assets/ec2-01-key-pairs.png)
 
 Dans les deux cas, rangez le fichier dans `~/.ssh`, en remplaçant `alice` par votre nom, et `~/Downloads` par le dossier où se trouve le fichier :
 

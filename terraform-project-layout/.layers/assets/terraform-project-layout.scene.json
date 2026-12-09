@@ -1143,7 +1143,7 @@
    "label": "Un state chacun",
    "title": "Un state par environnement",
    "body": [
-    "Une erreur en dev reste en dev."
+    "Une commande lancée en dev ne touche que le state de dev."
    ],
    "show": [
     "c-dev",

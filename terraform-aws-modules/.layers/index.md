@@ -38,10 +38,10 @@ La machine du lab [Créer une machine EC2 gratuite avec Terraform](https://byte-
 | 03 | Appeler le module depuis `dev`, appliquer, se connecter | objectif |
 | 04 | Ajouter `prod`, constater les deux states, tout détruire | objectif et expérience |
 
-**Niveau** : vous avez fait le lab EC2 : provider AWS, sources de données, security group, `aws_instance` et SSH vous sont connus. Chaque fichier vous est donné avec ses clés ; vous remplissez les valeurs marquées `____`, chacune suivie d'un commentaire qui dit où la trouver.
+**Niveau** : vous avez fait le lab EC2 et lu le bit [Les modules de Terraform](https://byte-layers.com/fr/bits/terraform-modules) : provider AWS, sources de données, security group, `aws_instance` et SSH vous sont connus. Chaque fichier vous est donné avec ses clés ; vous remplissez les valeurs marquées `____`, chacune suivie d'un commentaire qui dit où la trouver.
 
 **Ce qu'il faut** : Terraform, `ssh`, `curl`, votre accès AWS dans `~/.aws/credentials` et votre clé privée dans `~/.ssh/<votre nom>.pem`, préparés à l'étape 01 du lab EC2.
 
-**Ce que ça coûte** : rien sur un compte de formation ou dans l'offre gratuite, si vous allez jusqu'au bout : l'étape 04 détruit les deux machines.
+**Ce que ça coûte** : quelques centimes au plus, rien dans l'offre gratuite, si vous allez jusqu'au bout : l'étape 04 détruit les deux machines. Sur un compte de formation, c'est le compte du formateur qui paie.
 
 **Vos fichiers** vivent dans `~/byte-layers/terraform/aws-gitops`, le projet que les labs suivants reprennent.

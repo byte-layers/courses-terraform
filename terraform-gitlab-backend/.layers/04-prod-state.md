@@ -18,9 +18,9 @@ cd ~/byte-layers/terraform/aws-gitops/environments && cp dev/providers.tf prod/p
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/environments/prod/backend.hcl` avec ce contenu, et remplacez chaque `____`.
 
 ```hcl
-address        = "____" # comme dev, avec le nom de cet environnement
-lock_address   = "____" # address, suivie de /lock
-unlock_address = "____" # la même que lock_address
+address        = "____" # comme dev, sous le nom de cet environnement
+lock_address   = "____" # sur le modèle de environments/dev/backend.hcl
+unlock_address = "____" # sur le modèle de environments/dev/backend.hcl
 lock_method    = "POST"
 unlock_method  = "DELETE"
 retry_wait_min = 5
@@ -39,7 +39,7 @@ retry_wait_min = 5
 ```
 ````
 
-La machine de prod est détruite depuis le lab précédent : son state local ne contient plus aucune ressource. Initialisez prod avec son backend. Terraform n'a rien à copier : il ne pose pas de question. Si votre machine de prod tourne encore, il propose de copier son state dans GitLab : répondez `yes`.
+La machine de prod a été détruite à la fin du lab [Ranger la machine EC2 en module et en environnements](https://byte-layers.com/fr/labs/terraform-aws-modules) : son state local ne contient plus aucune ressource. Initialisez prod avec son backend. Terraform n'a rien à copier : il ne pose pas de question. Si votre machine de prod tourne encore, il propose de copier son state dans GitLab : répondez `yes`.
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/prod && terraform init -migrate-state -backend-config=backend.hcl
@@ -89,7 +89,7 @@ Puis poussez ce commit vers votre projet GitLab :
 cd ~/byte-layers/terraform/aws-gitops && git push
 ```
 
-> ℹ️ **Et sans GitLab ?** Le même geste vaut pour d'autres backends : un bucket **S3** dans le cloud d'AWS (`backend "s3"`, avec `bucket`, `key` et `use_lockfile = true` pour le verrou), ou un stockage compatible S3 sur vos serveurs, **MinIO** ou **RustFS**. Seuls le bloc `backend` et `backend.hcl` changent ; le code et les commandes restent les mêmes.
+> ℹ️ **Et sans GitLab ?** Le même geste vaut pour d'autres backends : un bucket **S3** dans le cloud d'AWS (`backend "s3"`, avec `bucket`, `key` et `use_lockfile = true` pour le verrou), ou un stockage compatible S3 sur vos serveurs, **MinIO** ou **RustFS**. Seuls le bloc `backend`, `backend.hcl` et les identifiants passés par l'environnement changent ; le code Terraform et les commandes restent les mêmes.
 
 📖 [Le bit : les backends distants](https://byte-layers.com/fr/bits/terraform-remote-backend) · [Terraform : le backend s3](https://developer.hashicorp.com/terraform/language/backend/s3)
 

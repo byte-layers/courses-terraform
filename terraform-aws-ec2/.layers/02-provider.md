@@ -64,7 +64,7 @@ provider "aws" {
 Téléchargez le provider, comme au premier lab :
 
 ```exec
-terraform init
+cd ~/byte-layers/terraform/aws-ec2 && terraform init
 ```
 
 Le provider AWS est gros, plus de 100 Mo : le téléchargement prend un moment. Terraform conclut :

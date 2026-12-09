@@ -17,7 +17,7 @@ La première source, `aws_ec2_instance_types`, liste les types d'instance de la 
 |---|---|
 | `free-tier-eligible` | seulement les types de l'offre gratuite |
 | `processor-info.supported-architecture` | des processeurs Intel ou AMD, comme l'image choisie plus bas |
-| `instance-type` | la plus petite taille ; `*` remplace n'importe quel début |
+| `instance-type` | la taille micro, la plus petite de l'offre gratuite ; `*` remplace n'importe quel début |
 
 La liste des types gratuits dépend de l'âge du compte AWS : les comptes créés depuis le 15 juillet 2025 n'ont pas la même que les plus anciens. Le filtre `free-tier-eligible` vous évite de la connaître.
 
@@ -162,6 +162,8 @@ state, without changing any real infrastructure.
 Répondez `yes` : `Resources: 0 added`. La liste et la version de l'image dépendent du compte et du jour ; un compte créé avant juillet 2025 voit `t2.micro` et `t3.micro`. Comparez avec votre prédiction : la liste n'est pas triée, et elle peut changer quand AWS ajoute un type.
 
 Si Terraform répond `No valid credential sources found` ou `InvalidClientTokenId`, il ne trouve pas vos clés, ou elles sont fausses : relisez `~/.aws/credentials` (01.3).
+
+> ⚖️ **Une image qui change toute seule.** `most_recent = true` et une liste de types qui évolue font qu'un `apply` lancé dans un mois peut choisir une autre image ou un autre type, et donc proposer de remplacer la machine. En production, on fixe l'AMI par son identifiant et le type par son nom, et on les change exprès.
 
 ```verify
 D=~/byte-layers/terraform/aws-ec2

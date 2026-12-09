@@ -162,11 +162,11 @@ step_d = {
 
 # ---------- 5. un backend, plusieurs states
 e_ents = [
-    ent("e-rec", "node", (-11, -2.5), (9, 2.8), "v", title="recette", sub="backend.hcl : …/recette"),
-    ent("e-prod", "node", (-11, 3), (9, 2.8), "v", title="production", sub="backend.hcl : …/production"),
+    ent("e-rec", "node", (-11, -2.5), (9, 2.8), "v", title="dev", sub="backend.hcl : …/dev"),
+    ent("e-prod", "node", (-11, 3), (9, 2.8), "v", title="prod", sub="backend.hcl : …/prod"),
     ent("e-be", "layer", (7, 0.25), (12, 10), "n", title="un backend distant"),
-    ent("e-s1", "node", (0, -0.6), (10, 2.6), "b", parent="e-be", title="state recette"),
-    ent("e-s2", "node", (0, 2.9), (10, 2.6), "b", parent="e-be", title="state production"),
+    ent("e-s1", "node", (0, -0.6), (10, 2.6), "b", parent="e-be", title="state dev"),
+    ent("e-s2", "node", (0, 2.9), (10, 2.6), "b", parent="e-be", title="state prod"),
 ]
 step_e = {
     "id": "states", "label": "Plusieurs states", "title": "Un backend, plusieurs states",
@@ -177,12 +177,12 @@ step_e = {
         wait(700),
         scene(say="Le **backend** est l'endroit ; le **state** est ce qui y est rangé.", set=[{"id": "e-be", "tone": "y"}]),
         wait(600),
-        scene(say="La recette range son state sous **son nom**.", show=[{"id": "e-s1", "tone": "y"}], link=[L("e-rec", "e-s1")], set=[{"id": "e-be", "tone": "n"}]),
+        scene(say="Dev range son state sous **son nom**.", show=[{"id": "e-s1", "tone": "y"}], link=[L("e-rec", "e-s1")], set=[{"id": "e-be", "tone": "n"}]),
         wait(600),
-        scene(say="La production, dans le **même** backend, sous un autre nom.", show=["e-prod", {"id": "e-s2", "tone": "y"}],
+        scene(say="Prod, dans le **même** backend, sous un autre nom.", show=["e-prod", {"id": "e-s2", "tone": "y"}],
               link=[L("e-prod", "e-s2")], set=[{"id": "e-s1", "tone": "b"}]),
         wait(700),
-        scene(say="Un `destroy` de la recette ne lit que **son** state : la production n'y est pas.",
+        scene(say="Un `destroy` lancé dans dev ne lit que **son** state : prod n'y est pas.",
               set=[{"id": "e-s2", "tone": "b"}, {"id": "e-rec", "tone": "y"}]),
         wait(3000),
     ],
@@ -195,7 +195,7 @@ f_ents = [
     ent("f-hcl", "node", (0, 3.2), (8.5, 2.6), "n", parent="f-git", title="backend.hcl", sub="adresses, noms"),
     ent("f-out", "layer", (1, -3.5), (11, 6.5), "v", title="hors de Git", sub="votre terminal, ou la CI"),
     ent("f-env", "node", (0, 0.9), (9.5, 2.6), "n", parent="f-out", title="TF_HTTP_PASSWORD", sub="variable d'environnement : le jeton"),
-    ent("f-init", "node", (1, 4.5), (8, 2.6), "n", title="terraform init"),
+    ent("f-init", "node", (1, 4.5), (8, 2.6), "n", title="terraform init, apply"),
     ent("f-be", "layer", (13, 4.5), (9, 6), "n", title="dans le backend"),
     ent("f-state", "node", (0, 0.8), (7.5, 2.6), "b", parent="f-be", title="state", sub="mots de passe des ressources"),
 ]
@@ -214,7 +214,7 @@ step_f = {
         scene(say="`terraform init` réunit `backend.hcl` et le jeton au moment de s'exécuter.",
               show=["f-init"], link=[L("f-hcl", "f-init"), L("f-env", "f-init")], set=[{"id": "f-env", "tone": "n"}]),
         wait(700),
-        scene(say="Le **state** ne contient pas le jeton, mais les valeurs des ressources créées, **secrets compris** : le mot de passe d'une base de données, par exemple.",
+        scene(say="L'`apply` écrit le **state** : il ne contient pas le jeton, mais les valeurs des ressources créées, **secrets compris** : le mot de passe d'une base de données, par exemple.",
               show=["f-be", {"id": "f-state", "tone": "y"}], link=[L("f-init", "f-state")]),
         wait(3000),
     ],

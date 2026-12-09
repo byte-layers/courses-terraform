@@ -150,7 +150,7 @@ echo "Les ressources sont dans le module."
 
 <!-- goal: configure -->
 
-Le module reçoit quatre valeurs : votre nom, votre IP, l'environnement et la taille. La taille a une valeur par défaut, `micro` : un appel qui ne la donne pas reçoit la plus petite machine. Il rend trois valeurs : le type choisi, l'IP publique et la commande SSH.
+Le module `modules/ec2` reçoit quatre valeurs : votre nom, votre IP, l'environnement et la taille. La taille a une valeur par défaut, `micro` : un appel qui ne la donne pas reçoit la plus petite machine. Il rend trois valeurs : le type choisi, l'IP publique et la commande SSH.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/modules/ec2/variables.tf` avec ce contenu, et remplacez le `____`.
 

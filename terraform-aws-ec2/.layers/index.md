@@ -50,7 +50,7 @@ Jusqu'ici, Terraform a créé des fichiers sur votre poste. Son vrai terrain, c'
   - un **compte de formation**, remis par votre formateur : un utilisateur à votre nom dans un compte partagé par le groupe ;
   - **votre propre compte AWS**, avec une carte bancaire enregistrée : AWS la demande à l'inscription, même pour l'offre gratuite.
 
-**Ce que ça coûte** : rien, si vous allez jusqu'à l'étape 06. Sur un compte de formation, c'est le compte du formateur qui paie : détruire en fin de lab fait partie du travail. Sur votre compte, l'offre gratuite a une durée limitée : 12 mois pour un compte créé avant le 15 juillet 2025 ; pour un compte créé depuis, AWS donne des crédits et une période gratuite, fixés à l'inscription. Hors offre, la machine, son disque et son adresse IPv4 publique sont facturés au temps passé : quelques centimes pour la durée du lab.
+**Ce que ça coûte** : quelques centimes au plus, rien dans l'offre gratuite, si vous allez jusqu'à l'étape 06. Sur un compte de formation, c'est le compte du formateur qui paie : détruire en fin de lab fait partie du travail. Sur votre compte, l'offre gratuite a une durée limitée : 12 mois pour un compte créé avant le 15 juillet 2025 ; pour un compte créé depuis, AWS donne des crédits et une période gratuite, fixés à l'inscription. Hors offre, la machine, son disque et son adresse IPv4 publique sont facturés au temps passé : quelques centimes pour la durée du lab.
 
 **Vos fichiers** vivent dans `~/byte-layers/terraform/aws-ec2`. Vos clés d'accès AWS et votre clé SSH restent **hors** de ce dossier, dans `~/.aws` et `~/.ssh`.
 
