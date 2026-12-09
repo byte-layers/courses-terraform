@@ -46,7 +46,7 @@ variable "size" {
 }
 ```
 
-> ℹ️ **Rappel : le bloc `module`.** Il donne un nom à l'appel, la `source`, le chemin du dossier du module, puis une valeur par variable du module qui n'a pas de valeur par défaut. Un output du module se lit par `module.<nom>.<output>`.
+> ℹ️ **Rappel : le bloc `module`.** Il donne un nom à l'appel, la `source`, le chemin du dossier du module, puis une valeur pour chaque variable du module : obligatoire si elle n'a pas de valeur par défaut, possible sinon. Un output du module se lit par `module.<nom>.<output>`.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/environments/dev/main.tf` et `outputs.tf` avec ces contenus, et remplacez chaque `____`. Pour `main.tf` :
 

@@ -81,7 +81,7 @@ exit
 >   }
 > ```
 >
-> Lancez `terraform apply`. Puis, dans la console : **EC2**, **Instances**, cochez votre machine, **Connect**, onglet **In web browser**, option **EC2 Instance Connect**, utilisateur `ec2-user`, **Connect**. Si la console affiche **Unable to verify the host key**, répondez **Yes** : c'est votre machine, créée à l'instant. Il faut aussi le droit `ec2-instance-connect:SendSSHPublicKey` : un compte de formation le donne ; sur votre compte, ajoutez la politique **EC2InstanceConnect** à votre utilisateur. Les vérifications de cette étape acceptent cette entrée.
+> Lancez `terraform apply`. Puis, dans la console : **EC2**, **Instances**, cochez votre machine, **Connect**, onglet **In web browser**, option **EC2 Instance Connect**, utilisateur `ec2-user`, **Connect**. Si la console affiche **Unable to verify the host key**, répondez **Yes** : c'est votre machine, créée à l'instant. Il faut aussi le droit `ec2-instance-connect:SendSSHPublicKey` : sur un compte de formation, demandez-le au formateur s'il manque ; sur votre compte, ajoutez la politique **EC2InstanceConnect** à votre utilisateur. Les vérifications de cette étape acceptent cette entrée.
 
 ![Le terminal EC2 Instance Connect dans le navigateur : l'invite ec2-user et la sortie de grep et df](assets/ec2-05-instance-connect.png)
 
@@ -97,7 +97,7 @@ IP=$("$TF" output -raw public_ip 2>/dev/null)
 [ -n "$IP" ] || { echo "Pas d'IP publique dans les outputs : avez-vous fait l'étape 04 ?"; exit 1; }
 U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
 [ "$U" = "ec2-user" ] && { echo "Connexion SSH à $IP réussie, en ec2-user."; exit 0; }
-"$TF" state show aws_security_group.ssh 2>/dev/null | grep -q prefix_list_ids && { echo "SSH ne passe pas depuis ce poste, mais le security group autorise EC2 Instance Connect : entrez par la console."; exit 0; }
+"$TF" state show aws_security_group.ssh 2>/dev/null | grep -q '"pl-' && { echo "SSH ne passe pas depuis ce poste, mais le security group autorise EC2 Instance Connect : entrez par la console."; exit 0; }
 echo "La connexion SSH à $IP échoue : $U"; exit 1
 ```
 
@@ -134,7 +134,7 @@ Aucun refus : le security group ignore vos paquets, et `ssh` abandonne au bout d
 Connection to 15.188.48.175 port 22 timed out
 ```
 
-C'est ce que verra tout autre poste sur Internet. Rétablissez votre accès : sans `-var`, Terraform reprend `terraform.tfvars`, et le plan remet votre IP.
+C'est ce que verra tout autre poste sur Internet. Si vous entrez par la console, l'expérience ne coupe pas votre accès : la règle Instance Connect reste ; lisez seulement le plan. Rétablissez votre accès : sans `-var`, Terraform reprend `terraform.tfvars`, et le plan remet votre IP.
 
 ```exec
 cd ~/byte-layers/terraform/aws-ec2 && terraform apply
@@ -153,6 +153,8 @@ N=$(sed -nE 's/^ *learner *= *"([^"]+)".*/\1/p' terraform.tfvars)
 IP=$("$TF" output -raw public_ip 2>/dev/null)
 U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
 [ "$U" = "ec2-user" ] && { echo "Votre IP est de nouveau autorisée."; exit 0; }
-"$TF" state show aws_security_group.ssh 2>/dev/null | grep -q prefix_list_ids && { echo "Votre IP est de nouveau dans le security group ; SSH ne passe pas depuis ce poste, EC2 Instance Connect reste votre entrée."; exit 0; }
+MY=$(sed -nE 's/^ *my_ip *= *"([^"]+)".*/\1/p' terraform.tfvars)
+"$TF" state show aws_security_group.ssh 2>/dev/null | grep -q "\"$MY/32\"" || { echo "Le security group n'autorise pas $MY : relancez terraform apply, sans -var."; exit 1; }
+"$TF" state show aws_security_group.ssh 2>/dev/null | grep -q '"pl-' && { echo "Votre IP est de nouveau dans le security group ; SSH ne passe pas depuis ce poste, EC2 Instance Connect reste votre entrée."; exit 0; }
 echo "La connexion SSH à $IP échoue encore : $U"; exit 1
 ```

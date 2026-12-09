@@ -15,7 +15,7 @@ Copiez les fichiers de dev dans prod, sauf `dev.tfvars` et les fichiers de Terra
 cd ~/byte-layers/terraform/aws-gitops/environments && cp dev/providers.tf dev/variables.tf dev/main.tf dev/outputs.tf dev/terraform.tfvars prod/
 ```
 
-Les types gratuits de taille `small`, `t3.small` par exemple, n'existent que sur les comptes créés depuis le 15 juillet 2025. Comment savoir ? Au lab EC2 (étape 03), l'output `free_types` listait `t8i.micro` : `small` existe. Il listait `t2.micro` : c'est un compte plus ancien, la liste serait vide et le plan échouerait, gardez `micro`. Sur un compte de formation, demandez au formateur.
+Les types gratuits de taille `small`, `t3.small` par exemple, n'existent que sur les comptes créés depuis le 15 juillet 2025. Comment savoir ? Par la date de création du compte, ou, si vous avez fait le lab EC2 (étape 03) : l'output `free_types` listait `t8i.micro` : `small` existe. Il listait `t2.micro` : c'est un compte plus ancien, la liste serait vide et le plan échouerait, gardez `micro`. Sur un compte de formation, demandez au formateur.
 
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/environments/prod/prod.tfvars` avec ce contenu, et remplacez chaque `____`.
 

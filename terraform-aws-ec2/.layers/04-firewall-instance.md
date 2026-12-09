@@ -148,7 +148,7 @@ echo "Le security group n'ouvre SSH qu'à votre IP."
 
 La machine est une ressource **`aws_instance`**. Chacun de ses arguments reprend quelque chose que vous avez déjà : l'image et le type de l'étape 03, votre nom, le security group de 04.2.
 
-La source de données des types gratuits rend une **liste**, et une machine n'a qu'un type : il faut en prendre un, toujours le même. `sort` range la liste par ordre alphabétique, et `[0]` prend le premier élément : `t3.micro` avant `t8i.micro`. Sans `sort`, le choix suivrait l'ordre de la réponse d'AWS, qui n'est pas garanti.
+La source de données des types gratuits rend une **liste**, et une machine n'a qu'un type : il faut en prendre un, le même à chaque plan tant que la liste ne change pas. `sort` range la liste par ordre alphabétique, et `[0]` prend le premier élément : `t3.micro` avant `t8i.micro`. Sans `sort`, le choix suivrait l'ordre de la réponse d'AWS, qui n'est pas garanti.
 
 🚧 **À compléter** : ajoutez ce bloc à la fin de `~/byte-layers/terraform/aws-ec2/main.tf`, et remplacez chaque `____`.
 

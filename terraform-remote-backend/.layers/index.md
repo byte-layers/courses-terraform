@@ -36,7 +36,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: local
 ```
 
-Le code voyage par Git ; le state, non : le `.gitignore` l'exclut, parce qu'il contient des secrets en clair. Pour Karim, rien n'existe : son plan veut tout créer, et son apply ferait un doublon ou échouerait sur des noms pris. Envoyer le fichier ne règle rien : deux copies divergent au premier apply.
+Le code voyage par Git ; le state, non : le `.gitignore` du dépôt l'exclut (`*.tfstate`, vu avec le state), parce qu'il contient des secrets en clair. Pour Karim, rien n'existe : son plan veut tout créer, et son apply ferait un doublon ou échouerait sur des noms pris. Envoyer le fichier ne règle rien : deux copies divergent au premier apply.
 
 Le backend local a bien un **verrou** : un second Terraform lancé dans le même dossier pendant un apply est refusé. Mais ce verrou porte sur le fichier : il ne protège que ce dossier, sur ce poste.
 
@@ -60,7 +60,7 @@ Les ressources décrites ne changent pas : seul un bloc `backend` s'ajoute dans 
 
 ## 3 - Les familles de backends
 
-Chaque grand fournisseur de cloud a son backend Terraform, et les plateformes de code aussi. Ils se rangent en trois familles : ceux d'une plateforme de code (GitLab), ceux du stockage d'un cloud (S3, Azure, GCS) et un service dédié (HCP Terraform).
+Chaque grand fournisseur de cloud a son backend Terraform, et GitLab, une plateforme de code, aussi. Ils se rangent en trois familles : ceux d'une plateforme de code (GitLab), ceux du stockage d'un cloud (S3, Azure, GCS) et un service dédié (HCP Terraform).
 
 ```scene
 lesson: assets/terraform-remote-backend.scene.json
@@ -200,10 +200,10 @@ questions:
       - "Dans une variable d'environnement, hors de tout fichier versionné"
     correct: 2
     explanation: "Le fichier de configuration partielle se versionne ; le secret passe par l'environnement (TF_HTTP_PASSWORD pour le backend http, AWS_SECRET_ACCESS_KEY pour s3…)."
-  - prompt: "La recette et la production partagent un même state. Quel risque ?"
+  - prompt: "Dev et prod partagent un même state. Quel risque ?"
     answers:
       - "Aucun, tant que le backend est distant"
-      - "Un destroy ou une erreur sur la recette touche aussi la production"
+      - "Un destroy ou une erreur sur dev touche aussi la prod"
     correct: 2
     explanation: "Un state, c'est un périmètre : on en garde un par environnement."
 ```
@@ -214,7 +214,7 @@ questions:
 - Un backend **distant** donne un **state commun**, un **verrou partagé**, souvent un **historique** et un accès contrôlé, chiffré au repos selon le service.
 - Les familles : **`http`** vers GitLab, **`s3`** (et compatibles), **`azurerm`**, **`gcs`**, **HCP Terraform**.
 - Le bloc backend refuse les variables : **configuration partielle** par `-backend-config`, secrets par variables d'environnement.
-- **Un state par environnement**, pour qu'une erreur reste dans son périmètre ; un backend en range plusieurs, chacun sous son nom : la `key` pour `s3`, la fin de l'adresse pour `http`.
+- **Un state par environnement**, pour qu'une commande lancée en dev ne touche que le state de dev ; un backend en range plusieurs, chacun sous son nom : la `key` pour `s3`, la fin de l'adresse pour `http`.
 
 > 📖 [Terraform : les backends](https://developer.hashicorp.com/terraform/language/backend) · [Le verrouillage du state](https://developer.hashicorp.com/terraform/language/state/locking) · [GitLab : state Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/#access-the-state-from-your-local-machine) · [Le backend s3](https://developer.hashicorp.com/terraform/language/backend/s3)
 

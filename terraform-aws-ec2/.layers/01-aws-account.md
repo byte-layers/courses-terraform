@@ -109,7 +109,7 @@ Une machine EC2 n'a pas de mot de passe : on y entre avec une **paire de clés**
 
 **Create key pair** télécharge `<votre nom>.pem`. AWS n'en garde aucune copie : perdue, elle ne se récupère pas.
 
-![La page Key pairs d'EC2, filtrée sur le nom : la paire à votre nom ; celle-ci, créée par un formateur, est de type rsa, la vôtre sera ED25519](assets/ec2-01-key-pairs.png)
+![La page Key pairs d'EC2, filtrée sur le nom : la paire à votre nom ; celle-ci, créée par un formateur, est de type rsa ; si vous la créez vous-même, elle sera de type ED25519](assets/ec2-01-key-pairs.png)
 
 Dans les deux cas, rangez le fichier dans `~/.ssh`, en remplaçant `alice` par votre nom, et `~/Downloads` par le dossier où se trouve le fichier :
 

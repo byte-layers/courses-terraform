@@ -163,7 +163,7 @@ Répondez `yes` : `Resources: 0 added`. La liste et la version de l'image dépen
 
 Si Terraform répond `No valid credential sources found` ou `InvalidClientTokenId`, il ne trouve pas vos clés, ou elles sont fausses : relisez `~/.aws/credentials` (01.3).
 
-> ⚖️ **Une image qui change toute seule.** `most_recent = true` et une liste de types qui évolue font qu'un `apply` lancé dans un mois peut choisir une autre image ou un autre type, et donc proposer de remplacer la machine. En production, on fixe l'AMI par son identifiant et le type par son nom, et on les change exprès.
+> ⚖️ **Une image et un type qui changent tout seuls.** `most_recent = true` et une liste de types qui évolue font qu'un `apply` lancé dans un mois peut choisir une autre image ou un autre type, et donc proposer de remplacer la machine. En production, on fixe l'AMI par son identifiant et le type par son nom, et on les change exprès.
 
 ```verify
 D=~/byte-layers/terraform/aws-ec2

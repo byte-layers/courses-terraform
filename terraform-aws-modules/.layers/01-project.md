@@ -36,7 +36,6 @@ aws-gitops/
     └── prod/         providers.tf  main.tf  variables.tf  outputs.tf  prod.tfvars  terraform.tfvars
 ```
 
-
 📖 [Terraform : la structure d'un module](https://developer.hashicorp.com/terraform/language/modules/develop/structure)
 
 ```verify
