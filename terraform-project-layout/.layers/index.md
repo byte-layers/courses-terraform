@@ -27,16 +27,34 @@ Un projet Terraform vit rarement dans un seul environnement : on essaie en **dev
 
 # Organiser un projet Terraform : modules et environnements
 
-## 1 - Les modules d'un côté, les environnements de l'autre
+## 1 - Découper le code en modules
 
 Prenons une équipe qui livre un site : un réseau et un serveur, en dev et en prod.
+
+```scene
+lesson: assets/terraform-project-layout.scene.json
+step: modules
+```
+
+Le premier besoin : ne pas écrire deux fois le même code. Chaque morceau d'infrastructure, le réseau, le serveur, devient un **module** rangé dans **`modules/`**, avec les trois mêmes fichiers : **`main.tf`** pour ses ressources, **`variables.tf`** pour ce qu'il reçoit, **`outputs.tf`** pour ce qu'il rend. Un module ne dit ni dans quel environnement il tourne, ni avec quelles valeurs.
+
+## 2 - Gérer des environnements
+
+```scene
+lesson: assets/terraform-project-layout.scene.json
+step: envs
+```
+
+Le second besoin : faire tourner ce code en **dev**, pour essayer, et en **prod**, pour de vrai, sans qu'une erreur de l'un touche l'autre. **`environments/`** a un dossier par environnement. Chacun **appelle** les modules dans son `main.tf`, déclare son provider et son backend dans `providers.tf`, et garde **ses valeurs** dans un fichier à son nom, `dev.tfvars`. `prod/` a la même structure.
+
+## 3 - Écrire une fois, jouer partout
 
 ```scene
 lesson: assets/terraform-project-layout.scene.json
 step: split
 ```
 
-Le projet a deux dossiers. **`modules/`** porte le **comment** : chaque module, un réseau, un serveur, est écrit une seule fois, avec ses variables et ses outputs. **`environments/`** porte le **combien** et le **où** : un dossier par environnement, qui appelle ces modules avec ses propres valeurs.
+Les deux dossiers se partagent le travail : **`modules/`** porte le **comment**, écrit une fois ; **`environments/`** porte le **combien** et le **où**. Tout le projet :
 
 ```text
 projet/
@@ -50,7 +68,7 @@ projet/
 
 Corriger le serveur se fait à un seul endroit, `modules/server`, et vaut pour tous les environnements.
 
-## 2 - Un environnement, c'est un module racine
+## 4 - Un environnement, c'est un module racine
 
 ```scene
 lesson: assets/terraform-project-layout.scene.json
@@ -69,7 +87,7 @@ instance_type = "t3.small"
 
 Terraform ne lit seul que `terraform.tfvars` et les fichiers en `.auto.tfvars`. Un fichier nommé d'après son environnement se passe par **`-var-file`** : `terraform plan -var-file=dev.tfvars`. Le nom dit, dans chaque commande et chaque log, quelles valeurs ont servi.
 
-## 3 - Un state par environnement
+## 5 - Un state par environnement
 
 ```scene
 lesson: assets/terraform-project-layout.scene.json
@@ -80,7 +98,7 @@ Chaque dossier d'environnement a **son propre state**. Un `terraform destroy` la
 
 > ⚖️ **Remarque.** Ce n'est pas la seule organisation. Une seule configuration avec un fichier de valeurs par environnement, choisi à l'`init` et au `plan`, évite de répéter les `main.tf` ; les **workspaces** de Terraform donnent plusieurs states à une même configuration ; des outils comme Terragrunt factorisent le reste. Les dossiers séparés ont un avantage simple : ce qui diffère entre dev et prod se voit en comparant deux dossiers.
 
-Pour finir :
+## 6 - Quatre questions sur l'organisation d'un projet
 
 ```quiz
 title: "Organiser un projet"

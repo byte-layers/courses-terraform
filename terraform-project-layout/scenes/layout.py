@@ -15,17 +15,92 @@ from paths import outputs
 from plan import ent
 from scene_kit import L, scene, send, wait, write
 
+# ---------- 0a / 0b. l'arbre : chaque dossier, chaque fichier, et son rôle
+def tree(prefix, tone, rows, top=-6.2, gap=2.15):
+    """rows : (id, niveau, nom, rôle) ; un nœud pour le nom (indenté), un pour le rôle, une flèche entre les deux."""
+    ents, ids = [], []
+    for i, (rid, lvl, name, role) in enumerate(rows):
+        y = top + i * gap
+        ents.append(ent(f"{prefix}-{rid}", "node", (-12 + 2 * lvl, y), (7, 1.8), tone, title=name))
+        ents.append(ent(f"{prefix}-{rid}-r", "node", (7, y), (15, 1.8), title=role))
+        ids.append(rid)
+    return ents, ids
+
+
+def reveal(prefix, rid, say, extra=None):
+    return scene(say=say, show=[f"{prefix}-{rid}", f"{prefix}-{rid}-r"] + (extra or []),
+                 link=[L(f"{prefix}-{rid}", f"{prefix}-{rid}-r")])
+
+
+m_ents, _ = tree("m", "n", [
+    ("root", 0, "modules/", "le code réutilisable, écrit une fois"),
+    ("net", 1, "network/", "un module : le réseau"),
+    ("main", 2, "main.tf", "les ressources du réseau"),
+    ("vars", 2, "variables.tf", "ce qu'il reçoit : plages d'adresses…"),
+    ("outs", 2, "outputs.tf", "ce qu'il rend : identifiants…"),
+    ("srv", 1, "server/", "un module : le serveur, même structure"),
+])
+step_m = {
+    "id": "modules", "label": "Des modules", "title": "Découper le code en modules",
+    "body": ["Chaque morceau d'infrastructure dans son dossier, avec ses entrées et ses sorties."],
+    "show": ["m-root", "m-root-r"], "links": [L("m-root", "m-root-r")],
+    "script": [
+        wait(500),
+        scene(set=[{"id": "m-root", "tone": "y"}], say="`modules/` range le code **réutilisable** : il ne dit ni où, ni combien."),
+        wait(600),
+        scene(say="Un dossier par morceau d'infrastructure : ici, le **réseau**.", show=["m-net", "m-net-r"], link=[L("m-net", "m-net-r")], set=[{"id": "m-root", "tone": "n"}]),
+        wait(600),
+        reveal("m", "main", "`main.tf` décrit ses **ressources**."),
+        wait(500),
+        reveal("m", "vars", "`variables.tf` dit ce qu'il **reçoit**…"),
+        wait(500),
+        reveal("m", "outs", "…et `outputs.tf` ce qu'il **rend** à qui l'appelle."),
+        wait(600),
+        reveal("m", "srv", "Le **serveur** a son propre module, avec les mêmes trois fichiers."),
+        wait(3000),
+    ],
+}
+
+e_ents, _ = tree("e", "v", [
+    ("root", 0, "environments/", "une configuration par environnement"),
+    ("dev", 1, "dev/", "l'environnement de développement"),
+    ("main", 2, "main.tf", "appelle les modules"),
+    ("prov", 2, "providers.tf", "le provider et le backend de dev"),
+    ("vals", 2, "dev.tfvars", "les valeurs de dev : petite machine…"),
+    ("prod", 1, "prod/", "même structure, avec prod.tfvars"),
+])
+step_e = {
+    "id": "envs", "label": "Des environnements", "title": "Gérer des environnements",
+    "body": ["Un dossier par environnement, qui appelle les mêmes modules."],
+    "show": ["e-root", "e-root-r"], "links": [L("e-root", "e-root-r")],
+    "script": [
+        wait(500),
+        scene(set=[{"id": "e-root", "tone": "y"}], say="`environments/` dit **où** et **combien** : un dossier par environnement."),
+        wait(600),
+        scene(say="**dev**, pour essayer sans risque.", show=["e-dev", "e-dev-r"], link=[L("e-dev", "e-dev-r")], set=[{"id": "e-root", "tone": "v"}]),
+        wait(500),
+        reveal("e", "main", "Son `main.tf` **appelle** les modules, sans les recopier."),
+        wait(500),
+        reveal("e", "prov", "`providers.tf` déclare le provider, et le **backend** où vit son state."),
+        wait(500),
+        reveal("e", "vals", "`dev.tfvars` garde **ses valeurs**."),
+        wait(600),
+        reveal("e", "prod", "**prod** a la même structure : seules les valeurs changent."),
+        wait(3000),
+    ],
+}
+
 # ---------- 1. modules d'un côté, environnements de l'autre
 a_ents = [
-    ent("a-mods", "layer", (-10, 0), (11, 10), "n", title="modules/", sub="le comment, écrit une fois"),
-    ent("a-net", "node", (0, -2), (9, 2.4), "n", parent="a-mods", title="network"),
-    ent("a-srv", "node", (0, 2.5), (9, 2.4), "n", parent="a-mods", title="server"),
-    ent("a-envs", "layer", (10, 0), (11, 10), "v", title="environments/", sub="le combien et le où"),
-    ent("a-dev", "node", (0, -2), (9, 2.4), "v", parent="a-envs", title="dev"),
-    ent("a-prod", "node", (0, 2.5), (9, 2.4), "v", parent="a-envs", title="prod"),
+    ent("a-mods", "layer", (-8, 0), (9.5, 10), "n", title="modules/", sub="le comment, écrit une fois"),
+    ent("a-net", "node", (0, -0.8), (8.5, 2.2), "n", parent="a-mods", title="network"),
+    ent("a-srv", "node", (0, 2.4), (8.5, 2.2), "n", parent="a-mods", title="server"),
+    ent("a-envs", "layer", (8, 0), (9.5, 10), "v", title="environments/", sub="le combien et le où"),
+    ent("a-dev", "node", (0, -0.8), (8.5, 2.2), "v", parent="a-envs", title="dev"),
+    ent("a-prod", "node", (0, 2.4), (8.5, 2.2), "v", parent="a-envs", title="prod"),
 ]
 step_a = {
-    "id": "split", "label": "Deux dossiers", "title": "Les modules d'un côté, les environnements de l'autre",
+    "id": "split", "label": "Écrire une fois", "title": "Écrire une fois, jouer partout",
     "body": ["Le code réutilisable et ses usages ne se mélangent pas."],
     "show": ["a-mods", "a-net", "a-srv"],
     "links": [],
@@ -45,10 +120,10 @@ step_a = {
 # ---------- 2. un environnement = un module racine
 b_ents = [
     ent("b-dev", "layer", (-8, 0), (12, 11), "v", title="environments/dev", sub="un module racine"),
-    ent("b-main", "node", (0, -3), (10, 2.2), "n", parent="b-dev", title="main.tf", sub="appelle les modules"),
-    ent("b-prov", "node", (0, 0), (10, 2.2), "n", parent="b-dev", title="providers.tf, backend"),
-    ent("b-vals", "node", (0, 3), (10, 2.2), "i", parent="b-dev", title="dev.tfvars", sub="type = t3.micro"),
-    ent("b-prodv", "node", (10, 3), (9, 2.2), "i", title="prod.tfvars", sub="type = t3.small"),
+    ent("b-main", "node", (0, -2.3), (10, 2.2), "n", parent="b-dev", title="main.tf", sub="appelle les modules"),
+    ent("b-prov", "node", (0, 0.5), (10, 2.2), "n", parent="b-dev", title="providers.tf, backend"),
+    ent("b-vals", "node", (0, 3.3), (10, 2.2), "i", parent="b-dev", title="dev.tfvars", sub="type = t3.micro"),
+    ent("b-prodv", "node", (10, 3.3), (9, 2.2), "i", title="prod.tfvars", sub="type = t3.small"),
     ent("b-mod", "node", (10, -3), (9, 2.2), "n", title="modules/server"),
 ]
 step_b = {
@@ -99,7 +174,7 @@ lesson = {
     "format": "bl-scenes/0.3", "id": "terraform-project-layout", "title": "Organiser un projet Terraform", "lang": "fr", "kit": "plan",
     "legend": [{"tone": "n", "label": "module"}, {"tone": "v", "label": "environnement"},
                {"tone": "i", "label": "valeurs"}, {"tone": "b", "label": "state"}, {"tone": "g", "label": "infrastructure"}],
-    "entities": a_ents + b_ents + c_ents,
-    "steps": [step_a, step_b, step_c],
+    "entities": m_ents + e_ents + a_ents + b_ents + c_ents,
+    "steps": [step_m, step_e, step_a, step_b, step_c],
 }
 write(lesson, *outputs(HERE, "terraform-project-layout.scene.json", "terraform-project-layout"))

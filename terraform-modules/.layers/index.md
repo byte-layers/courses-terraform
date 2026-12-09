@@ -19,7 +19,7 @@ contract:
   validated_on: 2026-12-09
 ---
 
-Une configuration Terraform grossit vite : un réseau, des machines, des buckets, chacun avec ses réglages. Recopier les mêmes blocs pour un second projet, ou un second environnement, c'est multiplier les endroits à corriger. Le **module** range un ensemble de ressources dans un dossier, avec ses entrées et ses sorties, pour l'appeler autant de fois qu'il faut. Ce bit explique ce qu'est un module, ce qui y entre et ce qui en sort, et comment on l'appelle.
+Une configuration Terraform grossit vite : des fichiers, des machines, des réseaux, chacun avec ses réglages. Recopier les mêmes blocs pour un second projet, ou un second environnement, c'est multiplier les endroits à corriger. Le **module** range un ensemble de ressources dans un dossier, avec ses entrées et ses sorties, pour l'appeler autant de fois qu'il faut. Ce bit explique ce qu'est un module, ce qui y entre et ce qui en sort, et comment on l'appelle.
 
 **Pour qui** : toute personne qui connaît le cycle `init`, `plan`, `apply` de Terraform et les blocs `variable` et `output`.
 
@@ -29,14 +29,14 @@ Une configuration Terraform grossit vite : un réseau, des machines, des buckets
 
 ## 1 - Un module, c'est un dossier
 
-Prenons une équipe qui range des fichiers dans des buckets de stockage.
+Prenons une équipe qui écrit les pages d'un petit site, une par fichier, avec le provider `local`.
 
 ```scene
 lesson: assets/terraform-modules.scene.json
 step: folder
 ```
 
-Pour Terraform, **tout dossier de fichiers `.tf` est un module**. Celui où vous lancez `terraform plan` est le **module racine**. Un autre dossier, ici `modules/stockage`, devient un **module enfant** dès qu'un bloc `module` du module racine l'appelle : ses ressources entrent alors dans le même plan, le même `apply`, le même state.
+Pour Terraform, **tout dossier de fichiers `.tf` est un module**. Celui où vous lancez `terraform plan` est le **module racine**. Un autre dossier, ici `modules/fichier`, devient un **module enfant** dès qu'un bloc `module` du module racine l'appelle : ses ressources entrent alors dans le même plan, le même `apply`, le même state.
 
 ## 2 - Des variables en entrée, des outputs en sortie
 
@@ -45,38 +45,32 @@ lesson: assets/terraform-modules.scene.json
 step: io
 ```
 
-Un module ne voit que ce qu'on lui passe : il n'a accès ni aux variables ni aux ressources de son appelant. Ce qui change d'un usage à l'autre, un nom, une option, entre par ses blocs **`variable`**. Ce que l'appelant doit connaître sort par ses blocs **`output`** ; tout le reste reste caché dedans. Le dossier `modules/stockage` :
+Un module ne voit que ce qu'on lui passe. Ce qui change d'un usage à l'autre, ici le nom et le texte de la page, entre par ses blocs **`variable`**. Ce que l'appelant doit connaître, ici le chemin du fichier, sort par ses blocs **`output`**. Le dossier `modules/fichier` :
 
 ```hcl
-# modules/stockage/variables.tf
-variable "name" {
+# modules/fichier/variables.tf
+variable "nom" {
   type = string
 }
 
-variable "versioning" {
-  type    = bool
-  default = false
+variable "texte" {
+  type    = string
+  default = "Bientôt en ligne"
 }
 
-# modules/stockage/main.tf
-resource "aws_s3_bucket" "this" {
-  bucket = var.name
+# modules/fichier/main.tf
+resource "local_file" "page" {
+  filename = "${var.nom}.txt"
+  content  = var.texte
 }
 
-resource "aws_s3_bucket_versioning" "this" {
-  bucket = aws_s3_bucket.this.id
-  versioning_configuration {
-    status = var.versioning ? "Enabled" : "Suspended"
-  }
-}
-
-# modules/stockage/outputs.tf
-output "arn" {
-  value = aws_s3_bucket.this.arn
+# modules/fichier/outputs.tf
+output "chemin" {
+  value = local_file.page.filename
 }
 ```
 
-Une variable sans `default` est **obligatoire** à l'appel ; avec un `default`, elle est facultative.
+`nom` n'a pas de `default` : il est **obligatoire** à l'appel. `texte` en a un : il est facultatif.
 
 ## 3 - Appeler un module, une ou plusieurs fois
 
@@ -85,31 +79,31 @@ lesson: assets/terraform-modules.scene.json
 step: call
 ```
 
-Le module racine l'appelle par un bloc **`module`** : un nom local, la **`source`**, le chemin du dossier, puis une valeur par variable. Le même module peut être appelé deux fois, avec d'autres valeurs :
+Le module racine l'appelle par un bloc **`module`** : un nom local, la **`source`**, le chemin du dossier, puis une valeur par variable. Le même module s'appelle deux fois, avec d'autres valeurs :
 
 ```hcl
 # main.tf du module racine
-module "photos" {
-  source     = "./modules/stockage"
-  name       = "equipe-photos"
-  versioning = true
+module "accueil" {
+  source = "./modules/fichier"
+  nom    = "accueil"
+  texte  = "Bienvenue sur le site"
 }
 
-module "factures" {
-  source = "./modules/stockage"
-  name   = "equipe-factures"
+module "contact" {
+  source = "./modules/fichier"
+  nom    = "contact"
 }
 
-output "photos_arn" {
-  value = module.photos.arn
+output "chemin_accueil" {
+  value = module.accueil.chemin
 }
 ```
 
-Un output du module se lit par **`module.<nom>.<output>`**, ici `module.photos.arn`. Ajouter ou changer un bloc `module` demande un nouveau `terraform init`, qui prépare les modules comme il installe les providers. La `source` peut aussi désigner un dépôt Git ou un module du registre de Terraform.
+Deux fichiers sont créés, `accueil.txt` et `contact.txt` ; le second garde le texte par défaut. Un output du module se lit par **`module.<nom>.<output>`**, ici `module.accueil.chemin`. Ajouter ou changer un bloc `module` demande un nouveau `terraform init`.
 
-> ⚖️ **Remarque.** Un module bien découpé porte **une** chose qui a du sens seule : un réseau, une machine et son pare-feu, un stockage. Un module qui enveloppe une seule ressource sans rien y ajouter n'apporte qu'un niveau de plus à lire.
+> ⚖️ **Remarque.** Un module bien découpé porte **une** chose qui a du sens seule : un réseau, une machine et son pare-feu, un stockage. Un module qui enveloppe une seule ressource sans rien y ajouter, comme celui-ci, n'apporte en vrai qu'un niveau de plus à lire : il sert ici d'exemple.
 
-Pour finir :
+## 4 - Quatre questions sur les modules
 
 ```quiz
 title: "Les modules"
@@ -123,16 +117,16 @@ questions:
       - "Rien de particulier tant qu'il n'a pas de bloc module"
     correct: 1
     explanation: "Tout dossier de fichiers .tf est un module ; celui où l'on lance Terraform est le module racine."
-  - prompt: "Dans le module stockage, une ressource lit var.region, que le module racine déclare mais ne passe pas à l'appel. Que se passe-t-il ?"
+  - prompt: "Dans le module fichier, la ressource lit var.dossier, que le module racine déclare mais ne passe pas à l'appel. Que se passe-t-il ?"
     answers:
       - "Le module lit la variable du module racine"
       - "Terraform refuse : le module ne voit que ses propres variables"
     correct: 2
-    explanation: "Un module ne voit que ce qu'on lui passe : il faut déclarer region dans le module et la passer dans le bloc module."
-  - prompt: "Comment le module racine lit-il l'output arn de l'appel nommé factures ?"
+    explanation: "Un module ne voit que ce qu'on lui passe : il faut déclarer dossier dans le module et la passer dans le bloc module."
+  - prompt: "Comment le module racine lit-il l'output chemin de l'appel nommé contact ?"
     answers:
-      - "module.factures.arn"
-      - "modules.stockage.arn"
+      - "module.contact.chemin"
+      - "modules.fichier.chemin"
     correct: 1
     explanation: "Un output se lit par module.<nom de l'appel>.<nom de l'output>."
   - prompt: "Vous ajoutez un bloc module, puis lancez terraform plan. Terraform répond Module not installed. Que manque-t-il ?"

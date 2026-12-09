@@ -5,13 +5,15 @@ description: "Avec un compte de formation ou votre propre compte : entrer dans l
 
 Terraform agit sur AWS **en votre nom** : il lui faut une identité et une clé d'accès. Et pour entrer dans la machine, il vous faudra une clé SSH. Cette étape est un **support** : elle se fait une fois, surtout dans la console web d'AWS.
 
-Deux pistes, selon votre accès : suivez **01.1** avec un compte de formation, **01.2** avec votre propre compte, puis tout le monde reprend en **01.3**.
+## 01.1 - Entrer dans un compte de formation
+
+> ℹ️ **Deux pistes.** Votre formateur vous a remis un compte de formation : suivez cette section, puis passez à 01.3. Vous utilisez votre propre compte AWS : passez directement à 01.2.
 
 Dans tout le lab, **votre nom** désigne votre identifiant, en minuscules, sans espace : sur un compte de formation, votre nom d'utilisateur AWS ; sur votre compte, un nom court de votre choix, `alice` par exemple. Plusieurs apprenants partagent parfois le même compte : chaque chose que vous créez portera ce nom.
 
-## 01.1 - Entrer dans un compte de formation
+> ⚠️ **Avant de continuer : récupérez vos accès.** Un compte de formation ne s'utilise qu'avec les quatre accès ci-dessous, que votre formateur vous remet. S'il vous en manque un, demandez-le avant d'aller plus loin : sans clé d'accès, Terraform ne peut rien faire, et sans clé SSH, vous n'entrerez pas dans la machine.
 
-Votre formateur vous a remis :
+Les accès d'un compte de formation :
 
 | Élément | Exemple | À quoi il sert |
 |---|---|---|
@@ -30,7 +32,7 @@ Le compte est partagé par le groupe : vous y verrez peut-être les machines des
 
 ## 01.2 - Préparer votre propre compte AWS
 
-> ⚠️ **Votre compte, votre facture.** Tout ce que vous créez est facturé à votre carte au-delà de l'offre gratuite. Posez l'alerte ci-dessous avant toute chose, et allez jusqu'à l'étape 06.
+> ⚠️ **Attention : avez-vous un compte de formation ?** 01.1 vous a proposé d'utiliser un compte de formation. Si c'est votre cas, cette section ne vous concerne pas : passez à 01.3. Sinon, vous préparez ici votre propre compte, et tout ce que vous y créez est facturé à votre carte au-delà de l'offre gratuite : posez l'alerte ci-dessous avant toute chose, et allez jusqu'à l'étape 06, qui détruit tout.
 
 Connectez-vous à la [console AWS](https://console.aws.amazon.com/) avec le compte qui l'a créé, le compte **root**, et choisissez la région **Europe (Paris)**, `eu-west-3`, dans le sélecteur en haut à droite.
 

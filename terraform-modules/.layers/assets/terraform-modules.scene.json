@@ -31,16 +31,16 @@
    "id": "a-root",
    "kind": "layer",
    "at": [
-    -11,
+    -8.5,
     0
    ],
    "tone": "v",
    "size": [
+    9.5,
     11,
-    9,
     1
    ],
-   "title": "dossier où l'on lance terraform",
+   "title": "où l'on lance terraform",
    "sub": "module racine"
   },
   {
@@ -48,76 +48,76 @@
    "kind": "node",
    "at": [
     0,
-    -1.5
+    -0.5
    ],
    "tone": "n",
    "size": [
-    9,
+    8,
     2.4,
     1
    ],
    "in": "a-root",
-   "title": "main.tf, providers.tf"
+   "title": "main.tf"
   },
   {
    "id": "a-root-call",
    "kind": "node",
    "at": [
     0,
-    2
+    3
    ],
-   "tone": "y",
+   "tone": "n",
    "size": [
-    9,
+    8,
     2.4,
     1
    ],
    "in": "a-root",
-   "title": "module \"photos\""
+   "title": "module \"accueil\""
   },
   {
    "id": "a-mod",
    "kind": "layer",
    "at": [
-    10,
+    8.5,
     0
    ],
    "tone": "n",
    "size": [
+    9.5,
     11,
-    9,
     1
    ],
-   "title": "modules/stockage",
-   "sub": "un module"
+   "title": "modules/fichier",
+   "sub": "un module enfant"
   },
   {
    "id": "a-mod-f",
    "kind": "node",
    "at": [
     0,
-    -1.5
+    -0.5
    ],
    "tone": "b",
    "size": [
-    9,
+    8,
     2.4,
     1
    ],
    "in": "a-mod",
    "title": "main.tf",
-   "sub": "les ressources"
+   "sub": "la ressource"
   },
   {
    "id": "a-mod-io",
    "kind": "node",
    "at": [
     0,
-    2
+    3
    ],
    "tone": "n",
    "size": [
-    9,
+    8,
     2.4,
     1
    ],
@@ -128,95 +128,80 @@
    "id": "b-in1",
    "kind": "node",
    "at": [
-    -13,
-    -3
+    -12,
+    -1.5
    ],
    "tone": "i",
    "size": [
-    7.5,
+    7,
     2.4,
     1
    ],
-   "title": "name",
-   "sub": "variable"
+   "title": "nom",
+   "sub": "variable, obligatoire"
   },
   {
    "id": "b-in2",
    "kind": "node",
    "at": [
-    -13,
-    1.5
+    -12,
+    2.5
    ],
    "tone": "i",
    "size": [
-    7.5,
+    7,
     2.4,
     1
    ],
-   "title": "versioning",
-   "sub": "variable"
+   "title": "texte",
+   "sub": "variable, par défaut"
   },
   {
    "id": "b-mod",
    "kind": "layer",
    "at": [
     0,
-    -0.75
+    0.5
    ],
    "tone": "n",
    "size": [
-    11,
+    10,
     8,
     1
    ],
-   "title": "modules/stockage"
+   "title": "modules/fichier"
   },
   {
-   "id": "b-res1",
+   "id": "b-res",
    "kind": "node",
    "at": [
     0,
-    -1.5
+    1
    ],
    "tone": "b",
    "size": [
-    9,
-    2.4,
+    8.5,
+    2.6,
     1
    ],
    "in": "b-mod",
-   "title": "aws_s3_bucket"
-  },
-  {
-   "id": "b-res2",
-   "kind": "node",
-   "at": [
-    0,
-    2
-   ],
-   "tone": "b",
-   "size": [
-    9,
-    2.4,
-    1
-   ],
-   "in": "b-mod",
-   "title": "aws_s3_bucket_versioning"
+   "title": "local_file \"page\"",
+   "sub": "écrit <nom>.txt"
   },
   {
    "id": "b-out",
    "kind": "node",
    "at": [
-    13,
-    -0.75
+    12,
+    0.5
    ],
    "tone": "g",
    "size": [
-    7.5,
+    7,
     2.4,
     1
    ],
-   "title": "arn",
+   "title": "chemin",
    "sub": "output"
   },
   {
@@ -224,12 +209,12 @@
    "kind": "layer",
    "at": [
     -10,
-    0
+    0.5
    ],
    "tone": "v",
    "size": [
-    12,
     10,
+    11,
     1
    ],
    "title": "module racine"
@@ -239,57 +224,57 @@
    "kind": "node",
    "at": [
     0,
-    -2
+    -0.5
    ],
    "tone": "n",
    "size": [
-    10,
+    8.5,
     2.6,
     1
    ],
    "in": "c-root",
-   "title": "module \"photos\"",
-   "sub": "name = \"photos\""
+   "title": "module \"accueil\"",
+   "sub": "nom = \"accueil\""
   },
   {
    "id": "c-call2",
    "kind": "node",
    "at": [
     0,
-    2.5
+    3
    ],
    "tone": "n",
    "size": [
-    10,
+    8.5,
     2.6,
     1
    ],
    "in": "c-root",
-   "title": "module \"factures\"",
-   "sub": "name = \"factures\""
+   "title": "module \"contact\"",
+   "sub": "nom = \"contact\""
   },
   {
    "id": "c-mod",
    "kind": "node",
    "at": [
-    5,
-    0
+    1.5,
+    0.5
    ],
    "tone": "n",
    "size": [
-    8,
+    7.5,
     2.6,
     1
    ],
-   "title": "modules/stockage",
+   "title": "modules/fichier",
    "sub": "écrit une fois"
   },
   {
    "id": "c-b1",
    "kind": "node",
    "at": [
-    15,
-    -2.5
+    11.5,
+    -2
    ],
    "tone": "b",
    "size": [
@@ -297,14 +282,14 @@
     2.4,
     1
    ],
-   "title": "bucket photos"
+   "title": "accueil.txt"
   },
   {
    "id": "c-b2",
    "kind": "node",
    "at": [
-    15,
-    2.5
+    11.5,
+    3
    ],
    "tone": "b",
    "size": [
@@ -312,7 +297,7 @@
     2.4,
     1
    ],
-   "title": "bucket factures"
+   "title": "contact.txt"
   }
  ],
  "steps": [
@@ -360,7 +345,7 @@
        "tone": "n"
       }
      ],
-     "say": "Un autre dossier de fichiers `.tf`, ici `modules/stockage`, est un **module enfant**."
+     "say": "Un autre dossier de fichiers `.tf`, ici `modules/fichier`, est un **module enfant**."
     },
     {
      "do": "wait",
@@ -369,7 +354,10 @@
     {
      "do": "scene",
      "show": [
-      "a-root-call"
+      {
+       "id": "a-root-call",
+       "tone": "y"
+      }
      ],
      "link": [
       {
@@ -377,7 +365,7 @@
        "to": "a-mod"
       }
      ],
-     "say": "Le module racine l'**appelle** par un bloc `module` : ses ressources entrent dans le plan."
+     "say": "Le module racine l'**appelle** par un bloc `module` : sa ressource entre dans le plan."
     },
     {
      "do": "wait",
@@ -394,15 +382,9 @@
    ],
    "show": [
     "b-mod",
-    "b-res1",
-    "b-res2"
+    "b-res"
    ],
-   "links": [
-    {
-     "from": "b-res1",
-     "to": "b-res2"
-    }
-   ],
+   "links": [],
    "script": [
     {
      "do": "wait",
@@ -412,15 +394,11 @@
      "do": "scene",
      "set": [
       {
-       "id": "b-res1",
-       "tone": "y"
-      },
-      {
-       "id": "b-res2",
+       "id": "b-res",
        "tone": "y"
       }
      ],
-     "say": "Le module crée ses ressources, sans rien savoir de qui l'appelle."
+     "say": "Le module écrit une page, sans rien savoir de qui l'appelle."
     },
     {
      "do": "wait",
@@ -441,24 +419,20 @@
      "link": [
       {
        "from": "b-in1",
-       "to": "b-res1"
+       "to": "b-res"
       },
       {
        "from": "b-in2",
-       "to": "b-res2"
+       "to": "b-res"
       }
      ],
      "set": [
       {
-       "id": "b-res1",
-       "tone": "b"
-      },
-      {
-       "id": "b-res2",
+       "id": "b-res",
        "tone": "b"
       }
      ],
-     "say": "Ce qui change d'un appel à l'autre entre par ses **variables**."
+     "say": "Le nom et le texte de la page entrent par ses **variables**."
     },
     {
      "do": "wait",
@@ -474,7 +448,7 @@
      ],
      "link": [
       {
-       "from": "b-res1",
+       "from": "b-res",
        "to": "b-out"
       }
      ],
@@ -488,7 +462,7 @@
        "tone": "i"
       }
      ],
-     "say": "Ce que l'appelant doit connaître sort par ses **outputs** ; le reste reste caché."
+     "say": "Le chemin du fichier sort par un **output** ; le reste reste caché dans le module."
     },
     {
      "do": "wait",
@@ -501,7 +475,7 @@
    "label": "Appeler",
    "title": "Un module écrit une fois, appelé deux fois",
    "body": [
-    "Chaque appel est une copie indépendante."
+    "Chaque appel a sa propre ressource."
    ],
    "show": [
     "c-root",
@@ -547,8 +521,8 @@
      ],
      "label": "apply",
      "explain": [
-      "L'appel photos passe ses valeurs…",
-      "…le module crée un bucket photos."
+      "L'appel accueil passe ses valeurs…",
+      "…le module écrit accueil.txt."
      ]
     },
     {
@@ -576,7 +550,7 @@
        "tone": "n"
       }
      ],
-     "say": "Un **second appel** du même module, avec d'autres valeurs : un second bucket, sans recopier de code."
+     "say": "Un **second appel** du même module, avec un autre nom : un second fichier, sans recopier de code."
     },
     {
      "do": "wait",
@@ -598,7 +572,7 @@
        "tone": "y"
       }
      ],
-     "say": "Dans le state, chaque copie a son adresse : `module.photos…` et `module.factures…`."
+     "say": "Dans le state, chaque appel a son adresse : `module.accueil…` et `module.contact…`."
     },
     {
      "do": "wait",

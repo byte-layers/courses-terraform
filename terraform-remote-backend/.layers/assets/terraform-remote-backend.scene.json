@@ -199,6 +199,406 @@
     1
    ],
    "title": "infrastructure"
+  },
+  {
+   "id": "c-tf",
+   "kind": "node",
+   "at": [
+    0,
+    -6
+   ],
+   "tone": "n",
+   "size": [
+    12,
+    2.6,
+    1
+   ],
+   "title": "terraform { backend \"…\" }",
+   "sub": "un mot choisit la famille"
+  },
+  {
+   "id": "c-code",
+   "kind": "layer",
+   "at": [
+    -11,
+    2.5
+   ],
+   "tone": "v",
+   "size": [
+    10,
+    10,
+    1
+   ],
+   "title": "dans la plateforme de code"
+  },
+  {
+   "id": "c-http",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "in": "c-code",
+   "title": "http : GitLab",
+   "sub": "verrou par l'API de GitLab"
+  },
+  {
+   "id": "c-cloud",
+   "kind": "layer",
+   "at": [
+    0,
+    2.5
+   ],
+   "tone": "g",
+   "size": [
+    10,
+    10,
+    1
+   ],
+   "title": "dans le stockage d'un cloud"
+  },
+  {
+   "id": "c-s3",
+   "kind": "node",
+   "at": [
+    0,
+    -1.4
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.2,
+    1
+   ],
+   "in": "c-cloud",
+   "title": "s3 : AWS, MinIO…",
+   "sub": "fichier de verrou"
+  },
+  {
+   "id": "c-az",
+   "kind": "node",
+   "at": [
+    0,
+    1.1
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.2,
+    1
+   ],
+   "in": "c-cloud",
+   "title": "azurerm : Azure Blob",
+   "sub": "bail sur le blob"
+  },
+  {
+   "id": "c-gcs",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.2,
+    1
+   ],
+   "in": "c-cloud",
+   "title": "gcs : Google Cloud",
+   "sub": "fichier de verrou"
+  },
+  {
+   "id": "c-hcp",
+   "kind": "layer",
+   "at": [
+    11,
+    2.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    10,
+    1
+   ],
+   "title": "un service dédié"
+  },
+  {
+   "id": "c-tfc",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "in": "c-hcp",
+   "title": "cloud : HCP Terraform",
+   "sub": "verrou et plans à distance"
+  },
+  {
+   "id": "d-code",
+   "kind": "node",
+   "at": [
+    -11,
+    -3
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    3,
+    1
+   ],
+   "title": "backend \"s3\" { }",
+   "sub": "providers.tf : vide ou incomplet"
+  },
+  {
+   "id": "d-var",
+   "kind": "node",
+   "at": [
+    -11,
+    3
+   ],
+   "tone": "r",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "title": "bucket = var.nom",
+   "sub": "refusé : pas de variable ici"
+  },
+  {
+   "id": "d-hcl",
+   "kind": "node",
+   "at": [
+    -11,
+    3
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    3,
+    1
+   ],
+   "title": "backend.hcl",
+   "sub": "bucket, key, region"
+  },
+  {
+   "id": "d-init",
+   "kind": "node",
+   "at": [
+    2,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    3,
+    1
+   ],
+   "title": "terraform init",
+   "sub": "-backend-config=backend.hcl"
+  },
+  {
+   "id": "d-be",
+   "kind": "node",
+   "at": [
+    13,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    7.5,
+    3,
+    1
+   ],
+   "title": "backend",
+   "sub": "complet"
+  },
+  {
+   "id": "e-rec",
+   "kind": "node",
+   "at": [
+    -11,
+    -2.5
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    2.8,
+    1
+   ],
+   "title": "recette",
+   "sub": "backend.hcl : …/recette"
+  },
+  {
+   "id": "e-prod",
+   "kind": "node",
+   "at": [
+    -11,
+    3
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    2.8,
+    1
+   ],
+   "title": "production",
+   "sub": "backend.hcl : …/production"
+  },
+  {
+   "id": "e-be",
+   "kind": "layer",
+   "at": [
+    7,
+    0.25
+   ],
+   "tone": "n",
+   "size": [
+    12,
+    10,
+    1
+   ],
+   "title": "un backend distant"
+  },
+  {
+   "id": "e-s1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.6
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "e-be",
+   "title": "state recette"
+  },
+  {
+   "id": "e-s2",
+   "kind": "node",
+   "at": [
+    0,
+    2.9
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "e-be",
+   "title": "state production"
+  },
+  {
+   "id": "f-git",
+   "kind": "layer",
+   "at": [
+    -10,
+    0.25
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    10,
+    1
+   ],
+   "title": "dans Git"
+  },
+  {
+   "id": "f-code",
+   "kind": "node",
+   "at": [
+    0,
+    -0.6
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "in": "f-git",
+   "title": "providers.tf"
+  },
+  {
+   "id": "f-hcl",
+   "kind": "node",
+   "at": [
+    0,
+    2.9
+   ],
+   "tone": "i",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "in": "f-git",
+   "title": "backend.hcl",
+   "sub": "adresses, noms : pas de secret"
+  },
+  {
+   "id": "f-env",
+   "kind": "node",
+   "at": [
+    3,
+    -5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.8,
+    1
+   ],
+   "title": "variable d'environnement",
+   "sub": "le jeton, la clé secrète"
+  },
+  {
+   "id": "f-init",
+   "kind": "node",
+   "at": [
+    3,
+    2
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "title": "terraform init"
+  },
+  {
+   "id": "f-state",
+   "kind": "node",
+   "at": [
+    14,
+    2
+   ],
+   "tone": "b",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "state",
+   "sub": "lui aussi un secret"
   }
  ],
  "steps": [
@@ -407,6 +807,410 @@
       }
      ],
      "say": "L'apply d'Alice fini, le verrou est levé : Karim relance, sur un state à jour."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "families",
+   "label": "Les familles",
+   "title": "Où ranger le state : trois familles",
+   "body": [
+    "Le mot du bloc backend choisit où vit le state, et comment il se verrouille."
+   ],
+   "show": [
+    "c-tf"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-tf",
+       "tone": "y"
+      }
+     ],
+     "say": "Le bloc `backend` porte un mot : il choisit **où** vit le state."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-code",
+      "c-http"
+     ],
+     "link": [
+      {
+       "from": "c-tf",
+       "to": "c-http"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-tf",
+       "tone": "n"
+      }
+     ],
+     "say": "Dans la **plateforme de code** : GitLab range les states de chaque projet."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-cloud",
+      "c-s3",
+      "c-az",
+      "c-gcs"
+     ],
+     "link": [
+      {
+       "from": "c-tf",
+       "to": "c-cloud"
+      }
+     ],
+     "say": "Dans le **stockage d'un cloud** : un bucket ou un conteneur, avec son verrou."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-hcp",
+      "c-tfc"
+     ],
+     "link": [
+      {
+       "from": "c-tf",
+       "to": "c-tfc"
+      }
+     ],
+     "say": "Ou un **service dédié** : HCP Terraform range le state et lance aussi les plans."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-http",
+       "tone": "y"
+      }
+     ],
+     "say": "On prend souvent celui de la plateforme déjà là : le code est dans GitLab, le state aussi."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "partial",
+   "label": "Lu en premier",
+   "title": "Le bloc backend est lu avant tout le reste",
+   "body": [
+    "Ce qui change d'un environnement à l'autre se donne à l'init."
+   ],
+   "show": [
+    "d-code"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-code",
+       "tone": "y"
+      }
+     ],
+     "say": "Le bloc `backend` est lu **à l'init**, avant les variables."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-var"
+     ],
+     "set": [
+      {
+       "id": "d-code",
+       "tone": "n"
+      }
+     ],
+     "say": "Une variable y est donc **refusée**."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "d-var"
+     ],
+     "show": [
+      {
+       "id": "d-hcl",
+       "tone": "y"
+      }
+     ],
+     "say": "Les réglages vont dans un fichier à part, `backend.hcl`."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-init",
+      {
+       "id": "d-be",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "d-code",
+       "to": "d-init"
+      },
+      {
+       "from": "d-hcl",
+       "to": "d-init"
+      },
+      {
+       "from": "d-init",
+       "to": "d-be"
+      }
+     ],
+     "set": [
+      {
+       "id": "d-hcl",
+       "tone": "n"
+      }
+     ],
+     "say": "`terraform init -backend-config` **assemble** les deux : c'est une configuration partielle."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "label": "Plusieurs states",
+   "title": "Un backend, plusieurs states",
+   "body": [
+    "Chaque environnement a son state, sous son propre nom."
+   ],
+   "show": [
+    "e-be",
+    "e-rec"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-be",
+       "tone": "y"
+      }
+     ],
+     "say": "Le **backend** est l'endroit ; le **state** est ce qui y est rangé."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "e-s1",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "e-rec",
+       "to": "e-s1"
+      }
+     ],
+     "set": [
+      {
+       "id": "e-be",
+       "tone": "n"
+      }
+     ],
+     "say": "La recette range son state sous **son nom**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-prod",
+      {
+       "id": "e-s2",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "e-prod",
+       "to": "e-s2"
+      }
+     ],
+     "set": [
+      {
+       "id": "e-s1",
+       "tone": "b"
+      }
+     ],
+     "say": "La production, dans le **même** backend, sous un autre nom."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-s2",
+       "tone": "b"
+      },
+      {
+       "id": "e-rec",
+       "tone": "y"
+      }
+     ],
+     "say": "Un `destroy` de la recette ne lit que **son** state : la production n'y est pas."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "secrets",
+   "label": "Les secrets",
+   "title": "Les secrets restent hors des fichiers",
+   "body": [
+    "Le fichier de backend se versionne ; le jeton, jamais."
+   ],
+   "show": [
+    "f-git",
+    "f-code",
+    "f-hcl"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-hcl",
+       "tone": "y"
+      }
+     ],
+     "say": "Le code et `backend.hcl` vont dans Git : **aucun secret** dedans."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "f-env",
+       "tone": "y"
+      },
+      "f-init"
+     ],
+     "link": [
+      {
+       "from": "f-hcl",
+       "to": "f-init"
+      },
+      {
+       "from": "f-env",
+       "to": "f-init"
+      }
+     ],
+     "set": [
+      {
+       "id": "f-hcl",
+       "tone": "n"
+      }
+     ],
+     "say": "Le jeton ou la clé arrivent par une **variable d'environnement**, au moment de l'init."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "f-state",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "f-init",
+       "to": "f-state"
+      }
+     ],
+     "set": [
+      {
+       "id": "f-env",
+       "tone": "n"
+      }
+     ],
+     "say": "Le **state** lui-même contient des mots de passe : ses droits se règlent comme ceux d'un coffre."
     },
     {
      "do": "wait",
