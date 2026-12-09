@@ -79,7 +79,7 @@ lesson: assets/terraform-modules.scene.json
 step: call
 ```
 
-Le module racine l'appelle par un bloc **`module`**. Ce bloc porte un nom, libre, choisi par l'appelant : le préfixer par le module appelé, `fichier_accueil`, dit d'un coup d'œil ce que fait l'appel. Viennent ensuite la **`source`**, le chemin du dossier du module, puis une valeur pour chaque variable. Le même module s'appelle deux fois, avec d'autres valeurs :
+Pour utiliser `modules/fichier`, le module racine l'appelle par un bloc **`module`**. Ce bloc porte un nom, libre, choisi par l'appelant : le préfixer par le module appelé, `fichier_accueil`, dit d'un coup d'œil ce que fait l'appel. Viennent ensuite la **`source`**, le chemin du dossier du module, puis une valeur pour chaque variable. Le même module s'appelle deux fois, avec d'autres valeurs :
 
 ```hcl
 # main.tf du module racine

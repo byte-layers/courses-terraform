@@ -112,7 +112,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: novar
 ```
 
-`terraform init` lit le bloc `backend` **en premier**, avant de connaître les variables. Écrire `bucket = var.nom` dans ce bloc arrête l'init :
+Pour choisir le bucket du state, on aimerait écrire une variable dans le bloc `backend` : `bucket = var.nom`. Ce n'est pas possible. Le bloc `backend` est lu par `terraform init`, **en premier**, avant que Terraform connaisse les variables : `var.nom` n'existe pas encore, et l'init s'arrête :
 
 ```text
 Error: Variables not allowed
@@ -127,7 +127,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: partial
 ```
 
-Or le nom du bucket ou du state change souvent d'un environnement à l'autre : c'est justement là qu'on voudrait une variable. Ces valeurs vont donc dans un fichier à part, donné à l'init : c'est une **configuration partielle**. Dans le code, le bloc ne garde que ce qui ne change jamais, ici le verrou :
+Le nom du bucket ou du state change pourtant souvent d'un environnement à l'autre : c'est justement là qu'on voudrait une variable. Faute de variable, ces valeurs vont dans un fichier à part, donné à l'init : c'est une **configuration partielle**. Dans le code, le bloc ne garde que ce qui ne change jamais, ici le verrou :
 
 ```hcl
 # providers.tf
