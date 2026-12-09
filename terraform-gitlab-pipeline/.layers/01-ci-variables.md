@@ -20,7 +20,7 @@ Dans votre projet GitLab : **Settings**, puis **CI/CD**, section **Variables**, 
 
 Pour chacune, **décochez Protect variable** : une variable protégée n'est donnée qu'aux branches protégées, et la branche `dev` ne l'est pas.
 
-<!-- capture: Settings > CI/CD > Variables, les quatre variables, les deux clés AWS masquées -->
+![Settings > CI/CD > Variables : les quatre variables ; les deux clés AWS sont Masked, la secrète aussi Hidden](assets/pl-01-variables.png)
 
 > ⚖️ **Remarque.** En équipe, on protège `dev` et `main`, et on garde les variables protégées : seules ces branches reçoivent les clés. Mieux encore, le pipeline s'authentifie auprès d'AWS par **OIDC**, avec un rôle et des clés temporaires, sans clé permanente à ranger.
 
@@ -30,7 +30,7 @@ Pour chacune, **décochez Protect variable** : une variable protégée n'est don
 
 Un job est exécuté par un **runner**. Sur gitlab.com, les **runners partagés** de GitLab (appelés *instance runners* dans l'interface) sont actifs par défaut : **Settings**, **CI/CD**, section **Runners**, l'interrupteur **Turn on instance runners for this project** est allumé. Un compte neuf doit parfois valider son identité avant de pouvoir s'en servir ; GitLab le demande au premier pipeline.
 
-<!-- capture: Settings > CI/CD > Runners, instance runners activés pour le projet -->
+![Settings > CI/CD > Runners, onglet Instance : l'interrupteur Turn on instance runners allumé, un runner d'instance en ligne (ici sur une instance GitLab locale)](assets/pl-01-runners.png)
 
 > ℹ️ **Rappel : qui exécute vos jobs.** Un runner partagé est une machine de GitLab, partagée avec d'autres projets : rien à installer, mais des minutes comptées et vos clés AWS qui transitent par une machine qui n'est pas à vous. Pour vos propres projets et vos déploiements, un **runner à vous**, sur une machine que vous gérez, est conseillé. Pour aller plus loin : le bit [Les runners : qui exécute vos pipelines](https://byte-layers.com/fr/bits/gitlab-runner) compare les deux ; [Où installer un runner, quel executor choisir](https://byte-layers.com/fr/bits/runner-executors) et [Régler un runner](https://byte-layers.com/fr/bits/runner-configuration) aident à choisir et à régler ; le lab [Un runner GitLab sur son poste](https://byte-layers.com/fr/labs/gitlab-runner-local) en installe un.
 

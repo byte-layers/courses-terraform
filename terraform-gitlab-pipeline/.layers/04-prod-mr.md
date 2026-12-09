@@ -11,7 +11,7 @@ description: "Fusionner dev dans main par une merge request, lire le plan de pro
 
 Dans votre projet GitLab, **Code**, puis **Merge requests**, **New merge request** : source `dev`, cible `main`. Relisez l'onglet **Changes** : `.gitlab-ci.yml`, et peut-être quelques `.tf` réalignés par `terraform fmt`. Puis **Merge**, en décochant **Delete source branch** : la branche `dev` sert encore.
 
-<!-- capture: la merge request dev vers main, onglet Changes avec .gitlab-ci.yml -->
+![La merge request de dev vers main, onglet Changes : le fichier .gitlab-ci.yml ajouté](assets/pl-mr-changes.png)
 
 La fusion crée un commit sur `main`, et ce commit lance un pipeline : la première règle de `workflow:rules` donne `TF_ENV: prod`.
 
@@ -42,7 +42,7 @@ Plan: 2 to add, 0 to change, 0 to destroy.
 
 Puis, comme en dev : ▶ sur **apply**, la `ssh_command` du journal sur votre poste, et ▶ sur **destroy**. Dans *Operate > Environments*, l'environnement `prod` est apparu, puis arrêté.
 
-<!-- capture: Build > Pipelines, le pipeline de main avec apply et destroy réussis -->
+![Le pipeline de main : les quatre jobs réussis, apply et destroy compris](assets/pl-prod-pipeline-done.png)
 
 > ⚖️ **Remarque.** Ici, la même personne pousse, relit et applique. En équipe, on protège `main` (**Settings > Repository > Protected branches**) : rien n'y arrive sans merge request approuvée. On affiche aussi le résumé du plan **dans la merge request**, avant la fusion, pour qu'il soit relu avec le code ; GitLab le fait avec un rapport `terraform` dans les artefacts.
 
@@ -53,8 +53,6 @@ Puis, comme en dev : ▶ sur **apply**, la `ssh_command` du journal sur votre po
 Les machines sont détruites ; restent des secrets qui ne servent plus. Dans **Settings > CI/CD > Variables**, supprimez `AWS_ACCESS_KEY_ID` et `AWS_SECRET_ACCESS_KEY`. Dans votre profil, **Edit profile**, **Personal access tokens** : révoquez (**Revoke**) le jeton créé pour le state.
 
 Dans la console AWS, **EC2**, **Instances**, filtrez sur votre nom : aucune machine `Running`. **Security Groups** : aucun groupe `<nom>-dev-ssh` ni `<nom>-prod-ssh`.
-
-<!-- capture: la console EC2, Instances filtrées sur le nom, toutes Terminated -->
 
 ## Récap
 

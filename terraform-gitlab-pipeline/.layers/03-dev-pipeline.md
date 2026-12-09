@@ -29,7 +29,7 @@ cd ~/byte-layers/terraform/aws-gitops && git push -u origin dev
 
 Dans votre projet GitLab, **Build**, puis **Pipelines** : un pipeline vient de démarrer sur `dev`, avec ses quatre stages. `fmt-validate` puis `plan` tournent seuls ; `apply` et `destroy` attendent, avec un bouton ▶.
 
-<!-- capture: Build > Pipelines, le pipeline de dev, fmt-validate et plan réussis, apply et destroy en attente (manuels) -->
+![Le pipeline de dev : fmt-validate et plan réussis, apply et destroy en attente, chacun avec son bouton ▶](assets/pl-dev-pipeline-waiting.png)
 
 > ⚠️ **`fmt-validate` échoue.** Son journal liste les fichiers mal mis en forme : lancez `terraform fmt -recursive` à la racine du projet, enregistrez, poussez. Un pipeline qui ne démarre pas du tout vient souvent d'une erreur dans `.gitlab-ci.yml` : **Build > Pipeline editor** la montre, ligne à ligne.
 
@@ -67,7 +67,7 @@ Saved the plan to: tfplan
 
 C'est ce qu'il faut relire avant de cliquer : **2 to add**, rien à changer, **rien à détruire**. Sur un vrai projet, un `destroy` inattendu dans ce résumé arrête tout. En haut à droite du journal, **Job artifacts** montre `tfplan`, gardé un jour.
 
-<!-- capture: le journal du job plan, le résumé Plan: 2 to add et Saved the plan to: tfplan -->
+![Le journal du job plan : le détail des ressources, puis Plan: 2 to add, 0 to change, 0 to destroy, et l'artefact tfplan envoyé](assets/pl-dev-plan-log.png)
 
 > ⚠️ **`Error: No valid credential sources found`** : les variables `AWS_ACCESS_KEY_ID` et `AWS_SECRET_ACCESS_KEY` manquent au job, ou sont protégées alors que `dev` ne l'est pas. **`No value for required variable "learner"`** : même chose pour `TF_VAR_learner`. Revoyez 01.1, puis **Retry** sur le job.
 
@@ -88,7 +88,7 @@ public_ip = "15.237.…"
 ssh_command = "ssh -i ~/.ssh/alice.pem ec2-user@15.237.…"
 ```
 
-<!-- capture: le journal du job apply, Apply complete! et les outputs -->
+![Le journal du job apply : Apply complete! Resources: 2 added, puis les outputs, dont ssh_command](assets/pl-dev-apply-log.png)
 
 Copiez la `ssh_command` du journal, et lancez-la sur votre poste : le pare-feu est ouvert à votre IP, celle de `TF_VAR_my_ip`. Répondez `yes` à la question sur l'empreinte, puis quittez par `exit`.
 
@@ -101,7 +101,7 @@ Copiez la `ssh_command` du journal, et lancez-la sur votre poste : le pare-feu e
 
 Dans **Operate**, puis **Environments** : l'environnement `dev` existe, avec le dernier déploiement, le job `apply`, et un bouton **Stop** relié au job `destroy`.
 
-<!-- capture: Operate > Environments, l'environnement dev déployé par le job apply -->
+![Operate > Environments : l'environnement dev, déployé par le pipeline](assets/pl-dev-environments.png)
 
 > ⚠️ **`The saved plan is stale`** ou **`Saved plan is stale`** : le state a changé depuis le plan, par un autre pipeline ou un `apply` sur un poste. Un plan enregistré ne s'applique qu'au state qu'il a lu : relancez le pipeline (**Run pipeline** sur `dev`), relisez le nouveau plan, puis appliquez-le.
 
@@ -117,6 +117,6 @@ $ terraform destroy -auto-approve -var-file=$TF_ENV.tfvars
 Destroy complete! Resources: 2 destroyed.
 ```
 
-<!-- capture: le journal du job destroy, Destroy complete! Resources: 2 destroyed -->
+![Le journal du job destroy : Destroy complete! Resources: 2 destroyed](assets/pl-dev-destroy-log.png)
 
 Dans la console AWS, **EC2**, **Instances** : la machine `<nom>-dev` est **Terminated**. Aucune commande Terraform n'a tourné sur votre poste : le code est dans Git, le state dans GitLab, et les commandes dans le pipeline.
