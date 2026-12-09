@@ -29,7 +29,7 @@ cd ~/byte-layers/terraform/aws-gitops && git push -u origin dev
 
 Dans votre projet GitLab, **Build**, puis **Pipelines** : un pipeline vient de démarrer sur `dev`, avec ses quatre stages. `fmt-validate` puis `plan` tournent seuls ; `apply` et `destroy` attendent, avec un bouton ▶.
 
-![Le pipeline de dev : fmt-validate et plan réussis, apply et destroy en attente, chacun avec son bouton ▶](assets/pl-dev-pipeline-waiting.png)
+![Le pipeline de dev sur GitLab CE 19.6.2 : fmt-validate et plan réussis, apply en attente avec son bouton ▶ ; destroy, à droite, attend aussi](assets/pl-dev-pipeline-waiting.png)
 
 > ⚠️ **`fmt-validate` échoue.** Son journal liste les fichiers mal mis en forme : lancez `terraform fmt -recursive` à la racine du projet, enregistrez, poussez. Un pipeline qui ne démarre pas du tout vient souvent d'une erreur dans `.gitlab-ci.yml` : **Build > Pipeline editor** la montre, ligne à ligne.
 
@@ -46,7 +46,7 @@ echo "Le pipeline est sur la branche dev, dans GitLab."
 
 <!-- goal: observe -->
 
-Cliquez sur le job **plan** : son journal est la sortie de `terraform plan`, la même que sur votre poste. Il commence par l'`init`, qui lit le state `dev` dans GitLab, vide depuis le lab précédent :
+Cliquez sur le job **plan** : son journal est la sortie de `terraform plan`, celle de votre poste, en plus courte : `TF_IN_AUTOMATION` retire les conseils destinés à un humain. Il commence par l'`init`, qui lit le state `dev` dans GitLab, vide depuis le lab précédent :
 
 ```text
 $ cd environments/$TF_ENV
@@ -55,14 +55,15 @@ Initializing the backend...
 Successfully configured the backend "http"!
 ```
 
-Puis le plan, et le fichier où il est enregistré :
+Puis le plan, et l'envoi du fichier où il est enregistré :
 
 ```text
   # module.ec2.aws_instance.web will be created
   # module.ec2.aws_security_group.ssh will be created
 Plan: 2 to add, 0 to change, 0 to destroy.
-
-Saved the plan to: tfplan
+...
+Uploading artifacts...
+environments/dev/tfplan: found 1 matching artifact files and directories
 ```
 
 C'est ce qu'il faut relire avant de cliquer : **2 to add**, rien à changer, **rien à détruire**. Sur un vrai projet, un `destroy` inattendu dans ce résumé arrête tout. En haut à droite du journal, **Job artifacts** montre `tfplan`, gardé un jour.
@@ -99,7 +100,7 @@ Copiez la `ssh_command` du journal, et lancez-la sur votre poste : le pare-feu e
 [ec2-user@ip-172-31-… ~]$
 ```
 
-Dans **Operate**, puis **Environments** : l'environnement `dev` existe, avec le dernier déploiement, le job `apply`, et un bouton **Stop** relié au job `destroy`.
+Dans **Operate**, puis **Environments** : l'environnement `dev` existe, avec le dernier déploiement, le job `apply`, et un bouton **Stop** relié au job `destroy` par `on_stop`.
 
 ![Operate > Environments : l'environnement dev, déployé par le pipeline](assets/pl-dev-environments.png)
 
@@ -109,7 +110,7 @@ Dans **Operate**, puis **Environments** : l'environnement `dev` existe, avec le 
 
 <!-- goal: run -->
 
-Dans le pipeline, cliquez ▶ sur **destroy**, ou **Stop** dans *Operate > Environments* : c'est le même job. Il lit le state `dev` dans GitLab et détruit ce qu'il contient :
+Dans le pipeline, cliquez ▶ sur **destroy**, ou **Stop** dans *Operate > Environments* : grâce à `on_stop`, c'est le même job. Il lit le state `dev` dans GitLab et détruit ce qu'il contient :
 
 ```text
 $ terraform destroy -auto-approve -var-file=$TF_ENV.tfvars

@@ -48,6 +48,7 @@ apply:
   when: manual
   environment:
     name: $TF_ENV
+    on_stop: destroy
   script:
     - terraform apply tfplan
     - terraform output

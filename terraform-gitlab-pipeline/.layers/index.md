@@ -46,8 +46,8 @@ flowchart LR
 | 03 | Pousser sur `dev`, lire le plan, appliquer, se connecter, détruire | objectif |
 | 04 | Livrer en prod par une merge request | objectif |
 
-**Niveau** : vous avez écrit un premier pipeline GitLab CI (stages, jobs, `script`, variables), et fait le lab [Ranger le state des environnements dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-backend). Le pipeline vous est donné avec ses clés ; vous remplissez les valeurs marquées `____`.
+**Niveau** : vous avez écrit un premier pipeline GitLab CI (stages, jobs, `script`, variables), comme dans le lab [Créer son premier pipeline GitLab](https://byte-layers.com/fr/labs/gitlab-first-pipeline), et fait le lab [Ranger le state des environnements dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-backend). Le pipeline vous est donné avec ses clés ; vous remplissez les valeurs marquées `____`.
 
 **Ce qu'il faut** : le projet `~/byte-layers/terraform/aws-gitops`, poussé sur votre projet GitLab, avec ses backends `dev` et `prod` déclarés ; votre clé d'accès AWS ; des runners pour exécuter les jobs (01.2).
 
-**Ce que ça coûte** : rien sur un compte de formation ou dans l'offre gratuite, si chaque machine créée est détruite par le job `destroy` ; quelques minutes de runner partagé, comprises dans l'offre gratuite de gitlab.com.
+**Ce que ça coûte** : rien sur un compte de formation ou dans l'offre gratuite, si chaque machine créée est détruite par le job `destroy` ; quelques minutes de runner partagé, que gitlab.com décompte du quota mensuel de son offre gratuite.
