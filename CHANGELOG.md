@@ -2,6 +2,28 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## stacks/terraform-gitops-aws v1 ; terraform-modules v1, terraform-project-layout v1, terraform-remote-backend v2, terraform-aws-ec2 v2, terraform-aws-modules v1, terraform-gitlab-backend v1, terraform-gitlab-pipeline v1 — 2026-12-09
+
+Nouvelle stack « Terraform GitOps avec AWS EC2 », demandée par Boris (contrats validés le 2026-12-08/09) : la machine
+EC2 du lab précédent rangée dans un module, déclinée en `dev` et `prod`, leurs states dans GitLab (backend `http`),
+puis livrée par un pipeline GitLab CI (plan à chaque push, apply et destroy manuels, prod par merge request).
+Terraform 1.17.3, provider aws 6.75.0, GitLab CE 19.6.2.
+
+- **Rejeu complet** des quatre labs, sur un vrai compte AWS (eu-west-3), avec un **utilisateur de formation**
+  créé par l'outil du formateur (`4.aws-intro`) et un GitLab CE local avec runner Docker de projet ; tous les `verify`
+  passent, après chaque série de corrections (étapes touchées rejouées). Le rejeu a trouvé un manque dans l'outil du
+  formateur : `ec2:*` ne donne pas EC2 Instance Connect ; le droit est ajouté à sa politique et prouvé sur une vraie
+  machine. Le pipeline a été rejoué deux fois ; la seconde détruit prod par le bouton **Stop** (`on_stop`).
+- **Relectures notées** `layers-content-review` (grille v6) par des agents neufs : bits 81,7 (modules), 80
+  (layout), 75 (backend distant) ; EC2 86,7 ; modules 76,7 ; state GitLab 68,3 puis 76,7 après corrections ;
+  pipeline 63,3 puis 80 après corrections (`on_stop` ajouté : sans lui, Stop ne lançait pas `destroy`). Les parties
+  modifiées ensuite ont été relues par un agent neuf (un défaut de `verify` trouvé et corrigé en EC2 05).
+- **terraform-aws-ec2 v2** : Instance Connect décrit dans l'ordre des faits, règle complète et droit nécessaire ;
+  les `verify` de 05 acceptent cette entrée ; captures de la console ; remarque sur l'AMI qui change.
+- **terraform-remote-backend v2** : un seul couple dev/prod (texte, quiz, scène), le state exclu par `.gitignore`.
+- Captures prises pendant le rejeu ; les variables CI montrées sont factices.
+- **Non testé** : gitlab.com (runners partagés, validation d'identité, quota de minutes), Windows, OpenTofu.
+
 
 ## terraform-aws-ec2 v1 ; stacks/terraform-essentials v2 — 2026-12-08
 
