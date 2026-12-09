@@ -80,9 +80,9 @@ F=~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml
 [ -f "$F" ] || { echo "Pas de $F."; exit 1; }
 grep -q '____' "$F" && { echo ".gitlab-ci.yml : il reste une valeur ____ à remplir."; exit 1; }
 grep -Eq "\\\$CI_COMMIT_BRANCH == ['\"]main['\"]" "$F" || { echo ".gitlab-ci.yml : la première règle doit tester la branche \"main\"."; exit 1; }
-grep -Eq 'TF_ENV: *dev' "$F" || { echo ".gitlab-ci.yml : la branche dev doit donner TF_ENV: dev."; exit 1; }
+grep -Eq "TF_ENV: *['\"]?dev['\"]?" "$F" || { echo ".gitlab-ci.yml : la branche dev doit donner TF_ENV: dev."; exit 1; }
 grep -Eq 'name: *hashicorp/terraform:[0-9]+\.[0-9]+' "$F" || { echo ".gitlab-ci.yml : l'image doit être hashicorp/terraform:<version>, 1.17 par exemple."; exit 1; }
-grep -Eq 'TF_HTTP_PASSWORD: *\$CI_JOB_TOKEN' "$F" || { echo ".gitlab-ci.yml : TF_HTTP_PASSWORD doit valoir \$CI_JOB_TOKEN."; exit 1; }
+grep -Eq 'TF_HTTP_PASSWORD: *"?\$\{?CI_JOB_TOKEN\}?"?' "$F" || { echo ".gitlab-ci.yml : TF_HTTP_PASSWORD doit valoir \$CI_JOB_TOKEN."; exit 1; }
 echo "Le pipeline sait quel environnement piloter."
 ```
 
@@ -121,6 +121,8 @@ plan:
 ```
 
 `fmt -check -recursive ../..` relit tout le dépôt depuis le dossier de l'environnement : `../..` en remonte à la racine.
+
+> ⚖️ **Le plan enregistré contient vos valeurs.** Le fichier `tfplan` garde les valeurs des variables, secrets compris, et tout membre du projet peut télécharger l'artefact pendant sa durée de vie. Gardez-la courte (`expire_in`), et, en équipe, limitez qui y accède avec **`artifacts:access`**.
 
 📖 [Terraform : plan -out](https://developer.hashicorp.com/terraform/cli/commands/plan#out-filename) · [GitLab : extends](https://docs.gitlab.com/ci/yaml/#extends) · [GitLab : artifacts](https://docs.gitlab.com/ci/yaml/#artifacts)
 
@@ -204,7 +206,7 @@ destroy:
 
 `destroy` n'a pas de plan enregistré : `-auto-approve` répond `yes` à sa place, et c'est le clic sur le bouton qui tient lieu de confirmation.
 
-📖 [GitLab : when manual](https://docs.gitlab.com/ci/jobs/job_control/#create-a-job-that-must-be-run-manually) · [GitLab : environment](https://docs.gitlab.com/ci/yaml/#environment) · [Terraform : apply d'un plan enregistré](https://developer.hashicorp.com/terraform/cli/commands/apply#apply-saved-plan-mode)
+📖 [GitLab : les jobs lancés à la main](https://docs.gitlab.com/ci/jobs/job_control/#create-a-job-that-must-be-run-manually) · [GitLab : environment](https://docs.gitlab.com/ci/yaml/#environment) · [Terraform : apply d'un plan enregistré](https://developer.hashicorp.com/terraform/cli/commands/apply#apply-saved-plan-mode)
 
 ```hint
 `when: manual` dans les deux jobs, et `terraform apply tfplan`.
@@ -243,7 +245,7 @@ destroy:
 ```verify
 F=~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml
 grep -q '____' "$F" && { echo ".gitlab-ci.yml : il reste une valeur ____ à remplir."; exit 1; }
-[ "$(grep -Ec 'when: *manual' "$F")" -ge 2 ] || { echo ".gitlab-ci.yml : apply et destroy doivent être when: manual."; exit 1; }
+[ "$(grep -Ec "when: *['\"]?manual['\"]?" "$F")" -ge 2 ] || { echo ".gitlab-ci.yml : apply et destroy doivent être when: manual."; exit 1; }
 grep -Eq 'terraform apply +tfplan' "$F" || { echo ".gitlab-ci.yml : apply doit appliquer le plan enregistré : terraform apply tfplan."; exit 1; }
 grep -Eq 'needs: *\[ *plan *\]' "$F" || { echo ".gitlab-ci.yml : apply doit avoir needs: [plan], pour recevoir tfplan."; exit 1; }
 grep -Eq 'on_stop: *destroy' "$F" || { echo ".gitlab-ci.yml : l'environment de apply doit avoir on_stop: destroy."; exit 1; }

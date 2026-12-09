@@ -44,7 +44,7 @@ Puis, comme en dev : ▶ sur **apply**, la `ssh_command` du journal sur votre po
 
 ![Le pipeline de main : les quatre jobs réussis, apply et destroy compris](assets/pl-prod-pipeline-done.png)
 
-> ⚖️ **Remarque.** Ici, la même personne pousse, relit et applique. En équipe, on protège `main` (**Settings > Repository > Protected branches**) : rien n'y arrive sans merge request approuvée. On affiche aussi le résumé du plan **dans la merge request**, avant la fusion, pour qu'il soit relu avec le code ; GitLab le fait avec un rapport `terraform` dans les artefacts.
+> ⚖️ **Remarque.** Ici, la même personne pousse, relit et applique. En équipe, `main`, déjà protégée par GitLab contre le push direct, n'accepte en plus que des merge requests **approuvées** (règles d'approbation, **Settings > Merge requests**). On affiche aussi le résumé du plan **dans la merge request**, avant la fusion, pour qu'il soit relu avec le code ; GitLab le fait avec un rapport `terraform` dans les artefacts.
 
 ## 04.3 - Faire le ménage
 

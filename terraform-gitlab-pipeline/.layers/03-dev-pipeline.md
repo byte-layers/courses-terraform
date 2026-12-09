@@ -120,4 +120,4 @@ Destroy complete! Resources: 2 destroyed.
 
 ![Le journal du job destroy : Destroy complete! Resources: 2 destroyed](assets/pl-dev-destroy-log.png)
 
-Dans la console AWS, **EC2**, **Instances** : la machine `<nom>-dev` est **Terminated**. Aucune commande Terraform n'a tourné sur votre poste : le code est dans Git, le state dans GitLab, et les commandes dans le pipeline.
+Dans la console AWS, **EC2**, **Instances** : la machine `<nom>-dev` est **Terminated**. Aucune commande qui touche l'infrastructure n'a tourné sur votre poste : le code est dans Git, le state dans GitLab, et les commandes dans le pipeline.
