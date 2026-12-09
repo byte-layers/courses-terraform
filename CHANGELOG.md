@@ -2,6 +2,13 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## terraform-aws-modules v2, terraform-gitlab-backend v2, terraform-gitlab-pipeline v2 — 2026-12-09
+
+**Forme seule**, sur un retour de Boris : le dossier `~/byte-layers/terraform/aws-gitops` n'était présenté nulle part.
+Le lab modules dit ce que veut dire son nom ; « Ce qu'il faut » des labs backend et pipeline, et l'étape 02 du
+pipeline, disent quel lab le construit et lequel le pousse sur GitLab, avec les liens. Aucun geste changé :
+`layers-check --strict`, relecture des seules parties modifiées par un agent neuf, pas de rejeu.
+
 ## stacks/terraform-gitops-aws v1 ; terraform-modules v1, terraform-project-layout v1, terraform-remote-backend v2, terraform-aws-ec2 v2, terraform-aws-modules v1, terraform-gitlab-backend v1, terraform-gitlab-pipeline v1 — 2026-12-09
 
 Nouvelle stack « Terraform GitOps avec AWS EC2 », demandée par Boris (contrats validés le 2026-12-08/09) : la machine

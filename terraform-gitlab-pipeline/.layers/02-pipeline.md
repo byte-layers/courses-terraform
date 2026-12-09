@@ -15,6 +15,8 @@ Les jobs tournent dans l'image officielle de Terraform. Son point d'entrée est 
 
 Le state est dans GitLab : le job y accède avec les deux variables que vous avez exportées en 02.3 du lab précédent, `TF_HTTP_USERNAME` et `TF_HTTP_PASSWORD`, mais avec d'autres valeurs : l'identifiant `gitlab-ci-token` et le **jeton du job**, que GitLab crée pour chaque job, révoque à sa fin, et donne au job dans une variable prédéfinie.
 
+Le pipeline se range à la racine du dépôt : le dossier `aws-gitops` que vous avez poussé sur GitLab dans le lab [Ranger le state des environnements dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-backend).
+
 🚧 **À compléter** : créez `~/byte-layers/terraform/aws-gitops/.gitlab-ci.yml` avec ce contenu, et remplacez chaque `____`.
 
 ```yaml

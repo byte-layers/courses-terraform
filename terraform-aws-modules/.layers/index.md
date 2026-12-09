@@ -29,7 +29,7 @@ contract:
   validated_on: 2026-12-09
 ---
 
-La machine du lab [Créer une machine EC2 gratuite avec Terraform](https://byte-layers.com/fr/labs/terraform-aws-ec2) vit dans un seul dossier, avec un seul state. Pour l'avoir en **dev** et en **prod**, on ne recopie pas ses fichiers : on la range dans un **module**, que chaque environnement appelle avec ses propres valeurs. C'est l'organisation présentée dans le bit [Organiser un projet Terraform](https://byte-layers.com/fr/bits/terraform-project-layout), et le dossier que les labs suivants mettront dans GitLab, puis dans un pipeline.
+La machine du lab [Créer une machine EC2 gratuite avec Terraform](https://byte-layers.com/fr/labs/terraform-aws-ec2) vit dans un seul dossier, avec un seul state. Pour l'avoir en **dev** et en **prod**, on ne recopie pas ses fichiers : on la range dans un **module**, que chaque environnement appelle avec ses propres valeurs. C'est l'organisation présentée dans le bit [Organiser un projet Terraform](https://byte-layers.com/fr/bits/terraform-project-layout).
 
 | Étape | Ce que vous faites | Rôle |
 |---|---|---|
@@ -44,4 +44,4 @@ La machine du lab [Créer une machine EC2 gratuite avec Terraform](https://byte-
 
 **Ce que ça coûte** : quelques centimes au plus, rien dans l'offre gratuite, si vous allez jusqu'au bout : l'étape 04 détruit les deux machines. Sur un compte de formation, c'est le compte du formateur qui paie.
 
-**Vos fichiers** vivent dans `~/byte-layers/terraform/aws-gitops`, le projet que les labs suivants reprennent.
+**Vos fichiers** vivent dans `~/byte-layers/terraform/aws-gitops`. Ce nom dit ce que devient le projet : votre infrastructure AWS, livrée à la fin de la stack en **GitOps**, où le dépôt Git décrit l'infrastructure voulue et un pipeline l'applique. Les labs [Ranger le state des environnements dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-backend) et [Livrer l'infrastructure par un pipeline GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-pipeline) reprennent ce même dossier.
