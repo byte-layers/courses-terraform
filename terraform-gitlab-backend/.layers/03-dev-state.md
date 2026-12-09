@@ -162,7 +162,7 @@ cd ~/byte-layers/terraform/aws-gitops/environments/dev && terraform plan -var-fi
 
 `No changes. Your infrastructure matches the configuration.` : sans fichier local, Terraform sait que la machine existe. Dans votre projet GitLab, **Operate**, puis **Terraform states** : le state `dev` y figure, avec sa date de mise à jour et qui l'a écrit.
 
-<!-- capture: Operate > Terraform states du projet, le state dev, mis à jour à l'instant -->
+![La page Terraform states de GitLab : le state dev, mis à jour par Alice Replay](assets/gb-03-state-dev.png)
 
 > ⚠️ **`HTTP remote state endpoint requires auth`** ou **`401 Unauthorized`** : `TF_HTTP_USERNAME` ou `TF_HTTP_PASSWORD` n'existe pas dans ce terminal, le jeton a expiré, ou il n'a pas la portée `api`. Refaites 02.3 dans ce terminal.
 
@@ -207,7 +207,7 @@ Lock Info:
 
 Le verrou est posé dans **GitLab** : il arrête tout le monde, sur tous les postes, et bientôt le pipeline. Dans **Operate**, **Terraform states**, le state `dev` porte un cadenas.
 
-<!-- capture: Operate > Terraform states, le state dev verrouillé, cadenas -->
+![La page Terraform states de GitLab : le state dev marqué Locked](assets/gb-03-state-locked.png)
 
 Dans le premier terminal, répondez `no` : l'apply s'arrête sans rien changer, et le verrou est levé.
 

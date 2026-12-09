@@ -339,7 +339,7 @@ ssh_command = "ssh -i ~/.ssh/alice.pem ec2-user@15.188.48.175"
 
 Dans la console, **EC2**, puis **Instances**, région de Paris : la machine `<votre nom>-lab` est là, à l'état **Running**.
 
-<!-- capture: la console EC2, liste Instances, la machine <nom>-lab en Running avec son IP publique -->
+![La liste Instances d'EC2 : la machine bl-replay-tf-lab en Running, son IP publique dans le détail](assets/ec2-04-instance.png)
 
 Si l'apply échoue sur `InvalidKeyPair.NotFound`, aucune paire ne porte la valeur de `learner` dans la région de Paris : comparez avec **EC2**, **Key Pairs**. S'il échoue sur `No subnets found for the default VPC`, le VPC par défaut du compte a perdu ses sous-réseaux : dans la console, **VPC**, puis **Subnets**, **Actions**, **Create default subnet**, pour une zone de Paris, puis relancez l'apply.
 

@@ -61,7 +61,7 @@ Quittez la machine, pour revenir sur votre poste :
 exit
 ```
 
-> ℹ️ **SSH bloqué par votre réseau : entrer par la console.** La console d'AWS ouvre un terminal dans votre navigateur, par **EC2 Instance Connect** : **EC2**, **Instances**, cochez votre machine, **Connect**, onglet **EC2 Instance Connect**, utilisateur `ec2-user`, **Connect**. La connexion part alors des adresses d'AWS, pas des vôtres : le security group doit les autoriser. Deux ajouts dans `main.tf`. D'abord cette source de données, qui lit la liste des adresses d'AWS :
+> ℹ️ **SSH bloqué par votre réseau : entrer par la console.** La console d'AWS ouvre un terminal dans votre navigateur, par **EC2 Instance Connect** : **EC2**, **Instances**, cochez votre machine, **Connect**, onglet **In web browser**, option **EC2 Instance Connect**, utilisateur `ec2-user`, **Connect**. Si la console affiche **Unable to verify the host key**, répondez **Yes** : c'est votre machine, créée à l'instant. La connexion part alors des adresses d'AWS, pas des vôtres : le security group doit les autoriser. Deux ajouts dans `main.tf`. D'abord cette source de données, qui lit la liste des adresses d'AWS :
 >
 > ```hcl
 > data "aws_ec2_managed_prefix_list" "instance_connect" {
@@ -70,10 +70,8 @@ exit
 > ```
 >
 > Puis, dans le bloc `aws_security_group`, une seconde règle `ingress` sur le port 22, avec `prefix_list_ids = [data.aws_ec2_managed_prefix_list.instance_connect.id]` à la place de `cidr_blocks`. Lancez ensuite `terraform apply`.
->
-> Puis `prefix_list_ids = [data.aws_ec2_managed_prefix_list.instance_connect.id]` dans la règle, et `terraform apply`.
 
-<!-- capture: le terminal EC2 Instance Connect dans le navigateur, invite ec2-user -->
+![Le terminal EC2 Instance Connect dans le navigateur : l'invite ec2-user et la sortie de grep et df](assets/ec2-05-instance-connect.png)
 
 📖 [EC2 : se connecter avec un client SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) · [EC2 Instance Connect : les adresses à autoriser](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-prerequisites.html)
 

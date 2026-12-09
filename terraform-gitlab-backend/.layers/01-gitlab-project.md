@@ -39,7 +39,7 @@ echo "Le .gitignore garde states, valeurs personnelles et clés hors de Git."
 
 Il vous faut un projet GitLab : créez-en un vide (**New project**, **Create blank project**, sans fichier README), ou prenez un projet existant qui vous appartient : le projet Terraform s'ajoute à côté de ses fichiers, mais le premier push demandera une étape de plus (voir l'indice après `git push`). Dans la suite, c'est **votre projet GitLab**. Sur sa page, le bouton **Code** donne son adresse de clonage, en HTTPS ou en SSH.
 
-<!-- capture: la page d'un projet GitLab vide, bouton Code ouvert sur les adresses de clonage -->
+![Un projet GitLab vide, le bouton Code ouvert sur les adresses Clone with SSH et Clone with HTTP](assets/gb-01-empty-code.png)
 
 Faites du dossier un dépôt Git, sur une branche `main` :
 
@@ -94,6 +94,6 @@ Le push est refusé (`rejected … fetch first`) ? Votre projet GitLab existait 
 
 Rechargez la page de votre projet GitLab : les dossiers `modules` et `environments` y sont, sans aucun state.
 
-<!-- capture: la page du projet GitLab après le push, dossiers modules et environments, fichier .gitignore -->
+![La page du projet GitLab après le push : les dossiers environments et modules/ec2, et le fichier .gitignore](assets/gb-01-pushed.png)
 
 📖 [GitLab : créer un projet](https://docs.gitlab.com/user/project/) · [git push](https://git-scm.com/docs/git-push)

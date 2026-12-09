@@ -22,7 +22,7 @@ Les accès d'un compte de formation :
 
 Ouvrez l'adresse de connexion, entrez votre nom et le mot de passe provisoire, puis choisissez votre mot de passe. En haut à droite, le sélecteur de région : choisissez **Europe (Paris)**, dont le code est **`eu-west-3`**.
 
-<!-- capture: la console AWS d'un compte de formation, sélecteur de région ouvert sur Europe (Paris) -->
+![Le sélecteur de région de la console AWS, ouvert, Paris (eu-west-3) en surbrillance](assets/ec2-01-region.png)
 
 > ℹ️ **Rappel : la région.** Une région est un ensemble de centres de données ; chaque ressource vit dans une seule, et la console n'affiche que celles de la région choisie. Une machine « disparue » est souvent une machine créée dans une autre région.
 
@@ -48,9 +48,9 @@ Connectez-vous à la [console AWS](https://console.aws.amazon.com/) avec l'adres
 | Set permissions | **Attach policies directly**, puis cochez la politique **AmazonEC2FullAccess** |
 | Review and create | **Create user** |
 
-Ouvrez l'utilisateur créé, onglet **Security credentials**, puis **Create access key**. Choisissez le cas **Command Line Interface (CLI)**, cochez la confirmation, puis **Create access key**. AWS affiche l'**access key ID**, qui commence par `AKIA`, et la **secret access key**, montrée une seule fois. Gardez la page ouverte pour 01.3.
+Ouvrez l'utilisateur créé, onglet **Security credentials**, puis **Create access key**. Choisissez le cas **Command Line Interface (CLI)**, cochez la confirmation, **Next**, puis **Create access key**. AWS affiche l'**access key ID**, qui commence par `AKIA`, et la **secret access key**, montrée une seule fois. Gardez la page ouverte pour 01.3.
 
-<!-- capture: la page Retrieve access keys d'IAM, clé secrète masquée -->
+![La page Retrieve access keys d'IAM : l'identifiant de la clé, et la clé secrète masquée derrière Show](assets/ec2-01-access-keys.png)
 
 > ⚖️ **Remarque.** Une clé d'accès sans date de fin et la politique **AmazonEC2FullAccess** sont des raccourcis de lab. En équipe, on se connecte par **IAM Identity Center** (`aws sso login`), avec des clés temporaires, et chaque rôle n'a que les droits dont il a besoin.
 
@@ -109,7 +109,7 @@ Une machine EC2 n'a pas de mot de passe : on y entre avec une **paire de clés**
 
 **Create key pair** télécharge `<votre nom>.pem`. AWS n'en garde aucune copie : perdue, elle ne se récupère pas.
 
-<!-- capture: la page EC2 Key Pairs, la paire à votre nom dans la liste -->
+![La page Key pairs d'EC2, filtrée sur le nom : la paire bl-replay-tf, de type rsa](assets/ec2-01-key-pairs.png)
 
 Dans les deux cas, rangez le fichier dans `~/.ssh`, en remplaçant `alice` par votre nom, et `~/Downloads` par le dossier où se trouve le fichier :
 

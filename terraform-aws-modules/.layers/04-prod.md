@@ -53,7 +53,7 @@ Plan: 2 to add, 0 to change, 0 to destroy.
 instance_type = "t3.small"
 ```
 
-<!-- capture: la console EC2, liste Instances, les deux machines <nom>-dev et <nom>-prod en Running -->
+![La liste Instances d'EC2 : bl-replay-tf-dev en t3.micro et bl-replay-tf-prod en t3.small, toutes deux Running](assets/mod-04-instances.png)
 
 ```verify
 D=~/byte-layers/terraform/aws-gitops/environments/prod

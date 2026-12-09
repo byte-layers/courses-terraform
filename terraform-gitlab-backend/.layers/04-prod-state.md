@@ -1,6 +1,6 @@
 ---
 title: "04 - Ranger le state de prod, puis détruire"
-description: "Déclarer le backend de prod sous son propre nom, l'initialiser, constater les deux states dans GitLab, puis détruire la machine de dev depuis le state rangé dans GitLab."
+description: "Déclarer le backend de prod sous son propre nom, l'initialiser, savoir quand GitLab crée son state, puis détruire la machine de dev depuis le state rangé dans GitLab."
 ---
 
 ## 04.1 - Déclarer le backend de prod sous son propre nom
@@ -39,7 +39,7 @@ retry_wait_min = 5
 ```
 ````
 
-La machine de prod est détruite depuis le lab précédent : son state local ne contient plus de ressource, mais il existe. Initialisez prod avec son backend, en migrant ce state ; répondez `yes` :
+La machine de prod est détruite depuis le lab précédent : son state local ne contient plus aucune ressource. Initialisez prod avec son backend. Terraform n'a rien à copier : il ne pose pas de question. Si votre machine de prod tourne encore, il propose de copier son state dans GitLab : répondez `yes`.
 
 ```exec
 cd ~/byte-layers/terraform/aws-gitops/environments/prod && terraform init -migrate-state -backend-config=backend.hcl
@@ -51,9 +51,9 @@ Supprimez le state local, qui n'est plus lu :
 cd ~/byte-layers/terraform/aws-gitops/environments/prod && rm -f terraform.tfstate terraform.tfstate.backup
 ```
 
-Dans **Operate**, **Terraform states** : deux states, `dev` et `prod`, dans un seul backend.
+Dans **Operate**, **Terraform states**, seul `dev` est listé. GitLab crée un state à sa **première écriture** : celui de prod apparaîtra au premier `apply` de prod, que fera le pipeline du lab suivant. Le backend est pourtant prêt : prod lira et écrira son state sous le nom `prod`.
 
-<!-- capture: Operate > Terraform states, les deux states dev et prod -->
+![La page Terraform states de GitLab : un seul state, dev ; prod n'a encore rien écrit](assets/gb-04-states.png)
 
 ```verify
 D=~/byte-layers/terraform/aws-gitops/environments/prod
@@ -99,7 +99,8 @@ B=~/byte-layers/terraform/aws-gitops
 git -C "$B" ls-files | grep -qx 'environments/dev/backend.hcl' || { echo "environments/dev/backend.hcl n'est pas enregistré dans Git : git add, git commit."; exit 1; }
 git -C "$B" ls-files | grep -qx 'environments/prod/backend.hcl' || { echo "environments/prod/backend.hcl n'est pas enregistré dans Git : git add, git commit."; exit 1; }
 git -C "$B" ls-files | grep -Eq '\.tfstate|terraform\.tfvars' && { echo "Un state ou terraform.tfvars est enregistré dans Git : retirez-le avec git rm --cached, et vérifiez .gitignore."; exit 1; }
-[ -z "$(git -C "$B" log origin/main..main --oneline 2>/dev/null)" ] || { echo "Des commits ne sont pas poussés : git push."; exit 1; }
+git -C "$B" rev-parse -q --verify origin/main >/dev/null || { echo "La branche main n'est pas sur GitLab : git push -u origin main."; exit 1; }
+[ -z "$(git -C "$B" log origin/main..main --oneline)" ] || { echo "Des commits ne sont pas poussés : git push."; exit 1; }
 echo "Les backends sont dans Git, sur GitLab, sans aucun state."
 ```
 

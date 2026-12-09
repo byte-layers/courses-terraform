@@ -9,7 +9,7 @@ description: "Relever le numéro de votre projet GitLab, créer un jeton d'accè
 
 Chaque projet GitLab a un numéro, son **Project ID**. Sur la page de votre projet GitLab, le menu **⋮** en haut à droite propose **Copy project ID**. Notez ce numéro : l'adresse du backend le contient.
 
-<!-- capture: la page du projet GitLab, menu ⋮ ouvert sur Copy project ID -->
+![La page du projet GitLab, le menu ⋮ ouvert sur Copy project ID](assets/gb-02-project-id.png)
 
 Pour écrire ou verrouiller un state, GitLab demande au moins le rôle **Maintainer**. Vous êtes **Owner** de votre projet, un rôle au-dessus : c'est bon. Un collègue qui doit appliquer devra être au moins Maintainer.
 
@@ -17,7 +17,7 @@ Pour écrire ou verrouiller un state, GitLab demande au moins le rôle **Maintai
 
 ## 02.2 - Créer un jeton d'accès personnel
 
-Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec des droits limités et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis **Personal access tokens** dans le menu de gauche, et **Add new token**.
+Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec des droits limités et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis **Personal access tokens** dans le menu de gauche, et **Generate token**, **Legacy token**. Sur une version plus ancienne de GitLab, le bouton s'appelle **Add new token**.
 
 | Champ | Valeur |
 |---|---|
@@ -25,11 +25,11 @@ Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, a
 | **Expiration date** | la fin de votre formation : un jeton de lab n'a pas à vivre plus longtemps |
 | **Scopes** | `api` |
 
-<!-- capture: le formulaire Add new token, nom terraform-aws-gitops, scope api coché -->
+![Le formulaire Generate legacy token : le nom terraform-aws-gitops, une date de fin, le scope api coché](assets/gb-02-token-form.png)
 
-**Create token** affiche le jeton, qui commence par `glpat-`. Copiez-le : GitLab ne le montrera plus.
+**Generate token**, en bas du formulaire, affiche le jeton, qui commence par `glpat-`. Copiez-le : GitLab ne le montrera plus.
 
-<!-- capture: la page qui affiche le jeton créé, valeur masquée, bouton de copie -->
+![La page Your new token has been created : le jeton masqué et son bouton de copie](assets/gb-02-token-created.png)
 
 Sur une instance GitLab à vous, le chemin est le même ; seule l'adresse change.
 
