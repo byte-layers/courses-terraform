@@ -375,24 +375,8 @@
     3,
     1
    ],
-   "title": "1. terraform init",
+   "title": "terraform init",
    "sub": "lit le backend en premier"
-  },
-  {
-   "id": "n-vars",
-   "kind": "node",
-   "at": [
-    2,
-    5.5
-   ],
-   "tone": "n",
-   "size": [
-    9,
-    2.6,
-    1
-   ],
-   "title": "2. les variables",
-   "sub": "lues ensuite"
   },
   {
    "id": "n-err",
@@ -409,6 +393,22 @@
    ],
    "title": "Error:",
    "sub": "Variables not allowed"
+  },
+  {
+   "id": "n-vars",
+   "kind": "node",
+   "at": [
+    2,
+    5.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "title": "les variables",
+   "sub": "lues après : trop tard"
   },
   {
    "id": "d-code",
@@ -1028,7 +1028,7 @@
        "tone": "y"
       }
      ],
-     "say": "Le nom du bucket vient d'une variable…"
+     "say": "On voudrait choisir le bucket par une variable…"
     },
     {
      "do": "wait",
@@ -1063,26 +1063,6 @@
     {
      "do": "scene",
      "show": [
-      {
-       "id": "n-vars",
-       "tone": "y"
-      }
-     ],
-     "set": [
-      {
-       "id": "n-init",
-       "tone": "n"
-      }
-     ],
-     "say": "Les variables ne sont lues qu'**ensuite** : à ce moment, `var.nom` n'existe pas."
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    },
-    {
-     "do": "scene",
-     "show": [
       "n-err"
      ],
      "link": [
@@ -1093,11 +1073,25 @@
      ],
      "set": [
       {
-       "id": "n-vars",
+       "id": "n-init",
        "tone": "n"
       }
      ],
-     "say": "L'init s'arrête : **Variables not allowed**."
+     "say": "`var.nom` n'existe pas encore : l'init s'arrête, **Variables not allowed**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "n-vars",
+       "tone": "y"
+      }
+     ],
+     "say": "Les variables ne sont lues qu'**après** : trop tard pour le backend."
     },
     {
      "do": "wait",

@@ -110,9 +110,9 @@ step_c = {
 # ---------- 4a. pas de variable dans le bloc backend
 n_ents = [
     ent("n-code", "node", (-11, 0), (10, 3), "n", title="bucket = var.nom", sub="dans le bloc backend"),
-    ent("n-init", "node", (2, 0), (9, 3), "n", title="1. terraform init", sub="lit le backend en premier"),
-    ent("n-vars", "node", (2, 5.5), (9, 2.6), "n", title="2. les variables", sub="lues ensuite"),
+    ent("n-init", "node", (2, 0), (9, 3), "n", title="terraform init", sub="lit le backend en premier"),
     ent("n-err", "node", (13.5, 0), (8, 3), "r", title="Error:", sub="Variables not allowed"),
+    ent("n-vars", "node", (2, 5.5), (9, 2.6), "n", title="les variables", sub="lues après : trop tard"),
 ]
 step_n = {
     "id": "novar", "label": "Pas de variable", "title": "Pas de variable dans le bloc backend",
@@ -121,16 +121,15 @@ step_n = {
     "links": [],
     "script": [
         wait(700),
-        scene(say="Le nom du bucket vient d'une variable…", set=[{"id": "n-code", "tone": "y"}]),
+        scene(say="On voudrait choisir le bucket par une variable…", set=[{"id": "n-code", "tone": "y"}]),
         wait(600),
         scene(say="…mais `terraform init` lit le bloc backend **en premier**.", show=[{"id": "n-init", "tone": "y"}],
               link=[L("n-code", "n-init")], set=[{"id": "n-code", "tone": "n"}]),
         wait(600),
-        scene(say="Les variables ne sont lues qu'**ensuite** : à ce moment, `var.nom` n'existe pas.", show=[{"id": "n-vars", "tone": "y"}],
-              set=[{"id": "n-init", "tone": "n"}]),
-        wait(600),
-        scene(say="L'init s'arrête : **Variables not allowed**.", show=["n-err"], link=[L("n-init", "n-err")],
-              set=[{"id": "n-vars", "tone": "n"}]),
+        scene(say="`var.nom` n'existe pas encore : l'init s'arrête, **Variables not allowed**.", show=["n-err"],
+              link=[L("n-init", "n-err")], set=[{"id": "n-init", "tone": "n"}]),
+        wait(700),
+        scene(say="Les variables ne sont lues qu'**après** : trop tard pour le backend.", show=[{"id": "n-vars", "tone": "y"}]),
         wait(3000),
     ],
 }

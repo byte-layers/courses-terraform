@@ -127,7 +127,7 @@ lesson: assets/terraform-remote-backend.scene.json
 step: partial
 ```
 
-Le nom du bucket ou du state change pourtant souvent d'un environnement à l'autre : c'est justement là qu'on voudrait une variable. Faute de variable, ces valeurs vont dans un fichier à part, donné à l'init : c'est une **configuration partielle**. Dans le code, le bloc ne garde que ce qui ne change jamais, ici le verrou :
+Le bucket ou le nom du state changent souvent d'un environnement à l'autre, et le bloc `backend` n'accepte pas de variable. Terraform propose pour cela la **configuration partielle** : ces valeurs vont dans un fichier à part, donné à `terraform init`. Dans le code, le bloc ne garde que ce qui ne change jamais, ici le verrou :
 
 ```hcl
 # providers.tf
