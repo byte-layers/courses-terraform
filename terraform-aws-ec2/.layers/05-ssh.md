@@ -83,7 +83,7 @@ cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
 N=$(sed -nE 's/^ *learner *= *"([^"]+)".*/\1/p' terraform.tfvars)
 IP=$("$TF" output -raw public_ip 2>/dev/null)
 [ -n "$IP" ] || { echo "Pas d'IP publique dans les outputs : avez-vous fait l'étape 04 ?"; exit 1; }
-U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
+U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
 [ "$U" = "ec2-user" ] || { echo "La connexion SSH à $IP échoue : $U"; exit 1; }
 echo "Connexion SSH à $IP réussie, en ec2-user."
 ```
@@ -138,7 +138,7 @@ cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
 "$TF" state show aws_security_group.ssh 2>/dev/null | grep -q '203.0.113.7' && { echo "Le security group autorise encore 203.0.113.7 : relancez terraform apply, sans -var."; exit 1; }
 N=$(sed -nE 's/^ *learner *= *"([^"]+)".*/\1/p' terraform.tfvars)
 IP=$("$TF" output -raw public_ip 2>/dev/null)
-U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
+U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
 [ "$U" = "ec2-user" ] || { echo "La connexion SSH à $IP échoue encore : $U"; exit 1; }
 echo "Votre IP est de nouveau autorisée."
 ```

@@ -216,7 +216,7 @@ cd "$D" 2>/dev/null || { echo "Pas de dossier $D."; exit 1; }
 "$TF" state list 2>/dev/null | grep -qx 'module.ec2.aws_instance.web' || { echo "Le state de dev ne contient pas module.ec2.aws_instance.web : lancez terraform apply -var-file=dev.tfvars."; exit 1; }
 N=$(sed -nE 's/^ *learner *= *"([^"]+)".*/\1/p' terraform.tfvars)
 IP=$("$TF" output -raw public_ip 2>/dev/null)
-U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
+U=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=10 -i ~/.ssh/"$N".pem ec2-user@"$IP" whoami 2>&1)
 [ "$U" = "ec2-user" ] || { echo "La connexion SSH à $IP échoue : $U"; exit 1; }
 echo "La machine de dev tourne, et vous y entrez en SSH."
 ```
