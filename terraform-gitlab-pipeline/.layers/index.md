@@ -48,6 +48,6 @@ flowchart LR
 
 **Niveau** : vous avez écrit un premier pipeline GitLab CI (stages, jobs, `script`, variables), comme dans le lab [Créer son premier pipeline GitLab](https://byte-layers.com/fr/labs/gitlab-first-pipeline), et fait le lab [Ranger le state des environnements dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-backend). Le pipeline vous est donné avec ses clés ; vous remplissez les valeurs marquées `____`.
 
-**Ce qu'il faut** : le projet `~/byte-layers/terraform/aws-gitops`, poussé sur votre projet GitLab, avec ses backends `dev` et `prod` déclarés ; votre clé d'accès AWS ; des runners pour exécuter les jobs (01.2).
+**Ce qu'il faut** : le projet `~/byte-layers/terraform/aws-gitops` (son nom : l'infrastructure AWS que le dernier lab de la stack livre en GitOps), construit dans le lab [Ranger la machine EC2 en module et en environnements](https://byte-layers.com/fr/labs/terraform-aws-modules) et poussé sur GitLab, avec ses backends `dev` et `prod`, dans le lab [Ranger le state des environnements dans GitLab](https://byte-layers.com/fr/labs/terraform-gitlab-backend) ; votre clé d'accès AWS ; des runners pour exécuter les jobs (01.2).
 
 **Ce que ça coûte** : rien sur un compte de formation ou dans l'offre gratuite, si chaque machine créée est détruite par le job `destroy` ; quelques minutes de runner partagé, que gitlab.com décompte du quota mensuel de son offre gratuite.

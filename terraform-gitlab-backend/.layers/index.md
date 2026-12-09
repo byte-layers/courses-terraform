@@ -41,6 +41,6 @@ Le projet du lab [Ranger la machine EC2 en module et en environnements](https://
 
 **Niveau** : vous connaissez le rôle du state et ce qu'apporte un backend distant, présentés dans les bits [Le state de Terraform](https://byte-layers.com/fr/bits/terraform-state) et [Le state partagé](https://byte-layers.com/fr/bits/terraform-remote-backend). Les clés de chaque fichier vous sont données ; vous remplissez les valeurs marquées `____`.
 
-**Ce qu'il faut** : le projet `~/byte-layers/terraform/aws-gitops` du lab précédent, Git, et un compte **gitlab.com** ou une instance GitLab à vous.
+**Ce qu'il faut** : le projet `~/byte-layers/terraform/aws-gitops` (son nom : l'infrastructure AWS que le dernier lab de la stack livre en GitOps) du lab [Ranger la machine EC2 en module et en environnements](https://byte-layers.com/fr/labs/terraform-aws-modules), avec son module `ec2` et ses environnements `dev` et `prod` ; Git ; un compte **gitlab.com** ou une instance GitLab à vous.
 
 **Ce que ça coûte** : la machine de dev tourne quelques minutes ; l'étape 04 la détruit.
