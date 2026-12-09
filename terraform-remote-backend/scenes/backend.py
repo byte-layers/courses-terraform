@@ -191,12 +191,14 @@ step_e = {
 
 # ---------- 6. les secrets hors des fichiers
 f_ents = [
-    ent("f-git", "layer", (-10, 0.25), (11, 10), "n", title="dans Git"),
-    ent("f-code", "node", (0, -0.6), (9, 2.6), "n", parent="f-git", title="providers.tf"),
-    ent("f-hcl", "node", (0, 2.9), (9, 2.6), "i", parent="f-git", title="backend.hcl", sub="adresses, noms : pas de secret"),
-    ent("f-env", "node", (3, -5), (10, 2.8), "n", title="variable d'environnement", sub="le jeton, la clé secrète"),
-    ent("f-init", "node", (3, 2), (8, 2.8), "n", title="terraform init"),
-    ent("f-state", "node", (14, 2), (7.5, 2.8), "b", title="state", sub="lui aussi un secret"),
+    ent("f-git", "layer", (-12, 0.5), (10, 11), "n", title="dans Git", sub="versionné, lisible par l'équipe"),
+    ent("f-code", "node", (0, -0.2), (8.5, 2.4), "n", parent="f-git", title="providers.tf"),
+    ent("f-hcl", "node", (0, 3.2), (8.5, 2.6), "n", parent="f-git", title="backend.hcl", sub="adresses, noms"),
+    ent("f-out", "layer", (1, -3.5), (11, 6.5), "v", title="hors de Git", sub="votre terminal, ou la CI"),
+    ent("f-env", "node", (0, 0.9), (9.5, 2.6), "n", parent="f-out", title="TF_HTTP_PASSWORD", sub="variable d'environnement : le jeton"),
+    ent("f-init", "node", (1, 4.5), (8, 2.6), "n", title="terraform init"),
+    ent("f-be", "layer", (13, 4.5), (9, 6), "n", title="dans le backend"),
+    ent("f-state", "node", (0, 0.8), (7.5, 2.6), "b", parent="f-be", title="state", sub="lui aussi un secret"),
 ]
 step_f = {
     "id": "secrets", "label": "Les secrets", "title": "Les secrets restent hors des fichiers",
@@ -207,11 +209,14 @@ step_f = {
         wait(700),
         scene(say="Le code et `backend.hcl` vont dans Git : **aucun secret** dedans.", set=[{"id": "f-hcl", "tone": "y"}]),
         wait(600),
-        scene(say="Le jeton ou la clé arrivent par une **variable d'environnement**, au moment de l'init.",
-              show=[{"id": "f-env", "tone": "y"}, "f-init"], link=[L("f-hcl", "f-init"), L("f-env", "f-init")], set=[{"id": "f-hcl", "tone": "n"}]),
+        scene(say="Le jeton reste **hors de Git** : une variable d'environnement, dans votre terminal ou dans la CI.",
+              show=["f-out", {"id": "f-env", "tone": "y"}], set=[{"id": "f-hcl", "tone": "n"}]),
+        wait(700),
+        scene(say="`terraform init` assemble les deux au moment de s'exécuter.",
+              show=["f-init"], link=[L("f-hcl", "f-init"), L("f-env", "f-init")], set=[{"id": "f-env", "tone": "n"}]),
         wait(700),
         scene(say="Le **state** lui-même contient des mots de passe : ses droits se règlent comme ceux d'un coffre.",
-              show=[{"id": "f-state", "tone": "y"}], link=[L("f-init", "f-state")], set=[{"id": "f-env", "tone": "n"}]),
+              show=["f-be", {"id": "f-state", "tone": "y"}], link=[L("f-init", "f-state")]),
         wait(3000),
     ],
 }

@@ -557,28 +557,29 @@
    "id": "f-git",
    "kind": "layer",
    "at": [
-    -10,
-    0.25
+    -12,
+    0.5
    ],
    "tone": "n",
    "size": [
-    11,
     10,
+    11,
     1
    ],
-   "title": "dans Git"
+   "title": "dans Git",
+   "sub": "versionné, lisible par l'équipe"
   },
   {
    "id": "f-code",
    "kind": "node",
    "at": [
     0,
-    -0.6
+    -0.2
    ],
    "tone": "n",
    "size": [
-    9,
-    2.6,
+    8.5,
+    2.4,
     1
    ],
    "in": "f-git",
@@ -589,62 +590,95 @@
    "kind": "node",
    "at": [
     0,
-    2.9
+    3.2
    ],
-   "tone": "i",
+   "tone": "n",
    "size": [
-    9,
+    8.5,
     2.6,
     1
    ],
    "in": "f-git",
    "title": "backend.hcl",
-   "sub": "adresses, noms : pas de secret"
+   "sub": "adresses, noms"
+  },
+  {
+   "id": "f-out",
+   "kind": "layer",
+   "at": [
+    1,
+    -3.5
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    6.5,
+    1
+   ],
+   "title": "hors de Git",
+   "sub": "votre terminal, ou la CI"
   },
   {
    "id": "f-env",
    "kind": "node",
    "at": [
-    3,
-    -5
+    0,
+    0.9
    ],
    "tone": "n",
    "size": [
-    10,
-    2.8,
+    9.5,
+    2.6,
     1
    ],
-   "title": "variable d'environnement",
-   "sub": "le jeton, la clé secrète"
+   "in": "f-out",
+   "title": "TF_HTTP_PASSWORD",
+   "sub": "variable d'environnement : le jeton"
   },
   {
    "id": "f-init",
    "kind": "node",
    "at": [
-    3,
-    2
+    1,
+    4.5
    ],
    "tone": "n",
    "size": [
     8,
-    2.8,
+    2.6,
     1
    ],
    "title": "terraform init"
   },
   {
+   "id": "f-be",
+   "kind": "layer",
+   "at": [
+    13,
+    4.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    6,
+    1
+   ],
+   "title": "dans le backend"
+  },
+  {
    "id": "f-state",
    "kind": "node",
    "at": [
-    14,
-    2
+    0,
+    0.8
    ],
    "tone": "b",
    "size": [
     7.5,
-    2.8,
+    2.6,
     1
    ],
+   "in": "f-be",
    "title": "state",
    "sub": "lui aussi un secret"
   }
@@ -1297,10 +1331,27 @@
     {
      "do": "scene",
      "show": [
+      "f-out",
       {
        "id": "f-env",
        "tone": "y"
-      },
+      }
+     ],
+     "set": [
+      {
+       "id": "f-hcl",
+       "tone": "n"
+      }
+     ],
+     "say": "Le jeton reste **hors de Git** : une variable d'environnement, dans votre terminal ou dans la CI."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
       "f-init"
      ],
      "link": [
@@ -1315,11 +1366,11 @@
      ],
      "set": [
       {
-       "id": "f-hcl",
+       "id": "f-env",
        "tone": "n"
       }
      ],
-     "say": "Le jeton ou la clé arrivent par une **variable d'environnement**, au moment de l'init."
+     "say": "`terraform init` assemble les deux au moment de s'exécuter."
     },
     {
      "do": "wait",
@@ -1328,6 +1379,7 @@
     {
      "do": "scene",
      "show": [
+      "f-be",
       {
        "id": "f-state",
        "tone": "y"
@@ -1337,12 +1389,6 @@
       {
        "from": "f-init",
        "to": "f-state"
-      }
-     ],
-     "set": [
-      {
-       "id": "f-env",
-       "tone": "n"
       }
      ],
      "say": "Le **state** lui-même contient des mots de passe : ses droits se règlent comme ceux d'un coffre."
