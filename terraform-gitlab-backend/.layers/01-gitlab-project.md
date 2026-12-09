@@ -37,7 +37,9 @@ echo "Le .gitignore garde states, valeurs personnelles et clés hors de Git."
 
 ## 01.2 - Pousser le projet dans votre projet GitLab
 
-Il vous faut un projet GitLab : créez-en un vide (**New project**, **Create blank project**, sans fichier README), ou prenez un projet existant qui vous appartient : le projet Terraform s'ajoute à côté de ses fichiers, mais le premier push demandera une étape de plus (voir l'indice après `git push`). Dans la suite, c'est **votre projet GitLab**. Sur sa page, le bouton **Code** donne son adresse de clonage, en HTTPS ou en SSH.
+Il vous faut un projet GitLab : créez-en un vide (**New project**, **Create blank project**, sans fichier README), ou prenez un projet existant qui vous appartient : le projet Terraform s'ajoute à côté de ses fichiers, mais le premier push demandera une étape de plus (voir l'indice après `git push`).
+
+Dans la suite, ce projet est **votre projet GitLab**. Sur sa page, le bouton **Code** donne son adresse de clonage, en HTTPS ou en SSH.
 
 ![Un projet GitLab vide, le bouton Code ouvert sur les adresses Clone with SSH et Clone with HTTP](assets/gb-01-empty-code.png)
 

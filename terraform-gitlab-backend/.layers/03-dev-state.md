@@ -45,7 +45,7 @@ flowchart LR
 
 Les adresses du backend changent d'un environnement à l'autre, et le bloc `backend` n'accepte pas de variables : `terraform init` le lit avant tout le reste. Le bloc reste donc vide dans `providers.tf`, et ses réglages viennent d'un fichier à part, `backend.hcl`, donné à `terraform init` : une **configuration partielle**. Ce fichier ne contient aucun secret, il va dans Git ; l'identifiant et le jeton viennent des variables de 02.3.
 
-🚧 **À compléter** : dans `~/byte-layers/terraform/aws-gitops/environments/dev/providers.tf`, ajoutez la ligne du backend, `backend "http" {}`, dans le bloc `terraform`, après `required_providers`.
+🚧 **À compléter** : dans `~/byte-layers/terraform/aws-gitops/environments/dev/providers.tf`, ajoutez la ligne du backend dans le bloc `terraform`, après `required_providers`, et remplacez le `____`.
 
 ```hcl
 terraform {
@@ -56,7 +56,7 @@ terraform {
     }
   }
 
-  backend "http" {} # le backend qui parle à l'API de GitLab
+  backend "____" {} # le type de backend qui parle à une API HTTP, voir le 📖
 }
 
 provider "aws" {
@@ -118,7 +118,7 @@ retry_wait_min = 5
 ```verify
 D=~/byte-layers/terraform/aws-gitops/environments/dev
 grep -q '____' "$D/providers.tf" "$D/backend.hcl" 2>/dev/null && { echo "providers.tf ou backend.hcl : il reste une valeur ____ à remplir."; exit 1; }
-grep -Eq 'backend *"http" *\{ *\}' "$D/providers.tf" || { echo "providers.tf : il manque backend \"http\" {} dans le bloc terraform."; exit 1; }
+grep -Eq 'backend *"http" *\{' "$D/providers.tf" || { echo "providers.tf : il manque backend \"http\" {} dans le bloc terraform."; exit 1; }
 [ -f "$D/backend.hcl" ] || { echo "Pas de backend.hcl dans $D."; exit 1; }
 grep -Eq '^address *= *"https?://[^"]+/api/v4/projects/[0-9]+/terraform/state/dev"' "$D/backend.hcl" || { echo "backend.hcl : address doit être https://…/api/v4/projects/<numéro>/terraform/state/dev."; exit 1; }
 grep -Eq '^lock_address *= *"[^"]+/terraform/state/dev/lock"' "$D/backend.hcl" || { echo "backend.hcl : lock_address doit finir par /terraform/state/dev/lock."; exit 1; }

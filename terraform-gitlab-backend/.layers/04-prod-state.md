@@ -60,6 +60,7 @@ D=~/byte-layers/terraform/aws-gitops/environments/prod
 grep -q '____' "$D/backend.hcl" 2>/dev/null && { echo "prod/backend.hcl : il reste une valeur ____ à remplir."; exit 1; }
 grep -Eq '^address *= *"https?://[^"]+/api/v4/projects/[0-9]+/terraform/state/prod"' "$D/backend.hcl" || { echo "prod/backend.hcl : address doit finir par /terraform/state/prod."; exit 1; }
 grep -Eq '^lock_address *= *"[^"]+/terraform/state/prod/lock"' "$D/backend.hcl" || { echo "prod/backend.hcl : lock_address doit finir par /terraform/state/prod/lock."; exit 1; }
+grep -Eq '^unlock_address *= *"[^"]+/terraform/state/prod/lock"' "$D/backend.hcl" || { echo "prod/backend.hcl : unlock_address doit finir par /terraform/state/prod/lock."; exit 1; }
 grep -q '/terraform/state/prod"' "$D/.terraform/terraform.tfstate" 2>/dev/null || { echo "prod n'utilise pas le state nommé prod : terraform init -migrate-state -backend-config=backend.hcl dans $D."; exit 1; }
 [ -s "$D/terraform.tfstate" ] && { echo "Le state local de prod existe encore : supprimez terraform.tfstate et terraform.tfstate.backup."; exit 1; }
 echo "Prod a son state dans GitLab, sous son nom."

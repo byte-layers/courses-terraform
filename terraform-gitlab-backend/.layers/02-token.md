@@ -11,13 +11,13 @@ Chaque projet GitLab a un numéro, son **Project ID**. Sur la page de votre proj
 
 ![La page du projet GitLab, le menu ⋮ ouvert sur Copy project ID](assets/gb-02-project-id.png)
 
-Pour écrire ou verrouiller un state, GitLab demande au moins le rôle **Maintainer**. Vous êtes **Owner** de votre projet, un rôle au-dessus : c'est bon. Un collègue qui doit appliquer devra être au moins Maintainer.
+Pour écrire ou verrouiller un state, GitLab demande au moins le rôle **Maintainer**. Vous êtes **Owner** de votre projet, un rôle au-dessus : c'est bon. Un collègue qui doit appliquer devra être au moins Maintainer : `terraform plan` pose lui aussi le verrou, et un Developer ne lit le state qu'avec `-lock=false`.
 
 📖 [GitLab : les rôles et les states Terraform](https://docs.gitlab.com/user/infrastructure/iac/terraform_state/)
 
 ## 02.2 - Créer un jeton d'accès personnel
 
-Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec une portée choisie et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis **Personal access tokens** dans le menu de gauche, et **Generate token**, **Legacy token**. Sur une version plus ancienne de GitLab, le bouton s'appelle **Add new token**.
+Un **jeton d'accès personnel** remplace votre mot de passe pour un programme, avec une portée choisie et une date de fin. Dans GitLab : votre avatar, **Edit profile**, puis, dans le menu de gauche, **Access** et **Personal access tokens**, et **Generate token**, **Legacy token**. Sur une version plus ancienne de GitLab, le bouton s'appelle **Add new token**.
 
 | Champ | Valeur |
 |---|---|
