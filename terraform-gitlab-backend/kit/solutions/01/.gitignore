@@ -1,0 +1,9 @@
+# Dossiers et states de Terraform : jamais dans Git
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+# Valeurs personnelles : votre nom, votre IP
+terraform.tfvars
+# Clés
+*.pem

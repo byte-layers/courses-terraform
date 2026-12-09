@@ -1,0 +1,585 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-modules",
+ "title": "Les modules de Terraform",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "module racine"
+  },
+  {
+   "tone": "n",
+   "label": "module, appel"
+  },
+  {
+   "tone": "i",
+   "label": "variable"
+  },
+  {
+   "tone": "b",
+   "label": "ressource"
+  },
+  {
+   "tone": "g",
+   "label": "output"
+  },
+  {
+   "tone": "y",
+   "label": "à regarder"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-root",
+   "kind": "layer",
+   "at": [
+    -8.5,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    11,
+    1
+   ],
+   "title": "où l'on lance terraform",
+   "sub": "module racine"
+  },
+  {
+   "id": "a-root-f",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.4,
+    1
+   ],
+   "in": "a-root",
+   "title": "main.tf"
+  },
+  {
+   "id": "a-root-call",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.4,
+    1
+   ],
+   "in": "a-root",
+   "title": "module \"fichier_accueil\""
+  },
+  {
+   "id": "a-mod",
+   "kind": "layer",
+   "at": [
+    8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    11,
+    1
+   ],
+   "title": "modules/fichier",
+   "sub": "un module enfant"
+  },
+  {
+   "id": "a-mod-f",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "a-mod",
+   "title": "main.tf",
+   "sub": "la ressource"
+  },
+  {
+   "id": "a-mod-io",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "a-mod",
+   "title": "variables.tf, outputs.tf"
+  },
+  {
+   "id": "b-in1",
+   "kind": "node",
+   "at": [
+    -12,
+    -1.5
+   ],
+   "tone": "i",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "nom",
+   "sub": "variable, obligatoire"
+  },
+  {
+   "id": "b-in2",
+   "kind": "node",
+   "at": [
+    -12,
+    2.5
+   ],
+   "tone": "i",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "texte",
+   "sub": "variable, par défaut"
+  },
+  {
+   "id": "b-mod",
+   "kind": "layer",
+   "at": [
+    0,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    8,
+    1
+   ],
+   "title": "modules/fichier"
+  },
+  {
+   "id": "b-res",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    2.6,
+    1
+   ],
+   "in": "b-mod",
+   "title": "local_file \"page\"",
+   "sub": "écrit <nom>.txt"
+  },
+  {
+   "id": "b-out",
+   "kind": "node",
+   "at": [
+    12,
+    0.5
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "chemin",
+   "sub": "output"
+  },
+  {
+   "id": "c-root",
+   "kind": "layer",
+   "at": [
+    -10.5,
+    0.5
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    11,
+    1
+   ],
+   "title": "module racine"
+  },
+  {
+   "id": "c-call1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "c-root",
+   "title": "module \"fichier_accueil\"",
+   "sub": "nom = \"accueil\""
+  },
+  {
+   "id": "c-call2",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "c-root",
+   "title": "module \"fichier_contact\"",
+   "sub": "nom = \"contact\""
+  },
+  {
+   "id": "c-mod",
+   "kind": "node",
+   "at": [
+    1.5,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "modules/fichier",
+   "sub": "écrit une fois"
+  },
+  {
+   "id": "c-b1",
+   "kind": "node",
+   "at": [
+    11.5,
+    -2
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "accueil.txt"
+  },
+  {
+   "id": "c-b2",
+   "kind": "node",
+   "at": [
+    11.5,
+    3
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.4,
+    1
+   ],
+   "title": "contact.txt"
+  }
+ ],
+ "steps": [
+  {
+   "id": "folder",
+   "label": "Un dossier",
+   "title": "Un module, c'est un dossier",
+   "body": [
+    "Tout dossier de fichiers .tf est un module."
+   ],
+   "show": [
+    "a-root",
+    "a-root-f"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-root-f",
+       "tone": "y"
+      }
+     ],
+     "say": "Le dossier où vous lancez `terraform` est déjà un module : le **module racine**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-mod",
+      "a-mod-f",
+      "a-mod-io"
+     ],
+     "set": [
+      {
+       "id": "a-root-f",
+       "tone": "n"
+      }
+     ],
+     "say": "Un autre dossier de fichiers `.tf`, ici `modules/fichier`, est un **module enfant**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "a-root-call",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "a-root-call",
+       "to": "a-mod"
+      }
+     ],
+     "say": "Le module racine l'**appelle** par un bloc `module` : sa ressource entre dans le plan."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "io",
+   "label": "Entrées, sorties",
+   "title": "Des variables en entrée, des outputs en sortie",
+   "body": [
+    "Un module ne voit que ce qu'on lui passe."
+   ],
+   "show": [
+    "b-mod",
+    "b-res"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-res",
+       "tone": "y"
+      }
+     ],
+     "say": "Le module écrit une page, sans rien savoir de qui l'appelle."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "b-in1",
+       "tone": "y"
+      },
+      {
+       "id": "b-in2",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "b-in1",
+       "to": "b-res"
+      },
+      {
+       "from": "b-in2",
+       "to": "b-res"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-res",
+       "tone": "b"
+      }
+     ],
+     "say": "Le nom et le texte de la page entrent par ses **variables**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-out"
+     ],
+     "link": [
+      {
+       "from": "b-res",
+       "to": "b-out"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-in1",
+       "tone": "i"
+      },
+      {
+       "id": "b-in2",
+       "tone": "i"
+      }
+     ],
+     "say": "Le chemin du fichier sort par un **output** ; le reste reste caché dans le module."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "label": "Appeler",
+   "title": "Un module écrit une fois, appelé deux fois",
+   "body": [
+    "Chaque appel a sa propre ressource."
+   ],
+   "show": [
+    "c-root",
+    "c-call1",
+    "c-mod"
+   ],
+   "links": [
+    {
+     "from": "c-call1",
+     "to": "c-mod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-b1"
+     ],
+     "link": [
+      {
+       "from": "c-mod",
+       "to": "c-b1"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-call1",
+       "tone": "y"
+      }
+     ],
+     "say": "Un bloc `module` donne une `source`, le chemin du dossier, et une valeur par variable."
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-call1",
+      "c-mod",
+      "c-b1"
+     ],
+     "label": "apply",
+     "explain": [
+      "L'appel fichier_accueil passe ses valeurs…",
+      "…le module écrit accueil.txt."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "c-call2",
+       "tone": "y"
+      },
+      "c-b2"
+     ],
+     "link": [
+      {
+       "from": "c-call2",
+       "to": "c-mod"
+      },
+      {
+       "from": "c-mod",
+       "to": "c-b2"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-call1",
+       "tone": "n"
+      }
+     ],
+     "say": "Un **second appel** du même module, avec un autre nom : un second fichier, sans recopier de code."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-call2",
+       "tone": "n"
+      },
+      {
+       "id": "c-b1",
+       "tone": "y"
+      },
+      {
+       "id": "c-b2",
+       "tone": "y"
+      }
+     ],
+     "say": "Chaque appel a ses propres ressources : `accueil.txt` d'un côté, `contact.txt` de l'autre."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

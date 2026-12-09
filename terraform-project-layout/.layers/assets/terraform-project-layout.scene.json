@@ -1,0 +1,1249 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-project-layout",
+ "title": "Organiser un projet Terraform",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "n",
+   "label": "module"
+  },
+  {
+   "tone": "v",
+   "label": "environnement"
+  },
+  {
+   "tone": "i",
+   "label": "valeurs"
+  },
+  {
+   "tone": "b",
+   "label": "state"
+  },
+  {
+   "tone": "g",
+   "label": "infra"
+  },
+  {
+   "tone": "r",
+   "label": "détruit"
+  }
+ ],
+ "entities": [
+  {
+   "id": "m-root",
+   "kind": "node",
+   "at": [
+    -12,
+    -6.2
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "modules/"
+  },
+  {
+   "id": "m-root-r",
+   "kind": "node",
+   "at": [
+    7,
+    -6.2
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "le code réutilisable, écrit une fois"
+  },
+  {
+   "id": "m-net",
+   "kind": "node",
+   "at": [
+    -10,
+    -4.050000000000001
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "network/"
+  },
+  {
+   "id": "m-net-r",
+   "kind": "node",
+   "at": [
+    7,
+    -4.050000000000001
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "un module : le réseau"
+  },
+  {
+   "id": "m-main",
+   "kind": "node",
+   "at": [
+    -8,
+    -1.9000000000000004
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "main.tf"
+  },
+  {
+   "id": "m-main-r",
+   "kind": "node",
+   "at": [
+    7,
+    -1.9000000000000004
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "les ressources du réseau"
+  },
+  {
+   "id": "m-vars",
+   "kind": "node",
+   "at": [
+    -8,
+    0.2499999999999991
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "variables.tf"
+  },
+  {
+   "id": "m-vars-r",
+   "kind": "node",
+   "at": [
+    7,
+    0.2499999999999991
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "ce qu'il reçoit : plages d'adresses…"
+  },
+  {
+   "id": "m-outs",
+   "kind": "node",
+   "at": [
+    -8,
+    2.3999999999999995
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "outputs.tf"
+  },
+  {
+   "id": "m-outs-r",
+   "kind": "node",
+   "at": [
+    7,
+    2.3999999999999995
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "ce qu'il rend : identifiants…"
+  },
+  {
+   "id": "m-srv",
+   "kind": "node",
+   "at": [
+    -10,
+    4.55
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "server/"
+  },
+  {
+   "id": "m-srv-r",
+   "kind": "node",
+   "at": [
+    7,
+    4.55
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "un module : le serveur, même structure"
+  },
+  {
+   "id": "e-root",
+   "kind": "node",
+   "at": [
+    -12,
+    -6.2
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "environments/"
+  },
+  {
+   "id": "e-root-r",
+   "kind": "node",
+   "at": [
+    7,
+    -6.2
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "une configuration par environnement"
+  },
+  {
+   "id": "e-dev",
+   "kind": "node",
+   "at": [
+    -10,
+    -4.050000000000001
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "dev/"
+  },
+  {
+   "id": "e-dev-r",
+   "kind": "node",
+   "at": [
+    7,
+    -4.050000000000001
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "l'environnement de développement"
+  },
+  {
+   "id": "e-main",
+   "kind": "node",
+   "at": [
+    -8,
+    -1.9000000000000004
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "main.tf"
+  },
+  {
+   "id": "e-main-r",
+   "kind": "node",
+   "at": [
+    7,
+    -1.9000000000000004
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "appelle les modules"
+  },
+  {
+   "id": "e-prov",
+   "kind": "node",
+   "at": [
+    -8,
+    0.2499999999999991
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "providers.tf"
+  },
+  {
+   "id": "e-prov-r",
+   "kind": "node",
+   "at": [
+    7,
+    0.2499999999999991
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "le provider et le backend de dev"
+  },
+  {
+   "id": "e-vals",
+   "kind": "node",
+   "at": [
+    -8,
+    2.3999999999999995
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "dev.tfvars"
+  },
+  {
+   "id": "e-vals-r",
+   "kind": "node",
+   "at": [
+    7,
+    2.3999999999999995
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "les valeurs de dev : petite machine…"
+  },
+  {
+   "id": "e-prod",
+   "kind": "node",
+   "at": [
+    -10,
+    4.55
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "title": "prod/"
+  },
+  {
+   "id": "e-prod-r",
+   "kind": "node",
+   "at": [
+    7,
+    4.55
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    1.8,
+    1
+   ],
+   "title": "même structure, avec prod.tfvars"
+  },
+  {
+   "id": "a-mods",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "modules/",
+   "sub": "le comment, écrit une fois"
+  },
+  {
+   "id": "a-net",
+   "kind": "node",
+   "at": [
+    0,
+    -0.8
+   ],
+   "tone": "n",
+   "size": [
+    8.5,
+    2.2,
+    1
+   ],
+   "in": "a-mods",
+   "title": "network"
+  },
+  {
+   "id": "a-srv",
+   "kind": "node",
+   "at": [
+    0,
+    2.4
+   ],
+   "tone": "n",
+   "size": [
+    8.5,
+    2.2,
+    1
+   ],
+   "in": "a-mods",
+   "title": "server"
+  },
+  {
+   "id": "a-envs",
+   "kind": "layer",
+   "at": [
+    8,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    9.5,
+    10,
+    1
+   ],
+   "title": "environments/",
+   "sub": "le combien et le où"
+  },
+  {
+   "id": "a-dev",
+   "kind": "node",
+   "at": [
+    0,
+    -0.8
+   ],
+   "tone": "v",
+   "size": [
+    8.5,
+    2.2,
+    1
+   ],
+   "in": "a-envs",
+   "title": "dev"
+  },
+  {
+   "id": "a-prod",
+   "kind": "node",
+   "at": [
+    0,
+    2.4
+   ],
+   "tone": "v",
+   "size": [
+    8.5,
+    2.2,
+    1
+   ],
+   "in": "a-envs",
+   "title": "prod"
+  },
+  {
+   "id": "b-dev",
+   "kind": "layer",
+   "at": [
+    -10,
+    0.3
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    12,
+    1
+   ],
+   "title": "environments/dev",
+   "sub": "un module racine"
+  },
+  {
+   "id": "b-main",
+   "kind": "node",
+   "at": [
+    0,
+    -2.3
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-dev",
+   "title": "main.tf",
+   "sub": "appelle le module"
+  },
+  {
+   "id": "b-prov",
+   "kind": "node",
+   "at": [
+    0,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-dev",
+   "title": "providers.tf",
+   "sub": "provider, backend"
+  },
+  {
+   "id": "b-vals",
+   "kind": "node",
+   "at": [
+    0,
+    3.3
+   ],
+   "tone": "i",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-dev",
+   "title": "dev.tfvars",
+   "sub": "instance_type = \"t3.micro\""
+  },
+  {
+   "id": "b-mod",
+   "kind": "node",
+   "at": [
+    0,
+    -5.5
+   ],
+   "tone": "n",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "title": "modules/server",
+   "sub": "écrit une fois"
+  },
+  {
+   "id": "b-prod",
+   "kind": "layer",
+   "at": [
+    10,
+    0.3
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    12,
+    1
+   ],
+   "title": "environments/prod",
+   "sub": "un autre module racine"
+  },
+  {
+   "id": "b-pmain",
+   "kind": "node",
+   "at": [
+    0,
+    -2.3
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-prod",
+   "title": "main.tf",
+   "sub": "appelle le même module"
+  },
+  {
+   "id": "b-pprov",
+   "kind": "node",
+   "at": [
+    0,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-prod",
+   "title": "providers.tf",
+   "sub": "provider, backend"
+  },
+  {
+   "id": "b-pvals",
+   "kind": "node",
+   "at": [
+    0,
+    3.3
+   ],
+   "tone": "i",
+   "size": [
+    10.5,
+    2.2,
+    1
+   ],
+   "in": "b-prod",
+   "title": "prod.tfvars",
+   "sub": "instance_type = \"t3.small\""
+  },
+  {
+   "id": "c-dev",
+   "kind": "node",
+   "at": [
+    -12,
+    -3
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "environments/dev"
+  },
+  {
+   "id": "c-prod",
+   "kind": "node",
+   "at": [
+    -12,
+    3
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "environments/prod"
+  },
+  {
+   "id": "c-sdev",
+   "kind": "node",
+   "at": [
+    0,
+    -3
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "state dev"
+  },
+  {
+   "id": "c-sprod",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "state prod"
+  },
+  {
+   "id": "c-idev",
+   "kind": "node",
+   "at": [
+    12,
+    -3
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "infra dev"
+  },
+  {
+   "id": "c-iprod",
+   "kind": "node",
+   "at": [
+    12,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "title": "infra prod"
+  }
+ ],
+ "steps": [
+  {
+   "id": "modules",
+   "label": "Des modules",
+   "title": "Découper le code en modules",
+   "body": [
+    "Chaque morceau d'infrastructure dans son dossier, avec ses entrées et ses sorties."
+   ],
+   "show": [
+    "m-root",
+    "m-root-r"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-root",
+       "tone": "y"
+      }
+     ],
+     "say": "`modules/` range le code **réutilisable** : il ne dit ni où, ni combien."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m-net",
+      "m-net-r"
+     ],
+     "set": [
+      {
+       "id": "m-root",
+       "tone": "n"
+      }
+     ],
+     "say": "Un dossier par morceau d'infrastructure : ici, le **réseau**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m-main",
+      "m-main-r"
+     ],
+     "say": "`main.tf` décrit ses **ressources**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m-vars",
+      "m-vars-r"
+     ],
+     "say": "`variables.tf` dit ce qu'il **reçoit**…"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m-outs",
+      "m-outs-r"
+     ],
+     "say": "…et `outputs.tf` ce qu'il **rend** à qui l'appelle."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m-srv",
+      "m-srv-r"
+     ],
+     "say": "Le **serveur** a son propre module, avec les mêmes trois fichiers."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "envs",
+   "label": "Des environnements",
+   "title": "Gérer des environnements",
+   "body": [
+    "Un dossier par environnement, qui appelle les mêmes modules."
+   ],
+   "show": [
+    "e-root",
+    "e-root-r"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-root",
+       "tone": "y"
+      }
+     ],
+     "say": "`environments/` dit **où** et **combien** : un dossier par environnement."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-dev",
+      "e-dev-r"
+     ],
+     "set": [
+      {
+       "id": "e-root",
+       "tone": "v"
+      }
+     ],
+     "say": "**dev**, pour essayer sans risque."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-main",
+      "e-main-r"
+     ],
+     "say": "Son `main.tf` **appelle** les modules, sans les recopier."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-prov",
+      "e-prov-r"
+     ],
+     "say": "`providers.tf` déclare le provider, et le **backend** où vit son state."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-vals",
+      "e-vals-r"
+     ],
+     "say": "`dev.tfvars` garde **ses valeurs**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-prod",
+      "e-prod-r"
+     ],
+     "say": "**prod** a la même structure : seules les valeurs changent."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "label": "Écrire une fois",
+   "title": "Écrire une fois, jouer partout",
+   "body": [
+    "Le code réutilisable et ses usages ne se mélangent pas."
+   ],
+   "show": [
+    "a-mods",
+    "a-net",
+    "a-srv"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-net",
+       "tone": "y"
+      },
+      {
+       "id": "a-srv",
+       "tone": "y"
+      }
+     ],
+     "say": "Dans `modules/`, le **comment** : un réseau, un serveur, écrits une seule fois."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-envs",
+      "a-dev",
+      "a-prod"
+     ],
+     "set": [
+      {
+       "id": "a-net",
+       "tone": "n"
+      },
+      {
+       "id": "a-srv",
+       "tone": "n"
+      }
+     ],
+     "say": "Dans `environments/`, un dossier par environnement : **dev**, **prod**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "a-dev",
+       "to": "a-mods"
+      },
+      {
+       "from": "a-prod",
+       "to": "a-mods"
+      }
+     ],
+     "set": [
+      {
+       "id": "a-dev",
+       "tone": "y"
+      },
+      {
+       "id": "a-prod",
+       "tone": "y"
+      }
+     ],
+     "say": "Chaque environnement **appelle** les mêmes modules."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "env",
+   "label": "Un environnement",
+   "title": "Un environnement, c'est un module racine",
+   "body": [
+    "Chaque environnement a ses propres fichiers ; aucun n'hérite de l'autre."
+   ],
+   "show": [
+    "b-dev",
+    "b-main",
+    "b-prov",
+    "b-mod"
+   ],
+   "links": [
+    {
+     "from": "b-main",
+     "to": "b-mod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-main",
+       "tone": "y"
+      }
+     ],
+     "say": "`environments/dev` est un **module racine** : on y lance `terraform plan`."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-main",
+       "tone": "n"
+      },
+      {
+       "id": "b-prov",
+       "tone": "y"
+      }
+     ],
+     "say": "Il déclare le provider et le **backend**, et appelle le module."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "b-vals",
+       "tone": "y"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-prov",
+       "tone": "n"
+      }
+     ],
+     "say": "Ses **valeurs** propres sont dans un fichier : petite machine en dev."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-prod",
+      "b-pmain",
+      "b-pprov",
+      "b-pvals"
+     ],
+     "link": [
+      {
+       "from": "b-pmain",
+       "to": "b-mod"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-vals",
+       "tone": "i"
+      }
+     ],
+     "say": "`environments/prod` est **un autre** module racine, avec **ses propres** fichiers : il n'hérite pas de dev."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-vals",
+       "tone": "y"
+      },
+      {
+       "id": "b-pvals",
+       "tone": "y"
+      }
+     ],
+     "say": "Les deux appellent **le même module** ; seules les valeurs changent : plus grosse machine en prod."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "state",
+   "label": "Un state chacun",
+   "title": "Un state par environnement",
+   "body": [
+    "Une commande lancée en dev ne touche que le state de dev."
+   ],
+   "show": [
+    "c-dev",
+    "c-prod",
+    "c-sdev",
+    "c-sprod",
+    "c-idev",
+    "c-iprod"
+   ],
+   "links": [
+    {
+     "from": "c-dev",
+     "to": "c-sdev"
+    },
+    {
+     "from": "c-prod",
+     "to": "c-sprod"
+    },
+    {
+     "from": "c-sdev",
+     "to": "c-idev"
+    },
+    {
+     "from": "c-sprod",
+     "to": "c-iprod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-sdev",
+       "tone": "y"
+      },
+      {
+       "id": "c-sprod",
+       "tone": "y"
+      }
+     ],
+     "say": "Chaque dossier a **son** state."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-sdev",
+       "tone": "b"
+      },
+      {
+       "id": "c-sprod",
+       "tone": "b"
+      },
+      {
+       "id": "c-dev",
+       "tone": "y"
+      }
+     ],
+     "say": "Un `terraform destroy` lancé dans `dev`…"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-dev",
+      "c-sdev",
+      "c-idev"
+     ],
+     "label": "destroy",
+     "explain": [
+      "Terraform lit le state de dev…",
+      "…et ne détruit que ce qu'il contient."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-idev",
+       "tone": "r"
+      },
+      {
+       "id": "c-dev",
+       "tone": "v"
+      }
+     ],
+     "say": "…ne détruit que l'infra de dev : la prod n'est pas dans son state."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+stages: [validate, plan, deploy, cleanup]
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      variables:
+        TF_ENV: prod
+    - if: $CI_COMMIT_BRANCH == "dev"
+      variables:
+        TF_ENV: dev
+
+default:
+  image:
+    name: hashicorp/terraform:1.17
+    entrypoint: [""]
+
+variables:
+  TF_HTTP_USERNAME: gitlab-ci-token
+  TF_HTTP_PASSWORD: $CI_JOB_TOKEN
+  TF_IN_AUTOMATION: "true"
+
+.terraform:
+  before_script:
+    - cd environments/$TF_ENV
+    - terraform init -backend-config=backend.hcl
+
+fmt-validate:
+  extends: .terraform
+  stage: validate
+  script:
+    - terraform fmt -check -recursive ../..
+    - terraform validate
+
+plan:
+  extends: .terraform
+  stage: plan
+  script:
+    - terraform plan -var-file=$TF_ENV.tfvars -out=tfplan
+  artifacts:
+    paths:
+      - environments/$TF_ENV/tfplan
+    expire_in: 1 day
+
+apply:
+  extends: .terraform
+  stage: deploy
+  needs: [plan]
+  when: manual
+  environment:
+    name: $TF_ENV
+    on_stop: destroy
+  script:
+    - terraform apply tfplan
+    - terraform output
+
+destroy:
+  extends: .terraform
+  stage: cleanup
+  when: manual
+  environment:
+    name: $TF_ENV
+    action: stop
+  script:
+    - terraform destroy -auto-approve -var-file=$TF_ENV.tfvars

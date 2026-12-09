@@ -1,11 +1,11 @@
 ---
 title: "02 - Déclarer le provider AWS"
-description: "Écrire le bloc required_providers du provider hashicorp/aws et le bloc provider qui fixe la région eu-west-3, puis lancer terraform init."
+description: "Compléter le bloc required_providers du provider hashicorp/aws et le bloc provider qui fixe la région eu-west-3, puis lancer terraform init."
 ---
 
-Comme les fichiers locaux du lab [Créer sa première ressource Terraform](https://byte-layers.com/fr/labs/terraform-first-config), AWS se pilote par un **provider** : `hashicorp/aws`, qui traduit chaque ressource en appels à l'API d'AWS. Cette étape est un **objectif**.
+## 02.1 - Déclarer le provider et sa région
 
-## 02.1 - Le provider et sa région
+> ℹ️ Comme les fichiers locaux du lab [Créer sa première ressource Terraform](https://byte-layers.com/fr/labs/terraform-first-config), AWS se pilote par un **provider** : `hashicorp/aws`, qui traduit chaque ressource en appels à l'API d'AWS. Cette étape est un **objectif**.
 
 <!-- goal: configure, run -->
 
@@ -15,29 +15,31 @@ Créez le dossier du lab et placez-vous dedans :
 mkdir -p ~/byte-layers/terraform/aws-ec2 && cd ~/byte-layers/terraform/aws-ec2
 ```
 
-Le fichier `providers.tf` a deux blocs. Le bloc `terraform`, que vous connaissez, déclare le provider et épingle sa version : prenez la dernière listée sur sa page du registre, `6.75.0` au moment d'écrire ce lab. Le bloc **`provider "aws"`**, nouveau, règle le provider lui-même : ici, la **région** où créer les ressources. Les clés d'accès, elles, n'y figurent pas : le provider les lit seul dans `~/.aws/credentials`.
+> ℹ️ **Rappel : le provider.** Terraform ne sait rien d'AWS. Le bloc `terraform { required_providers { … } }` dit quel plugin télécharger (sa `source`) et quelle version épingler ; `terraform init` le télécharge. Le bloc `provider "aws"`, nouveau ici, règle ce plugin : pour AWS, la **région**.
 
-🚧 **À écrire** : créez `~/byte-layers/terraform/aws-ec2/providers.tf` à partir de ce squelette.
+Les clés d'accès n'y figurent pas : le provider les lit automatiquement dans `~/.aws/credentials`.
+
+🚧 **À compléter** : créez `~/byte-layers/terraform/aws-ec2/providers.tf` avec ce contenu, et remplacez chaque `____`.
 
 ```hcl
 terraform {
   required_providers {
     aws = {
-      # TODO : source, l'adresse du provider AWS dans le registre
-      # TODO : version, le numéro épinglé
+      source  = "hashicorp/aws"
+      version = "____" # la dernière version, sur la page du provider dans le registre
     }
   }
 }
 
 provider "aws" {
-  # TODO : region, le code de la région de Paris
+  region = "____" # le code de la région de Paris (01.1)
 }
 ```
 
-📖 [Provider AWS : Example Usage](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#example-usage) · [Les régions AWS](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
+📖 [Le provider AWS dans le registre](https://registry.terraform.io/providers/hashicorp/aws/latest) · [Les régions AWS](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
 
 ```hint
-Comme au lab 1 : `source  = "hashicorp/aws"` et `version = "6.75.0"`. Dans le bloc provider, `region = "eu-west-3"`.
+La version s'affiche en haut de la page du registre, à côté du nom du provider : `6.75.0` au moment d'écrire ce lab. La région de Paris : `eu-west-3`.
 ```
 
 ````solution
@@ -62,7 +64,7 @@ provider "aws" {
 Téléchargez le provider, comme au premier lab :
 
 ```exec
-terraform init
+cd ~/byte-layers/terraform/aws-ec2 && terraform init
 ```
 
 Le provider AWS est gros, plus de 100 Mo : le téléchargement prend un moment. Terraform conclut :
@@ -79,8 +81,9 @@ Terraform has been successfully initialized!
 ```verify
 D=~/byte-layers/terraform/aws-ec2
 [ -f "$D/providers.tf" ] || { echo "Pas de providers.tf dans $D."; exit 1; }
+grep -q '____' "$D/providers.tf" && { echo "providers.tf : il reste une valeur ____ à remplir."; exit 1; }
 grep -Eq 'source *= *"hashicorp/aws"' "$D/providers.tf" || { echo "providers.tf : il manque source = \"hashicorp/aws\"."; exit 1; }
-grep -Eq 'provider *"aws"' "$D/providers.tf" || { echo "providers.tf : il manque le bloc provider \"aws\"."; exit 1; }
+grep -Eq 'version *= *"[~>=< ]*[0-9]+\.[0-9]+' "$D/providers.tf" || { echo "providers.tf : version doit être un numéro, 6.75.0 par exemple."; exit 1; }
 grep -Eq 'region *= *"eu-west-3"' "$D/providers.tf" || { echo "providers.tf : region doit valoir \"eu-west-3\", la région de Paris."; exit 1; }
 [ -d "$D/.terraform" ] || { echo "Pas de dossier .terraform : lancez terraform init dans $D."; exit 1; }
 echo "Le provider AWS est déclaré et installé."

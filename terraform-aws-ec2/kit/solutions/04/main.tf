@@ -23,7 +23,7 @@ data "aws_ami" "al2023" {
 }
 
 resource "aws_security_group" "ssh" {
-  name        = "byte-layers-ssh"
+  name        = "${var.learner}-ssh"
   description = "SSH depuis une seule IP"
   ingress {
     description = "SSH"
@@ -32,14 +32,18 @@ resource "aws_security_group" "ssh" {
     protocol    = "tcp"
     cidr_blocks = ["${var.my_ip}/32"]
   }
+  tags = {
+    Owner = var.learner
+  }
 }
 
 resource "aws_instance" "web" {
   ami                    = data.aws_ami.al2023.id
   instance_type          = sort(data.aws_ec2_instance_types.free.instance_types)[0]
-  key_name               = var.key_name
+  key_name               = var.learner
   vpc_security_group_ids = [aws_security_group.ssh.id]
   tags = {
-    Name = "byte-layers-lab"
+    Name  = "${var.learner}-lab"
+    Owner = var.learner
   }
 }
