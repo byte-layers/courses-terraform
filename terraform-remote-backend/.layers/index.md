@@ -178,7 +178,7 @@ step: secrets
 
 `backend.hcl` ne contient que des adresses et des noms : il se versionne avec le code. Le jeton ou la clé d'accès au backend passent par une **variable d'environnement**, `AWS_SECRET_ACCESS_KEY` pour l'exemple `s3` ci-dessus, `TF_HTTP_PASSWORD` pour le backend `http` de GitLab, jamais par un fichier versionné.
 
-> ⚖️ **Remarque.** Un backend distant protège le state, mais le state reste un secret : quiconque peut le lire lit les mots de passe qu'il contient. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
+> ⚖️ **Remarque.** Le state ne contient pas le jeton d'accès au backend, mais il contient les valeurs de chaque ressource créée, secrets compris : le mot de passe d'une base de données, une clé générée par Terraform. Quiconque peut lire le state lit donc ces secrets. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
 
 ## 9 - Trois questions sur le bloc backend
 

@@ -680,7 +680,7 @@
    ],
    "in": "f-be",
    "title": "state",
-   "sub": "lui aussi un secret"
+   "sub": "mots de passe des ressources"
   }
  ],
  "steps": [
@@ -1385,7 +1385,7 @@
        "to": "f-state"
       }
      ],
-     "say": "Le **state** lui-même contient des mots de passe : ses droits se règlent comme ceux d'un coffre."
+     "say": "Le **state** ne contient pas le jeton, mais les valeurs des ressources créées, **secrets compris** : le mot de passe d'une base de données, par exemple."
     },
     {
      "do": "wait",
