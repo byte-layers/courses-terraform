@@ -5,7 +5,7 @@ description: "Écrire le .gitignore qui garde hors de Git les states, les valeur
 
 ## 01.1 - Garder states et valeurs personnelles hors de Git
 
-> ℹ️ **Cette étape.** Le code du projet va dans un dépôt Git, sur GitLab. Ses states, ses valeurs personnelles et ses clés, eux, n'y vont jamais. Cette étape est un **support**.
+> ℹ️ Le code du projet va dans un dépôt Git, sur GitLab. Ses states, ses valeurs personnelles et ses clés, eux, n'y vont jamais. Cette étape est un **support**.
 
 Un state contient les attributs de chaque ressource, parfois des secrets en clair ; `terraform.tfvars` contient votre nom et votre IP ; `.terraform/` contient les providers téléchargés, des centaines de mégaoctets. Le fichier `.gitignore` liste ce que Git doit ignorer.
 

@@ -5,7 +5,7 @@ description: "Déclarer le backend de prod sous son propre nom, l'initialiser, c
 
 ## 04.1 - Déclarer le backend de prod sous son propre nom
 
-> ℹ️ **Cette étape.** Prod suit le même chemin que dev, sous un autre nom. Cette étape est un **objectif**, **moins guidée** : vous avez fait dev.
+> ℹ️ Le state de prod suit le même chemin que celui de dev à l'étape 03, sous un autre nom. Cette étape est un **objectif**, **moins guidée** : vous avez fait dev.
 
 <!-- goal: configure, run -->
 

@@ -5,7 +5,7 @@ description: "Relever le numéro de votre projet GitLab, créer un jeton d'accè
 
 ## 02.1 - Relever le numéro du projet
 
-> ℹ️ **Cette étape.** Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a qu'une vérification automatique : qu'aucun jeton n'est écrit dans vos fichiers.
+> ℹ️ Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a qu'une vérification automatique : qu'aucun jeton n'est écrit dans vos fichiers.
 
 Chaque projet GitLab a un numéro, son **Project ID**. Sur la page de votre projet GitLab, le menu **⋮** en haut à droite propose **Copy project ID**. Notez ce numéro : l'adresse du backend le contient.
 

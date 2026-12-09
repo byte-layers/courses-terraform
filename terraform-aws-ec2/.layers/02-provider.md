@@ -5,7 +5,7 @@ description: "Compléter le bloc required_providers du provider hashicorp/aws et
 
 ## 02.1 - Déclarer le provider et sa région
 
-> ℹ️ **Cette étape.** Comme les fichiers locaux du lab [Créer sa première ressource Terraform](https://byte-layers.com/fr/labs/terraform-first-config), AWS se pilote par un **provider** : `hashicorp/aws`, qui traduit chaque ressource en appels à l'API d'AWS. Cette étape est un **objectif**.
+> ℹ️ Comme les fichiers locaux du lab [Créer sa première ressource Terraform](https://byte-layers.com/fr/labs/terraform-first-config), AWS se pilote par un **provider** : `hashicorp/aws`, qui traduit chaque ressource en appels à l'API d'AWS. Cette étape est un **objectif**.
 
 <!-- goal: configure, run -->
 

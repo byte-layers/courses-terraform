@@ -5,7 +5,7 @@ description: "Écrire l'environnement dev : provider, variables, appel du module
 
 ## 03.1 - Écrire l'environnement dev
 
-> ℹ️ **Cette étape.** `environments/dev` est un **module racine** : on y lance Terraform. Il déclare le provider, appelle le module `ec2` et rend ses sorties. Cette étape est un **objectif**.
+> ℹ️ `environments/dev` est un **module racine** : on y lance Terraform. Il déclare le provider, appelle le module `ec2` et rend ses sorties. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 

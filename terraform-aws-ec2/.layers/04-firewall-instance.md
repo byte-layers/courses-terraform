@@ -5,7 +5,7 @@ description: "Déclarer votre nom et votre IP en variables, compléter un securi
 
 ## 04.1 - Déclarer votre nom et votre IP en variables
 
-> ℹ️ **Cette étape.** Vous avez le type et l'image. Il reste à créer la machine, et le **pare-feu** qui la protège. Cette étape est un **objectif**.
+> ℹ️ À l'étape 03, vous avez choisi le type et l'image. Il reste à créer la machine, et le **pare-feu** qui la protège. Cette étape est un **objectif**.
 
 <!-- goal: configure, secure -->
 

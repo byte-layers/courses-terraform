@@ -5,7 +5,7 @@ description: "Se connecter à la machine avec la clé privée de votre paire, li
 
 ## 05.1 - Entrer dans la machine en SSH
 
-> ℹ️ **Cette étape.** La machine tourne, le port 22 est ouvert à votre IP, et AWS a installé votre clé publique sur la machine. 05.1 est un **objectif**, 05.2 une **expérience**.
+> ℹ️ La machine tourne, le port 22 est ouvert à votre IP, et AWS a installé votre clé publique sur la machine. 05.1 est un **objectif**, 05.2 une **expérience**.
 
 <!-- goal: connect, observe -->
 

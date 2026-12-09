@@ -5,7 +5,7 @@ description: "Détruire la machine et le security group avec terraform destroy, 
 
 ## 06.1 - Détruire la machine, puis vérifier
 
-> ⚠️ **Cette étape.** Une machine EC2 compte ses heures tant qu'elle tourne, et son IP publique aussi : dans l'offre gratuite, elles consomment votre quota ou vos crédits ; hors offre, elles sont facturées. Cette étape est un **objectif** : ne la sautez pas.
+> ⚠️ Une machine EC2 compte ses heures tant qu'elle tourne, et son IP publique aussi : dans l'offre gratuite, elles consomment votre quota ou vos crédits ; hors offre, elles sont facturées. Cette étape est un **objectif** : ne la sautez pas.
 
 <!-- goal: run, observe -->
 

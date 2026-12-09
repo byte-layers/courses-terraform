@@ -5,7 +5,7 @@ description: "Vérifier que la machine du lab EC2 est détruite, puis créer les
 
 ## 01.1 - Créer les dossiers du projet
 
-> ℹ️ **Cette étape.** Le projet a deux dossiers : `modules/`, le code réutilisable, et `environments/`, un dossier par environnement. Cette étape est un **support**.
+> ℹ️ Le projet a deux dossiers : `modules/`, le code réutilisable, et `environments/`, un dossier par environnement. Cette étape est un **support**.
 
 Si la machine du lab EC2 tourne encore, elle s'ajoutera aux deux machines de ce lab et consommera des heures pour rien. Si le dossier de ce lab existe, vérifiez que son state est vide :
 

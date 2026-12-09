@@ -5,7 +5,7 @@ description: "Déplacer les sources de données, le security group et l'instance
 
 ## 02.1 - Déplacer la machine et son pare-feu dans le module
 
-> ℹ️ **Cette étape.** Le module reprend le code du lab EC2. Ce qui change : il ne connaît ni votre nom, ni votre IP, ni son environnement ; tout lui arrive par ses variables. Cette étape est un **objectif**.
+> ℹ️ Le module reprend le code du lab EC2. Ce qui change : il ne connaît ni votre nom, ni votre IP, ni son environnement ; tout lui arrive par ses variables. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 

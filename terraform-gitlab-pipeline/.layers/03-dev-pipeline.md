@@ -5,7 +5,7 @@ description: "Pousser le pipeline sur la branche dev, lire le plan dans le journ
 
 ## 03.1 - Pousser le pipeline sur la branche dev
 
-> ℹ️ **Cette étape.** Le pipeline est écrit ; il tourne dès qu'il arrive sur une branche que `workflow:rules` connaît. Cette étape est un **objectif** : vous livrez dev sans lancer Terraform sur votre poste. Elle se passe surtout dans votre projet GitLab, et se constate par des captures.
+> ℹ️ Le pipeline est écrit ; il tourne dès qu'il arrive sur une branche que `workflow:rules` connaît. Cette étape est un **objectif** : vous livrez dev sans lancer Terraform sur votre poste. Elle se passe surtout dans votre projet GitLab, et se constate par des captures.
 
 <!-- goal: run -->
 

@@ -5,7 +5,7 @@ description: "Compléter .gitlab-ci.yml : un environnement par branche avec work
 
 ## 02.1 - Choisir l'environnement selon la branche
 
-> ℹ️ **Cette étape.** Le pipeline vit dans un fichier, `.gitlab-ci.yml`, à la racine du dépôt. Vous l'écrivez en trois parties, dans l'ordre où il s'exécute. Cette étape est un **objectif**.
+> ℹ️ Le pipeline vit dans un fichier, `.gitlab-ci.yml`, à la racine du dépôt. Vous l'écrivez en trois parties, dans l'ordre où il s'exécute. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 
