@@ -102,7 +102,7 @@ Copiez la `ssh_command` du journal, et lancez-la sur votre poste : le pare-feu e
 
 Dans **Operate**, puis **Environments** : l'environnement `dev` existe, avec le dernier déploiement, le job `apply`, et un bouton **Stop** relié au job `destroy` par `on_stop`.
 
-![Operate > Environments : l'environnement dev, déployé par le pipeline](assets/pl-dev-environments.png)
+![Operate > Environments : l'environnement dev, déployé par le pipeline ; à droite, le carré rouge est le bouton Stop](assets/pl-dev-environments.png)
 
 > ⚠️ **`The saved plan is stale`** ou **`Saved plan is stale`** : le state a changé depuis le plan, par un autre pipeline ou un `apply` sur un poste. Un plan enregistré ne s'applique qu'au state qu'il a lu : relancez le pipeline (**Run pipeline** sur `dev`), relisez le nouveau plan, puis appliquez-le.
 
