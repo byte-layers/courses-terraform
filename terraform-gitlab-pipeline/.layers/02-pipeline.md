@@ -3,9 +3,9 @@ title: "02 - Écrire le pipeline"
 description: "Compléter .gitlab-ci.yml : un environnement par branche avec workflow:rules, l'image de Terraform et l'accès au state par le jeton du job, les jobs de vérification et de plan enregistré, puis les jobs manuels apply et destroy."
 ---
 
-Le pipeline vit dans un fichier, `.gitlab-ci.yml`, à la racine du dépôt. Vous l'écrivez en trois parties, dans l'ordre où il s'exécute. Cette étape est un **objectif**.
-
 ## 02.1 - Choisir l'environnement selon la branche
+
+> ℹ️ **Cette étape.** Le pipeline vit dans un fichier, `.gitlab-ci.yml`, à la racine du dépôt. Vous l'écrivez en trois parties, dans l'ordre où il s'exécute. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 

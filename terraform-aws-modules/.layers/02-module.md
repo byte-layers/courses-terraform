@@ -3,9 +3,9 @@ title: "02 - Écrire le module ec2"
 description: "Déplacer les sources de données, le security group et l'instance du lab EC2 dans modules/ec2, rendre l'environnement et la taille variables, puis déclarer les entrées et les sorties du module."
 ---
 
-Le module reprend le code du lab EC2. Ce qui change : il ne connaît ni votre nom, ni votre IP, ni son environnement ; tout lui arrive par ses variables. Cette étape est un **objectif**.
-
 ## 02.1 - Déplacer la machine et son pare-feu dans le module
+
+> ℹ️ **Cette étape.** Le module reprend le code du lab EC2. Ce qui change : il ne connaît ni votre nom, ni votre IP, ni son environnement ; tout lui arrive par ses variables. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 

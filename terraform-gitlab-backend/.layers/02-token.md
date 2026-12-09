@@ -3,9 +3,9 @@ title: "02 - Donner à Terraform un accès au projet"
 description: "Relever le numéro de votre projet GitLab, créer un jeton d'accès personnel de portée api, puis le passer à Terraform par TF_HTTP_USERNAME et TF_HTTP_PASSWORD, sans l'écrire dans aucun fichier."
 ---
 
-Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a pas de vérification automatique, sauf pour vos fichiers.
-
 ## 02.1 - Relever le numéro du projet
+
+> ℹ️ **Cette étape.** Terraform va lire et écrire les states par l'API de GitLab : il lui faut le numéro du projet et un jeton. Cette étape est un **support** : elle se passe surtout dans l'interface de GitLab, et n'a pas de vérification automatique, sauf pour vos fichiers.
 
 Chaque projet GitLab a un numéro, son **Project ID**. Sur la page de votre projet GitLab, le menu **⋮** en haut à droite propose **Copy project ID**. Notez ce numéro : l'adresse du backend le contient.
 

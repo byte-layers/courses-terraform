@@ -213,8 +213,8 @@
     2.6,
     1
    ],
-   "title": "terraform { backend \"…\" }",
-   "sub": "un mot choisit la famille"
+   "title": "backend \"http\" { }",
+   "sub": "le type, entre guillemets : http, s3, gcs…"
   },
   {
    "id": "c-code",
@@ -347,6 +347,70 @@
    "sub": "verrou et plans à distance"
   },
   {
+   "id": "n-code",
+   "kind": "node",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    3,
+    1
+   ],
+   "title": "bucket = var.nom",
+   "sub": "dans le bloc backend"
+  },
+  {
+   "id": "n-init",
+   "kind": "node",
+   "at": [
+    2,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    3,
+    1
+   ],
+   "title": "1. terraform init",
+   "sub": "lit le backend en premier"
+  },
+  {
+   "id": "n-vars",
+   "kind": "node",
+   "at": [
+    2,
+    5.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "title": "2. les variables",
+   "sub": "lues ensuite"
+  },
+  {
+   "id": "n-err",
+   "kind": "node",
+   "at": [
+    13.5,
+    0
+   ],
+   "tone": "r",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "title": "Error:",
+   "sub": "Variables not allowed"
+  },
+  {
    "id": "d-code",
    "kind": "node",
    "at": [
@@ -360,23 +424,7 @@
     1
    ],
    "title": "backend \"s3\" { }",
-   "sub": "providers.tf : vide ou incomplet"
-  },
-  {
-   "id": "d-var",
-   "kind": "node",
-   "at": [
-    -11,
-    3
-   ],
-   "tone": "r",
-   "size": [
-    10,
-    2.6,
-    1
-   ],
-   "title": "bucket = var.nom",
-   "sub": "refusé : pas de variable ici"
+   "sub": "providers.tf : le bloc, vide"
   },
   {
    "id": "d-hcl",
@@ -392,7 +440,7 @@
     1
    ],
    "title": "backend.hcl",
-   "sub": "bucket, key, region"
+   "sub": "bucket = \"equipe-state\""
   },
   {
    "id": "d-init",
@@ -414,17 +462,17 @@
    "id": "d-be",
    "kind": "node",
    "at": [
-    13,
+    13.5,
     0
    ],
    "tone": "b",
    "size": [
-    7.5,
+    8,
     3,
     1
    ],
-   "title": "backend",
-   "sub": "complet"
+   "title": "backend complet",
+   "sub": "bloc + fichier"
   },
   {
    "id": "e-rec",
@@ -819,7 +867,7 @@
    "label": "Les familles",
    "title": "Où ranger le state : trois familles",
    "body": [
-    "Le mot du bloc backend choisit où vit le state, et comment il se verrouille."
+    "Le type du bloc backend choisit où vit le state, et comment il se verrouille."
    ],
    "show": [
     "c-tf"
@@ -838,7 +886,7 @@
        "tone": "y"
       }
      ],
-     "say": "Le bloc `backend` porte un mot : il choisit **où** vit le state."
+     "say": "Le **type** écrit dans le bloc `backend`, ici `http`, choisit **où** vit le state."
     },
     {
      "do": "wait",
@@ -923,11 +971,112 @@
    ]
   },
   {
-   "id": "partial",
-   "label": "Lu en premier",
-   "title": "Le bloc backend est lu avant tout le reste",
+   "id": "novar",
+   "label": "Pas de variable",
+   "title": "Pas de variable dans le bloc backend",
    "body": [
-    "Ce qui change d'un environnement à l'autre se donne à l'init."
+    "terraform init lit le backend avant de connaître les variables."
+   ],
+   "show": [
+    "n-code"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "n-code",
+       "tone": "y"
+      }
+     ],
+     "say": "Le nom du bucket vient d'une variable…"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "n-init",
+       "tone": "y"
+      }
+     ],
+     "link": [
+      {
+       "from": "n-code",
+       "to": "n-init"
+      }
+     ],
+     "set": [
+      {
+       "id": "n-code",
+       "tone": "n"
+      }
+     ],
+     "say": "…mais `terraform init` lit le bloc backend **en premier**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "n-vars",
+       "tone": "y"
+      }
+     ],
+     "set": [
+      {
+       "id": "n-init",
+       "tone": "n"
+      }
+     ],
+     "say": "Les variables ne sont lues qu'**ensuite** : à ce moment, `var.nom` n'existe pas."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "n-err"
+     ],
+     "link": [
+      {
+       "from": "n-init",
+       "to": "n-err"
+      }
+     ],
+     "set": [
+      {
+       "id": "n-vars",
+       "tone": "n"
+      }
+     ],
+     "say": "L'init s'arrête : **Variables not allowed**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "partial",
+   "label": "Configuration partielle",
+   "title": "Compléter le bloc à l'init",
+   "body": [
+    "Le bloc reste vide ; un fichier donné à l'init le complète."
    ],
    "show": [
     "d-code"
@@ -946,7 +1095,7 @@
        "tone": "y"
       }
      ],
-     "say": "Le bloc `backend` est lu **à l'init**, avant les variables."
+     "say": "Dans le code, le bloc `backend` reste **vide**."
     },
     {
      "do": "wait",
@@ -955,7 +1104,10 @@
     {
      "do": "scene",
      "show": [
-      "d-var"
+      {
+       "id": "d-hcl",
+       "tone": "y"
+      }
      ],
      "set": [
       {
@@ -963,24 +1115,7 @@
        "tone": "n"
       }
      ],
-     "say": "Une variable y est donc **refusée**."
-    },
-    {
-     "do": "wait",
-     "ms": 900
-    },
-    {
-     "do": "scene",
-     "hide": [
-      "d-var"
-     ],
-     "show": [
-      {
-       "id": "d-hcl",
-       "tone": "y"
-      }
-     ],
-     "say": "Les réglages vont dans un fichier à part, `backend.hcl`."
+     "say": "Ses réglages vont dans un fichier à part, `backend.hcl`."
     },
     {
      "do": "wait",
@@ -1015,7 +1150,7 @@
        "tone": "n"
       }
      ],
-     "say": "`terraform init -backend-config` **assemble** les deux : c'est une configuration partielle."
+     "say": "`terraform init -backend-config=backend.hcl` **assemble** les deux."
     },
     {
      "do": "wait",

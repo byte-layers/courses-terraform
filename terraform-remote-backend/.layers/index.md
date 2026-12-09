@@ -105,24 +105,43 @@ questions:
     explanation: "Le partage et le verrou partagé sont la raison d'être d'un backend distant ; la vitesse des plans ne change pas."
 ```
 
-## 5 - Le bloc backend est lu avant tout le reste
+## 5 - Pas de variable dans le bloc backend
+
+```scene
+lesson: assets/terraform-remote-backend.scene.json
+step: novar
+```
+
+`terraform init` lit le bloc `backend` **en premier**, avant de connaître les variables. Écrire `bucket = var.nom` dans ce bloc arrête l'init :
+
+```text
+Error: Variables not allowed
+```
+
+Ni variables, ni locals, ni références : le bloc n'accepte que des valeurs écrites en dur. OpenTofu, depuis sa version 1.8, y accepte variables et locals.
+
+## 6 - Compléter le bloc à l'init
 
 ```scene
 lesson: assets/terraform-remote-backend.scene.json
 step: partial
 ```
 
-Terraform lit le bloc `backend` **à l'init**, avant les variables : il n'y accepte ni `var.…`, ni locals, ni références (OpenTofu, depuis sa version 1.8, y accepte variables et locals). Ce qui change d'un environnement à l'autre va donc dans un fichier à part, donné à l'init : c'est une **configuration partielle**.
+Ce qui change d'un environnement à l'autre va donc dans un fichier à part, donné à l'init : c'est une **configuration partielle**. Le bloc reste vide dans le code :
 
 ```hcl
-# providers.tf : le bloc reste incomplet
+# providers.tf
 terraform {
   backend "s3" {
     use_lockfile = true
   }
 }
+```
 
-# backend.hcl : le reste, un fichier par environnement
+Et le fichier le complète, un par environnement :
+
+```hcl
+# backend.hcl
 bucket = "equipe-state"
 key    = "boutique/prod.tfstate"
 region = "eu-west-3"
@@ -130,7 +149,7 @@ region = "eu-west-3"
 
 `terraform init -backend-config=backend.hcl` assemble les deux.
 
-## 6 - Un backend, plusieurs states
+## 7 - Un backend, plusieurs states
 
 ```scene
 lesson: assets/terraform-remote-backend.scene.json
@@ -139,7 +158,7 @@ step: states
 
 Le **backend** est l'endroit et la façon de ranger ; le **state** est ce qui y est rangé. Alice et Karim gèrent une recette et une production : avec un seul state, un `destroy` de la recette emporterait la production. Ils gardent donc **un state par environnement**, dans le même backend, chacun sous son nom. Ce nom se donne dans `backend.hcl` : la `key` pour `s3`, le dernier mot de l'adresse pour `http` vers GitLab, `…/terraform/state/recette`. Les **workspaces** de Terraform sont une autre façon de donner plusieurs states à une même configuration.
 
-## 7 - Les secrets restent hors des fichiers
+## 8 - Les secrets restent hors des fichiers
 
 ```scene
 lesson: assets/terraform-remote-backend.scene.json
@@ -150,7 +169,7 @@ step: secrets
 
 > ⚖️ **Remarque.** Un backend distant protège le state, mais le state reste un secret : quiconque peut le lire lit les mots de passe qu'il contient. Les droits sur le backend se règlent comme ceux d'un coffre. OpenTofu sait en plus chiffrer le state lui-même, côté client, avant de l'envoyer.
 
-## 8 - Trois questions sur le bloc backend
+## 9 - Trois questions sur le bloc backend
 
 ```quiz
 title: "Le bloc backend"

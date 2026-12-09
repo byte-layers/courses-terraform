@@ -3,9 +3,9 @@ title: "01 - Préparer les variables et les runners du pipeline"
 description: "Ranger la clé d'accès AWS, votre nom et votre IP dans les variables CI/CD de votre projet GitLab, puis vérifier qu'un runner prendra les jobs."
 ---
 
-Le pipeline tourne sur une machine de GitLab, pas sur votre poste : il n'a ni votre `~/.aws/credentials`, ni votre `terraform.tfvars`, que Git ignore. Tout cela passe par des **variables CI/CD**. Cette étape est un **support** : elle se passe dans l'interface de GitLab, et se constate par des captures.
-
 ## 01.1 - Ranger les secrets dans les variables CI/CD
+
+> ℹ️ **Cette étape.** Le pipeline tourne sur une machine de GitLab, pas sur votre poste : il n'a ni votre `~/.aws/credentials`, ni votre `terraform.tfvars`, que Git ignore. Tout cela passe par des **variables CI/CD**. Cette étape est un **support** : elle se passe dans l'interface de GitLab, et se constate par des captures.
 
 Dans votre projet GitLab : **Settings**, puis **CI/CD**, section **Variables**, **Add variable**. Créez ces quatre variables :
 

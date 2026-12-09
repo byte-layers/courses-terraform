@@ -3,9 +3,9 @@ title: "03 - Ranger le state de dev dans GitLab"
 description: "Créer la machine de dev avec un state local, déclarer le backend http et sa configuration partielle, migrer le state dans GitLab, puis constater depuis deux terminaux que GitLab verrouille le state."
 ---
 
-Le state de dev quitte votre poste pour GitLab. Cette étape est un **objectif**, avec une **expérience** en 03.4. Faites-la dans le terminal où vous avez passé le jeton (02.3).
-
 ## 03.1 - Créer la machine de dev, state sur le poste
+
+> ⚠️ **Cette étape.** Le state de dev quitte votre poste pour GitLab. Cette étape est un **objectif**, avec une **expérience** en 03.4. Faites-la dans le terminal où vous avez passé le jeton (02.3).
 
 <!-- goal: run -->
 

@@ -3,9 +3,9 @@ title: "04 - Ouvrir SSH et créer la machine"
 description: "Déclarer votre nom et votre IP en variables, compléter un security group qui n'ouvre SSH qu'à votre IP, puis la ressource aws_instance avec le type et l'image de l'étape 03 ; lire le plan, appliquer."
 ---
 
-Vous avez le type et l'image. Il reste à créer la machine, et le **pare-feu** qui la protège. Cette étape est un **objectif**.
-
 ## 04.1 - Déclarer votre nom et votre IP en variables
+
+> ℹ️ **Cette étape.** Vous avez le type et l'image. Il reste à créer la machine, et le **pare-feu** qui la protège. Cette étape est un **objectif**.
 
 <!-- goal: configure, secure -->
 

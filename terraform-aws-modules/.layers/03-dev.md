@@ -3,9 +3,9 @@ title: "03 - Appeler le module depuis dev"
 description: "Écrire l'environnement dev : provider, variables, appel du module ec2, sorties, valeurs de dev dans dev.tfvars et valeurs personnelles dans terraform.tfvars ; init, plan avec -var-file, apply, puis SSH."
 ---
 
-`environments/dev` est un **module racine** : on y lance Terraform. Il déclare le provider, appelle le module `ec2` et rend ses sorties. Cette étape est un **objectif**.
-
 ## 03.1 - Écrire l'environnement dev
+
+> ℹ️ **Cette étape.** `environments/dev` est un **module racine** : on y lance Terraform. Il déclare le provider, appelle le module `ec2` et rend ses sorties. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 

@@ -3,9 +3,9 @@ title: "03 - Livrer dev par la branche dev"
 description: "Pousser le pipeline sur la branche dev, lire le plan dans le journal du job, appliquer ce plan par le job manuel, se connecter à la machine, puis la détruire par le job destroy."
 ---
 
-Le pipeline est écrit ; il tourne dès qu'il arrive sur une branche que `workflow:rules` connaît. Cette étape est un **objectif** : vous livrez dev sans lancer Terraform sur votre poste. Elle se passe surtout dans votre projet GitLab, et se constate par des captures.
-
 ## 03.1 - Pousser le pipeline sur la branche dev
+
+> ℹ️ **Cette étape.** Le pipeline est écrit ; il tourne dès qu'il arrive sur une branche que `workflow:rules` connaît. Cette étape est un **objectif** : vous livrez dev sans lancer Terraform sur votre poste. Elle se passe surtout dans votre projet GitLab, et se constate par des captures.
 
 <!-- goal: run -->
 

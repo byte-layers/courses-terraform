@@ -3,9 +3,9 @@ title: "03 - Demander une machine gratuite et son image"
 description: "Compléter deux sources de données : aws_ec2_instance_types filtrée sur l'offre gratuite, et aws_ami pour la dernière image Amazon Linux 2023 ; lire leurs réponses par des outputs, sans rien créer."
 ---
 
-Une machine EC2 se décrit par deux choix. Son **type d'instance** fixe sa taille, processeurs et mémoire, et son prix. Son **AMI** (Amazon Machine Image) est l'image du disque de départ : le système installé. Plutôt que de les recopier depuis la console, vous allez les **demander** à AWS. Cette étape est un **objectif**.
-
 ## 03.1 - Demander à AWS les types gratuits et une image
+
+> ℹ️ **Cette étape.** Une machine EC2 se décrit par deux choix. Son **type d'instance** fixe sa taille, processeurs et mémoire, et son prix. Son **AMI** (Amazon Machine Image) est l'image du disque de départ : le système installé. Plutôt que de les recopier depuis la console, vous allez les **demander** à AWS. Cette étape est un **objectif**.
 
 <!-- goal: configure -->
 

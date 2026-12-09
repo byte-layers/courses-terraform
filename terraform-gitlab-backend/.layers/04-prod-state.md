@@ -3,9 +3,9 @@ title: "04 - Ranger le state de prod, puis détruire"
 description: "Déclarer le backend de prod sous son propre nom, l'initialiser, constater les deux states dans GitLab, puis détruire la machine de dev depuis le state rangé dans GitLab."
 ---
 
-Prod suit le même chemin que dev, sous un autre nom. Cette étape est un **objectif**, **moins guidée** : vous avez fait dev.
-
 ## 04.1 - Déclarer le backend de prod sous son propre nom
+
+> ℹ️ **Cette étape.** Prod suit le même chemin que dev, sous un autre nom. Cette étape est un **objectif**, **moins guidée** : vous avez fait dev.
 
 <!-- goal: configure, run -->
 

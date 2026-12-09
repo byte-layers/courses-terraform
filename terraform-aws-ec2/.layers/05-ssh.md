@@ -3,9 +3,9 @@ title: "05 - Se connecter en SSH"
 description: "Se connecter à la machine avec la clé privée de votre paire, lire son système, puis changer l'IP autorisée pour voir le security group couper l'accès, et le rétablir."
 ---
 
-La machine tourne, le port 22 est ouvert à votre IP, et AWS a installé votre clé publique sur la machine. 05.1 est un **objectif**, 05.2 une **expérience**.
-
 ## 05.1 - Entrer dans la machine en SSH
+
+> ℹ️ **Cette étape.** La machine tourne, le port 22 est ouvert à votre IP, et AWS a installé votre clé publique sur la machine. 05.1 est un **objectif**, 05.2 une **expérience**.
 
 <!-- goal: connect, observe -->
 

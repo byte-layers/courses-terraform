@@ -3,9 +3,9 @@ title: "01 - Créer l'arborescence du projet"
 description: "Vérifier que la machine du lab EC2 est détruite, puis créer les dossiers modules/ec2, environments/dev et environments/prod."
 ---
 
-Le projet a deux dossiers : `modules/`, le code réutilisable, et `environments/`, un dossier par environnement. Cette étape est un **support**.
-
 ## 01.1 - Créer les dossiers du projet
+
+> ℹ️ **Cette étape.** Le projet a deux dossiers : `modules/`, le code réutilisable, et `environments/`, un dossier par environnement. Cette étape est un **support**.
 
 Une machine du lab EC2 encore en marche compterait ses heures en double. Si le dossier de ce lab existe, vérifiez que son state est vide :
 

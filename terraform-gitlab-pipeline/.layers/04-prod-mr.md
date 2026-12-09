@@ -3,9 +3,9 @@ title: "04 - Livrer prod par une merge request"
 description: "Fusionner dev dans main par une merge request, lire le plan de prod, l'appliquer puis le détruire par les jobs manuels, et faire le ménage des secrets."
 ---
 
-En GitOps, livrer en prod, c'est fusionner dans `main`. Cette étape est un **objectif**, **moins guidée** : les jobs sont les mêmes qu'en dev, seul l'environnement change.
-
 ## 04.1 - Fusionner dev dans main
+
+> ℹ️ **Cette étape.** En GitOps, livrer en prod, c'est fusionner dans `main`. Cette étape est un **objectif**, **moins guidée** : les jobs sont les mêmes qu'en dev, seul l'environnement change.
 
 <!-- goal: run -->
 

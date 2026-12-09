@@ -3,9 +3,9 @@ title: "04 - Ajouter prod, puis tout détruire"
 description: "Créer l'environnement prod à partir de dev avec d'autres valeurs, constater que chaque environnement a son state, détruire dev sans toucher à prod, puis détruire prod."
 ---
 
-Un second environnement ne demande pas de nouveau code : le même module, d'autres valeurs. Cette étape est un **objectif**, avec une **expérience** en 04.2. Elle est **moins guidée** : vous avez écrit dev, prod en est la copie.
-
 ## 04.1 - Créer prod avec d'autres valeurs
+
+> ℹ️ **Cette étape.** Un second environnement ne demande pas de nouveau code : le même module, d'autres valeurs. Cette étape est un **objectif**, avec une **expérience** en 04.2. Elle est **moins guidée** : vous avez écrit dev, prod en est la copie.
 
 <!-- goal: configure, run -->
 

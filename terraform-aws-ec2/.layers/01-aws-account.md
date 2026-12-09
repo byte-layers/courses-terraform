@@ -3,9 +3,9 @@ title: "01 - Préparer votre accès AWS"
 description: "Avec un compte de formation ou votre propre compte : entrer dans la console en région de Paris, ranger les clés d'accès de Terraform dans ~/.aws/credentials, puis la clé privée SSH dans ~/.ssh."
 ---
 
-Terraform agit sur AWS **en votre nom** : il lui faut une identité et une clé d'accès. Et pour entrer dans la machine, il vous faudra une clé SSH. Cette étape est un **support** : elle se fait une fois, surtout dans la console web d'AWS.
-
 ## 01.1 - Entrer dans un compte de formation
+
+> ℹ️ **Cette étape.** Terraform agit sur AWS **en votre nom** : il lui faut une identité et une clé d'accès. Et pour entrer dans la machine, il vous faudra une clé SSH. Cette étape est un **support** : elle se fait une fois, surtout dans la console web d'AWS.
 
 > ℹ️ **Deux pistes.** Votre formateur vous a remis un compte de formation : suivez cette section, puis passez à 01.3. Vous utilisez votre propre compte AWS : passez directement à 01.2.
 
