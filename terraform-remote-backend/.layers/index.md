@@ -156,7 +156,18 @@ lesson: assets/terraform-remote-backend.scene.json
 step: states
 ```
 
-Le **backend** est l'endroit et la façon de ranger ; le **state** est ce qui y est rangé. Alice et Karim gèrent une recette et une production : avec un seul state, un `destroy` de la recette emporterait la production. Ils gardent donc **un state par environnement**, dans le même backend, chacun sous son nom. Ce nom se donne dans `backend.hcl` : la `key` pour `s3`, le dernier mot de l'adresse pour `http` vers GitLab, `…/terraform/state/recette`. Les **workspaces** de Terraform sont une autre façon de donner plusieurs states à une même configuration.
+Le **backend**, c'est l'endroit où l'on range. Le **state**, c'est ce qu'on y range. Un même backend peut ranger plusieurs states.
+
+Alice et Karim ont deux environnements : une recette et une production. Avec un seul state pour les deux, un `terraform destroy` lancé pour la recette détruirait aussi la production.
+
+Ils donnent donc à chaque environnement **son propre state**, dans le même backend, sous un nom différent. Ce nom s'écrit dans le `backend.hcl` de l'environnement :
+
+| Backend | Où s'écrit le nom | Pour la recette |
+|---|---|---|
+| `s3` | la `key` | `key = "boutique/recette.tfstate"` |
+| `http`, vers GitLab | la fin de l'`address` | `…/terraform/state/recette` |
+
+> ⚖️ **Remarque.** Les **workspaces** de Terraform sont une autre façon d'avoir plusieurs states pour une même configuration.
 
 ## 8 - Les secrets restent hors des fichiers
 
